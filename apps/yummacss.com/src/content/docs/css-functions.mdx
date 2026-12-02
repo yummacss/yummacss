@@ -27,15 +27,15 @@ Write a value off the scale as the CSS function it is.
 
 | Function  | Where it works           | Example                               |
 | --------- | ------------------------ | ------------------------------------- |
-| `calc()`  | Utilities that take a length | `max-h:calc(100dvh-5rem)`         |
-| `clamp()` | Utilities that take a length | `max-w:clamp(40rem,80vw,96rem)`   |
-| `min()`   | Utilities that take a length | `w:min(100%,calc(100vw-2rem))`    |
-| `max()`   | Utilities that take a length | `w:max(min-content,10rem)`        |
+| `calc()`  | Utilities that take a length or a time | `max-h:calc(100dvh-5rem)`         |
+| `clamp()` | Utilities that take a length or a time | `max-w:clamp(40rem,80vw,96rem)`   |
+| `min()`   | Utilities that take a length or a time | `w:min(100%,calc(100vw-2rem))`    |
+| `max()`   | Utilities that take a length or a time | `w:max(min-content,10rem)`        |
 | `var()`   | Every utility            | `h:var(--accordion-panel-height)`     |
 
 ## Refused values
 
-A function is the only way off the scale. Plain values are refused, as are mathematical operations where no length fits.
+A function is the only way off the scale. Plain values are refused, as are mathematical operations where no length or time fits.
 
 | Class           | Why                            |
 | --------------- | ------------------------------ |

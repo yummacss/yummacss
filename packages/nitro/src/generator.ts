@@ -490,8 +490,8 @@ function matchValue(
 
 const FUNCTION = /^(calc|clamp|min|max|var)\((.*)\)$/;
 // a wrapped value, such as translateY(1rem), ends on its closing paren
-const LENGTH = /\d(?:rem|px|em|%|vw|vh|dvh|svh|lvh|ch)\)?$/;
-const takesLength = new WeakMap<Utility, boolean>();
+const DIMENSION = /\d(?:rem|px|em|%|vw|vh|dvh|svh|lvh|ch|ms|s)\)?$/;
+const takesDimension = new WeakMap<Utility, boolean>();
 
 /** A `calc()`, `clamp()`, `min()`, `max()` or `var()` value, as CSS writes it. */
 function functionValue(value: string, util: Utility): string | null {
@@ -499,14 +499,14 @@ function functionValue(value: string, util: Utility): string | null {
 	const match = FUNCTION.exec(value);
 	if (!match || !balanced(value)) return null;
 
-	// var() is any value; the math functions only make sense where a length does
+	// var() is any value; the math functions only make sense where a length or a time does
 	if (match[1] !== "var") {
-		let lengths = takesLength.get(util);
-		if (lengths === undefined) {
-			lengths = Object.values(util.values).some((v) => LENGTH.test(v));
-			takesLength.set(util, lengths);
+		let dimensions = takesDimension.get(util);
+		if (dimensions === undefined) {
+			dimensions = Object.values(util.values).some((v) => DIMENSION.test(v));
+			takesDimension.set(util, dimensions);
 		}
-		if (!lengths) return null;
+		if (!dimensions) return null;
 	}
 
 	return spaceOperators(value);

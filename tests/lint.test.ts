@@ -64,6 +64,25 @@ describe("extractClasses (yummacss lint)", () => {
 		expect(classes.has("d:f")).toBe(true);
 		expect(classes.has("p:4")).toBe(true);
 	});
+
+	it("should extract classes with a function value", () => {
+		const classes = extractClasses(
+			'<i class="d:f zz:calc(1px) td:calc(40ms) w:min(100%,calc(100vw-2rem))"></i>',
+		);
+
+		expect(classes.has("zz:calc(1px)")).toBe(true);
+		expect(classes.has("td:calc(40ms)")).toBe(true);
+		expect(classes.has("w:min(100%,calc(100vw-2rem))")).toBe(true);
+	});
+
+	it("should report a function value that builds nothing", () => {
+		const { invalid } = validateClasses(
+			["zz:calc(1px)", "d:calc(1+1)", "w:calc(100%-2rem)"],
+			{},
+		);
+
+		expect(invalid).toEqual(["zz:calc(1px)", "d:calc(1+1)"]);
+	});
 });
 
 describe("lintProject (yummacss lint)", () => {
