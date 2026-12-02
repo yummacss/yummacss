@@ -59,6 +59,9 @@ const classRegexes = [
 ];
 
 const classNamePattern = /^@?[a-z][a-zA-Z0-9@:/.%-]*$/;
+// a css function value is the one place a class may hold parentheses and commas, as the build reads it
+const functionClassPattern =
+	/^@?[a-z][a-zA-Z0-9@:/.%-]*:(?:calc|clamp|min|max|var)\([^\s<>"'`={};\\]*\)(?:\/\d+)?$/;
 
 /**
  * Reads the class names out of a source string, from the same class attribute
@@ -73,7 +76,11 @@ export function extractClasses(content: string): Set<string> {
 		while (match !== null) {
 			const value = (match[1] ?? "").replace(/\$\{[^}]*\}/g, " ");
 			for (const className of value.split(/\s+/)) {
-				if (className && classNamePattern.test(className)) {
+				if (
+					className &&
+					(classNamePattern.test(className) ||
+						functionClassPattern.test(className))
+				) {
 					classes.add(className);
 				}
 			}
