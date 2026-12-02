@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **[nitro]** A negative `tr:` negates both axes, so `tr:-50%` builds `translate: -50% -50%`.
 - **[nitro]** `calc()`, `clamp()`, `min()` and `max()` build on the translate utilities, such as `tty:calc(var(--a)+var(--b))`.
+- **[nitro]** `calc()`, `clamp()`, `min()` and `max()` build on the transition and animation time utilities.
+- **[cli]** `yummacss lint` checks classes with a CSS function value.
 
 ## [4.13.0] - 2026-11-05
 
