@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import OgImage, { type OgSpec, type OgTheme } from "@/components/og-image";
+import OgImage, { type OgSpec } from "@/components/og-image";
 import { docs } from "@/utils/docs";
 import { type Category, getReferenceData } from "@/utils/stylecent";
 
@@ -33,23 +33,19 @@ export function docsOg(slug: string): OgSpec | null {
 	};
 }
 
-export async function ogImage(spec: OgSpec | null, theme: OgTheme = "light") {
+export async function ogImage(spec: OgSpec | null) {
 	if (!spec) return new Response("Not found", { status: 404 });
 
 	const font = (file: string) =>
 		readFile(join(process.cwd(), "node_modules", file));
 	// the image renderer reads woff, not woff2
-	const [regular, semibold] = await Promise.all([
-		font("@fontsource/inter/files/inter-latin-400-normal.woff"),
-		font("@fontsource/inter/files/inter-latin-600-normal.woff"),
-	]);
+	const semibold = await font(
+		"@fontsource/inter/files/inter-latin-600-normal.woff",
+	);
 
-	return new ImageResponse(<OgImage spec={spec} theme={theme} />, {
+	return new ImageResponse(<OgImage />, {
 		width: 1200,
 		height: 630,
-		fonts: [
-			{ name: "Inter", data: regular, weight: 400, style: "normal" },
-			{ name: "Inter", data: semibold, weight: 600, style: "normal" },
-		],
+		fonts: [{ name: "Inter", data: semibold, weight: 600, style: "normal" }],
 	});
 }
