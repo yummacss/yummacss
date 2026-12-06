@@ -1,11 +1,11 @@
-# @yummacss/postcss
+# @stylecent/postcss
 
-PostCSS plugin for [Yumma CSS](https://yummacss.com).
+PostCSS plugin for [Stylecent](https://stylecentcss.com).
 
 ## Installation
 
 ```bash
-pnpm add -D @yummacss/postcss
+pnpm add -D @stylecent/postcss
 ```
 
 ## Usage
@@ -13,21 +13,21 @@ pnpm add -D @yummacss/postcss
 ```js
 export default {
 	plugins: {
-		"@yummacss/postcss": {},
+		"@stylecent/postcss": {},
 	},
 };
 ```
 
-Add `@yummacss;` to your CSS entry file.
+Add `@stylecent;` to your CSS entry file.
 
 ## Options
 
-| Option       | Type     | Default               | Description                                  |
-| ------------ | -------- | --------------------- | -------------------------------------------- |
-| `config`     | `Config` | -                     | Inline configuration; skips the config file. |
-| `configPath` | `string` | `yummacss.config.mjs` | Path to the config file.                     |
-| `cwd`        | `string` | `process.cwd()`       | Directory to resolve config and globs from.  |
+| Option       | Type     | Default                | Description                                  |
+| ------------ | -------- | ---------------------- | -------------------------------------------- |
+| `config`     | `Config` | -                      | Inline configuration; skips the config file. |
+| `configPath` | `string` | `stylecent.config.mjs` | Path to the config file.                     |
+| `cwd`        | `string` | `process.cwd()`        | Directory to resolve config and globs from.  |
 
 ## Documentation
 
-Learn more at [yummacss.com](https://yummacss.com)
+Learn more at [stylecentcss.com](https://stylecentcss.com)

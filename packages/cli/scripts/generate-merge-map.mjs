@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import * as core from "@yummacss/core";
+import * as core from "@stylecent/core";
 
 const GROUPS = [
 	"animation",

@@ -179,12 +179,12 @@ importers:
 
   .:
     devDependencies:
+      '@stylecent/oxlint':
+        specifier: workspace:*
+        version: link:packages/oxlint
       '@types/node':
         specifier: ^25.0.3
         version: 25.0.3
-      '@yummacss/lint':
-        specifier: workspace:*
-        version: link:packages/lint
       oxlint:
         specifier: ^1.86.0
         version: 1.88.0(oxlint-tsgolint@7.0.2004)(vite-plus@1.3.0(@types/node@25.0.3)(@vitest/ui@5.0.5)(esbuild@0.28.2)(tsx@4.23.15)(typescript@5.9.3)(unrun@0.2.21)(yaml@2.9.1))
@@ -204,7 +204,7 @@ importers:
         specifier: 'catalog:'
         version: 5.0.5(@types/node@25.0.3)(@vitest/browser-preview@5.0.5)(@vitest/ui@5.0.5)(@voidzero-dev/vite-plus-core@1.3.0(@types/node@25.0.3)(esbuild@0.28.2)(tsx@4.23.15)(typescript@5.9.3)(unrun@0.2.21)(yaml@2.9.1))(esbuild@0.28.2)(tsx@4.23.15)(typescript@5.9.3)(unrun@0.2.21)(yaml@2.9.1)
 
-  apps/yummacss.com:
+  apps/stylecentcss.com:
     dependencies:
       '@base-ui/react':
         specifier: ^1.9.0
@@ -239,6 +239,12 @@ importers:
       '@shikijs/transformers':
         specifier: 4.4.3
         version: 4.4.3
+      '@stylecent/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@stylecent/nitro':
+        specifier: workspace:*
+        version: link:../../packages/nitro
       '@tabler/icons-react':
         specifier: 3.50.0
         version: 3.50.0(react@19.3.0)
@@ -251,12 +257,6 @@ importers:
       '@vercel/speed-insights':
         specifier: ^2.0.0
         version: 2.0.0(next@16.4.1(@types/node@26.6.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
-      '@yummacss/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@yummacss/nitro':
-        specifier: workspace:*
-        version: link:../../packages/nitro
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -296,6 +296,9 @@ importers:
       remark-stringify:
         specifier: ^11.0.0
         version: 11.0.0
+      stylecent:
+        specifier: workspace:*
+        version: link:../../packages/cli
       unified:
         specifier: ^11.0.5
         version: 11.0.5
@@ -308,9 +311,6 @@ importers:
       web-features:
         specifier: ^3.48.0
         version: 3.48.0
-      yummacss:
-        specifier: workspace:*
-        version: link:../../packages/cli
     devDependencies:
       '@content-collections/cli':
         specifier: ^0.1.9
@@ -324,6 +324,9 @@ importers:
       '@fontsource/outfit':
         specifier: 5.1.0
         version: 5.1.0
+      '@stylecent/postcss':
+        specifier: workspace:*
+        version: link:../../packages/postcss
       '@types/culori':
         specifier: ^4.0.1
         version: 4.0.1
@@ -348,9 +351,6 @@ importers:
       '@types/three':
         specifier: ^0.186.0
         version: 0.186.0
-      '@yummacss/postcss':
-        specifier: workspace:*
-        version: link:../../packages/postcss
       mdast-util-mdx-jsx:
         specifier: ^3.2.0
         version: 3.2.0
@@ -381,10 +381,10 @@ importers:
 
   packages/cli:
     dependencies:
-      '@yummacss/core':
+      '@stylecent/core':
         specifier: workspace:*
         version: link:../core
-      '@yummacss/nitro':
+      '@stylecent/nitro':
         specifier: workspace:*
         version: link:../nitro
     devDependencies:
@@ -410,18 +410,9 @@ importers:
         specifier: 4.0.2
         version: 4.0.2
 
-  packages/lint:
-    dependencies:
-      '@yummacss/core':
-        specifier: workspace:*
-        version: link:../core
-      '@yummacss/nitro':
-        specifier: workspace:*
-        version: link:../nitro
-
   packages/nitro:
     dependencies:
-      '@yummacss/core':
+      '@stylecent/core':
         specifier: workspace:*
         version: link:../core
       fastest-levenshtein:
@@ -434,9 +425,18 @@ importers:
         specifier: ^4.3.4
         version: 4.3.6
 
+  packages/oxlint:
+    dependencies:
+      '@stylecent/core':
+        specifier: workspace:*
+        version: link:../core
+      '@stylecent/nitro':
+        specifier: workspace:*
+        version: link:../nitro
+
   packages/postcss:
     dependencies:
-      '@yummacss/nitro':
+      '@stylecent/nitro':
         specifier: workspace:*
         version: link:../nitro
     devDependencies:
@@ -446,7 +446,7 @@ importers:
 
   packages/vite:
     dependencies:
-      '@yummacss/nitro':
+      '@stylecent/nitro':
         specifier: workspace:*
         version: link:../nitro
       picomatch:
@@ -5841,8 +5841,7 @@ snapshots:
 
   semver@7.7.3: {}
 
-  semver@7.8.5:
-    optional: true
+  semver@7.8.5: {}
 
   serialize-error@13.0.2:
     dependencies:
@@ -5922,7 +5921,7 @@ snapshots:
       detect-newline: 4.0.1
       git-hooks-list: 4.2.1
       is-plain-obj: 4.1.0
-      semver: 7.7.3
+      semver: 7.8.5
       sort-object-keys: 2.1.0
       tinyglobby: 0.2.17
 

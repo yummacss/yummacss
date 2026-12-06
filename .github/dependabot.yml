@@ -7,7 +7,7 @@ updates:
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
-    # the site moves to new Yumma CSS releases through yummacss.yml
+    # the site moves to new Stylecent releases through stylecent.yml
     allow:
       - dependency-name: "web-features"
 

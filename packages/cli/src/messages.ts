@@ -7,7 +7,7 @@ export const m = {
 	cli: {
 		unknownOption: (option = "") => `Unknown option ${option}.`,
 		unknownCommand: (command = "") => `Unknown command "${command}".`,
-		seeHelp: "Run yummacss --help.",
+		seeHelp: "Run stylecent --help.",
 	},
 
 	help: (version: string) => {
@@ -15,28 +15,26 @@ export const m = {
 			`  ${c.accent(name.padEnd(22))}${text}`;
 
 		return `
-${c.bold("yummacss")} ${c.dim(`v${version}`)}  Builds the CSS your classes use.
+${c.bold("stylecent")} ${c.dim(`v${version}`)}  Builds the CSS your classes use.
 
-${c.bold("Usage")}  yummacss <command> [options]
+${c.bold("Usage")}  stylecent <command> [options]
 
 ${c.bold("Commands")}
-${row("init, i", "Write yummacss.config.mjs")}
+${row("init, i", "Write stylecent.config.mjs")}
 ${row("build, b", "Build the CSS once")}
 ${row("watch, w", "Build, then rebuild on every change")}
-${row("lint, l", "Find classes Yumma CSS does not generate")}
-${row("migrate, m", "Rewrite 3.x classes into the 4.x syntax")}
+${row("lint, l", "Find classes Stylecent does not generate")}
 
 ${c.bold("Options")}
-${row("-c, --config <path>", "A config other than yummacss.config.mjs")}
+${row("-c, --config <path>", "A config other than stylecent.config.mjs")}
 ${row("-a, --allow <classes>", "lint: classes to accept, comma separated")}
-${row("--dry-run", "migrate: report, without writing")}
-${row("--force", "init: replace yummacss.config.mjs")}
+${row("--force", "init: replace stylecent.config.mjs")}
 `;
 	},
 
 	config: {
 		missing: (file: string) =>
-			`No ${file} here. Run ${c.accent("yummacss init")} to create one.`,
+			`No ${file} here. Run ${c.accent("stylecent init")} to create one.`,
 		invalid: (file: string, reason: string) =>
 			`${file} is not a valid config. ${reason}`,
 		noOutput: (file: string) =>
@@ -47,7 +45,7 @@ ${row("--force", "init: replace yummacss.config.mjs")}
 		exists: (file: string) =>
 			`${file} exists. ${c.accent("--force")} replaces it.`,
 		next: () =>
-			`Run ${c.accent("yummacss build")}, or ${c.accent("yummacss watch")} while you work`,
+			`Run ${c.accent("stylecent build")}, or ${c.accent("stylecent watch")} while you work`,
 	},
 
 	build: {
@@ -65,21 +63,11 @@ ${row("--force", "init: replace yummacss.config.mjs")}
 	},
 
 	lint: {
-		clean: "Every class is one Yumma CSS generates.",
-		invalid: (n: number) => `${plural(n, "class")} Yumma CSS does not generate`,
+		clean: "Every class is one Stylecent generates.",
+		invalid: (n: number) => `${plural(n, "class")} Stylecent does not generate`,
 		suggestion: (name: string, near?: string) =>
 			near ? `${name} ${c.dim("did you mean")} ${near}?` : name,
 		allow: () =>
 			`Fix them, or accept your own with ${c.accent('--allow "class-a,class-b"')}`,
-	},
-
-	migrate: {
-		rewrote: (classes: number, files: number, dry: boolean) =>
-			`${dry ? "Would rewrite" : "Rewrote"} ${plural(classes, "class")} in ${plural(files, "file")}`,
-		skipped: (token: string, reason: string) => `${token} ${c.dim(reason)}`,
-		skippedNote: "Left as they are. Rewrite these by hand.",
-		dryRun: () =>
-			`Nothing written. Run without ${c.accent("--dry-run")} to apply.`,
-		done: "3.x classes rewritten",
 	},
 };

@@ -9,7 +9,7 @@ import {
 	type Utilities,
 	type Utility,
 	valueRenames,
-} from "@yummacss/core";
+} from "@stylecent/core";
 import { distance as levenshtein } from "fastest-levenshtein";
 import type { Config } from "./config/schema";
 import { normalizeCSS } from "./normalize";
@@ -259,8 +259,8 @@ export function suggestClasses(
 
 		if (!className) continue;
 
-		// m--4 is the 3.x negative. folding hides the second dash, so the minus
-		// has to be carried across by hand or the answer comes back positive
+		// m--4 is a dashed guess at a negative. folding hides the second dash, so
+		// the minus has to be carried across by hand or the answer comes back positive
 		const negative = className.match(/^([a-z]+)--(.+)$/);
 		if (negative?.[1] && negative[2]) {
 			const candidate = `${negative[1]}:-${negative[2]}`;
@@ -297,7 +297,7 @@ export function suggestClasses(
 			}
 			const distance = levenshtein(folded, foldedCandidate);
 			if (distance > maxDistance) continue;
-			// folding leaves a 3.x class at distance zero from its 4.0 spelling,
+			// folding leaves a dashed guess at distance zero from the real class,
 			// which is the best suggestion there is, not the absence of one
 			if (distance === 0 && candidate === className) continue;
 

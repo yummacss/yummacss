@@ -1,10 +1,10 @@
-import { coreUtils } from "@yummacss/core";
+import { coreUtils } from "@stylecent/core";
 import {
 	type Config,
 	ConfigSchema,
 	generator,
 	validateClasses,
-} from "@yummacss/nitro";
+} from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
 import { normalizeCSS } from "../packages/nitro/src/normalize";
 import { tokenizer } from "../packages/nitro/src/tokenizer";

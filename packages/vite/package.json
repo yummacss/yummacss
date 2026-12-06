@@ -1,20 +1,20 @@
 {
-	"name": "@yummacss/vite",
-	"version": "4.13.0",
-	"description": "Vite plugin for Yumma CSS",
+	"name": "@stylecent/vite",
+	"version": "1.0.0",
+	"description": "Vite plugin for Stylecent",
 	"keywords": [
 		"css-framework",
+		"stylecent",
 		"typescript",
 		"vite",
-		"vite-plugin",
-		"yummacss"
+		"vite-plugin"
 	],
-	"homepage": "https://yummacss.com",
+	"homepage": "https://stylecentcss.com",
 	"license": "MIT",
 	"author": "Renildo Pereira",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/yummacss/yummacss.git",
+		"url": "git+https://github.com/stylecent/stylecentcss.git",
 		"directory": "packages/vite"
 	},
 	"files": [
@@ -39,7 +39,7 @@
 		"prepublishOnly": "pnpm build"
 	},
 	"dependencies": {
-		"@yummacss/nitro": "workspace:*",
+		"@stylecent/nitro": "workspace:*",
 		"picomatch": "^4.0.4"
 	},
 	"devDependencies": {

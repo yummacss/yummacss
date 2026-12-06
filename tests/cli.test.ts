@@ -12,7 +12,7 @@ afterEach(() => {
 });
 
 function project(...folders: string[]): string {
-	const dir = mkdtempSync(join(tmpdir(), "yummacss-"));
+	const dir = mkdtempSync(join(tmpdir(), "stylecent-"));
 	dirs.push(dir);
 	for (const folder of folders) mkdirSync(join(dir, folder));
 	return dir;

@@ -1,33 +1,33 @@
-# @yummacss/vite
+# @stylecent/vite
 
-Vite plugin for [Yumma CSS](https://yummacss.com).
+Vite plugin for [Stylecent](https://stylecentcss.com).
 
 ## Installation
 
 ```bash
-pnpm add -D @yummacss/vite
+pnpm add -D @stylecent/vite
 ```
 
 ## Usage
 
 ```js
-import yummacss from "@yummacss/vite";
+import stylecent from "@stylecent/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-	plugins: [yummacss()],
+	plugins: [stylecent()],
 });
 ```
 
-Add `@yummacss;` to your CSS entry file.
+Add `@stylecent;` to your CSS entry file.
 
 ## Options
 
-| Option       | Type     | Default               | Description                                  |
-| ------------ | -------- | --------------------- | -------------------------------------------- |
-| `config`     | `Config` | -                     | Inline configuration; skips the config file. |
-| `configPath` | `string` | `yummacss.config.mjs` | Path to the config file.                     |
+| Option       | Type     | Default                | Description                                  |
+| ------------ | -------- | ---------------------- | -------------------------------------------- |
+| `config`     | `Config` | -                      | Inline configuration; skips the config file. |
+| `configPath` | `string` | `stylecent.config.mjs` | Path to the config file.                     |
 
 ## Documentation
 
-Learn more at [yummacss.com](https://yummacss.com)
+Learn more at [stylecentcss.com](https://stylecentcss.com)

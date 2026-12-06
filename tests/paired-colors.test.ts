@@ -1,5 +1,5 @@
-import { createColors, generateShades, isColorPair } from "@yummacss/core";
-import { generator } from "@yummacss/nitro";
+import { createColors, generateShades, isColorPair } from "@stylecent/core";
+import { generator } from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
 
 const pair = { light: "#ffffff", dark: "#111214" };

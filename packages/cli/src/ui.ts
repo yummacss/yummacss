@@ -35,7 +35,7 @@ export const c = {
 };
 
 // the prompt library names its colours; repaint them in the docs palette.
-// The same file lives in yummaui; keep the two alike.
+// The same file lives in stylecentui; keep the two alike.
 const REPAINT: Record<string, string> = {
 	"31": DANGER,
 	"32": SUCCESS,
@@ -86,7 +86,7 @@ export const say = {
 export const tag = tagged;
 
 export function intro(): void {
-	p.intro(`${depth ? c.badge(" yummacss ") : "yummacss"} ${c.dim(version)}`);
+	p.intro(`${depth ? c.badge(" stylecent ") : "stylecent"} ${c.dim(version)}`);
 	p.log.message("", { symbol: c.dim(p.S_BAR), spacing: 0 });
 }
 
