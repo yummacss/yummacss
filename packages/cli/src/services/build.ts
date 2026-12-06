@@ -7,7 +7,7 @@ import {
 	loadConfig,
 	scan,
 	validateClasses,
-} from "@yummacss/nitro";
+} from "@stylecent/nitro";
 import { m } from "../messages";
 
 export interface Built {

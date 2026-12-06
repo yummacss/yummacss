@@ -1,16 +1,13 @@
-import { coreUtils, pseudoClasses, pseudoElements } from "@yummacss/core";
+import { coreUtils, pseudoClasses, pseudoElements } from "@stylecent/core";
 import { z } from "zod";
 
-/** The config file Yumma CSS reads from a project's root. */
-export const configName = "yummacss.config.mjs";
+/** The config file Stylecent reads from a project's root. */
+export const configName = "stylecent.config.mjs";
 
-/** The config file name before 4.11, read with a warning until 5.0. */
-export const legacyConfigName = "yumma.config.mjs";
-
-/** Configures Yumma CSS. Pass it to `defineConfig` in `yummacss.config.mjs`. */
+/** Configures Stylecent. Pass it to `defineConfig` in `stylecent.config.mjs`. */
 export interface Config {
 	/**
-	 * Files to scan for Yumma CSS classes. Only classes found here are generated.
+	 * Files to scan for Stylecent classes. Only classes found here are generated.
 	 *
 	 * @example ["./src/**\/*.{ts,tsx}"]
 	 */

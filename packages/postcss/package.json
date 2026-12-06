@@ -1,21 +1,21 @@
 {
-	"name": "@yummacss/postcss",
-	"version": "4.13.0",
-	"description": "PostCSS plugin for Yumma CSS",
+	"name": "@stylecent/postcss",
+	"version": "1.0.0",
+	"description": "PostCSS plugin for Stylecent",
 	"keywords": [
 		"css-framework",
 		"nextjs",
 		"postcss",
 		"postcss-plugin",
-		"typescript",
-		"yummacss"
+		"stylecent",
+		"typescript"
 	],
-	"homepage": "https://yummacss.com",
+	"homepage": "https://stylecentcss.com",
 	"license": "MIT",
 	"author": "Renildo Pereira",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/yummacss/yummacss.git",
+		"url": "git+https://github.com/stylecent/stylecentcss.git",
 		"directory": "packages/postcss"
 	},
 	"files": [
@@ -40,7 +40,7 @@
 		"prepublishOnly": "pnpm build"
 	},
 	"dependencies": {
-		"@yummacss/nitro": "workspace:*"
+		"@stylecent/nitro": "workspace:*"
 	},
 	"devDependencies": {
 		"postcss": "^8.5.18"

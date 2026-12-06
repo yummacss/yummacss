@@ -1,4 +1,4 @@
-import { tokenizer } from "@yummacss/nitro/browser";
+import { tokenizer } from "@stylecent/nitro/browser";
 import { describe, expect, it } from "vite-plus/test";
 
 const classes = (source: string, filename = "file.tsx") =>

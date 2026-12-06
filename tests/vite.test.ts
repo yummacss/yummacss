@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import yummacss from "@yummacss/vite";
+import stylecent from "@stylecent/vite";
 import { describe, expect, it } from "vite-plus/test";
 
 const fixtureDir = join(__dirname, "fixtures", "plugin-app");
@@ -7,7 +7,7 @@ const fixtureDir = join(__dirname, "fixtures", "plugin-app");
 type TransformResult = { code: string; map: null } | undefined;
 
 async function createPlugin(options = {}) {
-	const plugin = yummacss(options) as any;
+	const plugin = stylecent(options) as any;
 	await plugin.configResolved({ root: fixtureDir });
 	return plugin;
 }
@@ -24,13 +24,13 @@ function transform(
 	return plugin.transform.call(context, code, id);
 }
 
-describe("@yummacss/vite", () => {
-	it("should replace the @yummacss; marker in CSS modules", async () => {
+describe("@stylecent/vite", () => {
+	it("should replace the @stylecent; marker in CSS modules", async () => {
 		const plugin = await createPlugin();
-		const result = await transform(plugin, "@yummacss;", "/app/main.css");
+		const result = await transform(plugin, "@stylecent;", "/app/main.css");
 
 		expect(result).toBeDefined();
-		expect(result?.code).not.toContain("@yummacss");
+		expect(result?.code).not.toContain("@stylecent");
 		expect(result?.code).toContain(".d\\:f");
 		expect(result?.code).toContain(".bg\\:red-5");
 		expect(result?.code).toContain(".c\\:white");
@@ -41,7 +41,7 @@ describe("@yummacss/vite", () => {
 		const plugin = await createPlugin();
 		const result = await transform(
 			plugin,
-			"body { margin: 0; }\n@yummacss;",
+			"body { margin: 0; }\n@stylecent;",
 			"/app/main.css",
 		);
 
@@ -53,7 +53,7 @@ describe("@yummacss/vite", () => {
 		const plugin = await createPlugin();
 		const result = await transform(
 			plugin,
-			"@yummacss;",
+			"@stylecent;",
 			"/app/main.css?direct",
 		);
 
@@ -64,7 +64,7 @@ describe("@yummacss/vite", () => {
 		const plugin = await createPlugin();
 		const result = await transform(
 			plugin,
-			'const marker = "@yummacss;";',
+			'const marker = "@stylecent;";',
 			"/app/main.ts",
 		);
 
@@ -90,7 +90,7 @@ describe("@yummacss/vite", () => {
 				normalize: false,
 			},
 		});
-		const result = await transform(plugin, "@yummacss;", "/app/main.css");
+		const result = await transform(plugin, "@stylecent;", "/app/main.css");
 
 		expect(result?.code).toContain(".c\\:black");
 		expect(result?.code).toContain(".d\\:f");

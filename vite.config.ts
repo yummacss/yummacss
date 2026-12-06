@@ -14,25 +14,25 @@ export default defineConfig({
 		ignorePatterns: ["tests/fixtures/**"],
 		jsPlugins: [
 			{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
-			{ name: "yummacss", specifier: "@yummacss/lint" },
+			{ name: "stylecent", specifier: "@stylecent/oxlint" },
 		],
 		rules: { "vite-plus/prefer-vite-plus-imports": "error" },
 		overrides: [
 			{
-				files: ["apps/yummacss.com/**"],
+				files: ["apps/stylecentcss.com/**"],
 				rules: {
 					// the site's own stylesheet defines it
-					"yummacss/no-unknown-classes": [
+					"stylecent/no-unknown-classes": [
 						"error",
 						{ allow: ["footer-version"] },
 					],
-					"yummacss/no-inline-styles": "error",
+					"stylecent/no-inline-styles": "error",
 				},
 			},
 			{
 				// the preview renderer reads inline styles only
-				files: ["apps/yummacss.com/src/components/og-image.tsx"],
-				rules: { "yummacss/no-inline-styles": "off" },
+				files: ["apps/stylecentcss.com/src/components/og-image.tsx"],
+				rules: { "stylecent/no-inline-styles": "off" },
 			},
 		],
 		options: { typeAware: true, typeCheck: true },
@@ -46,24 +46,24 @@ export default defineConfig({
 	resolve: {
 		alias: {
 			"@": path.resolve(import.meta.dirname, "./packages/core/src"),
-			"@yummacss/core": path.resolve(
+			"@stylecent/core": path.resolve(
 				import.meta.dirname,
 				"./packages/core/src",
 			),
-			yummacss: path.resolve(import.meta.dirname, "./packages/cli/src"),
-			"@yummacss/nitro": path.resolve(
+			stylecent: path.resolve(import.meta.dirname, "./packages/cli/src"),
+			"@stylecent/nitro": path.resolve(
 				import.meta.dirname,
 				"./packages/nitro/src",
 			),
-			"@yummacss/lint": path.resolve(
+			"@stylecent/oxlint": path.resolve(
 				import.meta.dirname,
-				"./packages/lint/src",
+				"./packages/oxlint/src",
 			),
-			"@yummacss/postcss": path.resolve(
+			"@stylecent/postcss": path.resolve(
 				import.meta.dirname,
 				"./packages/postcss/src",
 			),
-			"@yummacss/vite": path.resolve(
+			"@stylecent/vite": path.resolve(
 				import.meta.dirname,
 				"./packages/vite/src",
 			),

@@ -5,7 +5,7 @@ import {
 	loadConfig,
 	suggestClasses,
 	validateClasses,
-} from "@yummacss/nitro";
+} from "@stylecent/nitro";
 import { glob } from "tinyglobby";
 
 /** Options for {@link lintProject}. */
@@ -17,21 +17,21 @@ export interface LintOptions {
 	 */
 	cwd?: string;
 
-	/** Path to a config file, when it is not `yummacss.config.mjs` beside `cwd`. */
+	/** Path to a config file, when it is not `stylecent.config.mjs` beside `cwd`. */
 	configPath?: string;
 
 	/** A config to use directly, instead of reading one from disk. */
 	config?: Config;
 
 	/**
-	 * Class names to accept even though Yumma CSS does not generate them.
+	 * Class names to accept even though Stylecent does not generate them.
 	 *
 	 * @example ["docs-container", "brand-logo"]
 	 */
 	allowlist?: string[];
 }
 
-/** A class Yumma CSS does not recognize, and where it was found. */
+/** A class Stylecent does not recognize, and where it was found. */
 export interface InvalidClass {
 	className: string;
 	files: string[];
@@ -47,7 +47,7 @@ export interface LintResult {
 	/** How many unique classes were found across them. */
 	classes: number;
 
-	/** Every class Yumma CSS does not generate, each with the files it appears in. */
+	/** Every class Stylecent does not generate, each with the files it appears in. */
 	invalid: InvalidClass[];
 }
 
@@ -92,7 +92,7 @@ export function extractClasses(content: string): Set<string> {
 }
 
 /**
- * Scans a project's `source` files and reports every class Yumma CSS does not
+ * Scans a project's `source` files and reports every class Stylecent does not
  * generate. It reads the same tables the generator does, so variants, opacity
  * suffixes, negatives, custom colors and a configured prefix all pass.
  */

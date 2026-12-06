@@ -32,7 +32,7 @@ jobs:
       - name: Build packages
         run: pnpm build
 
-      # the lint plugin loads @yummacss/lint from its build
+      # the lint plugin loads @stylecent/oxlint from its build
       - name: Check format, lint & types
         run: pnpm check
 

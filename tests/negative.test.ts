@@ -1,5 +1,5 @@
-import { acceptsNegative, coreUtils } from "@yummacss/core";
-import { generator, validateClasses } from "@yummacss/nitro";
+import { acceptsNegative, coreUtils } from "@stylecent/core";
+import { generator, validateClasses } from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
 
 const config = { buildOptions: { reset: false } };

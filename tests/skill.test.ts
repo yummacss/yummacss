@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { validateClasses } from "@yummacss/nitro";
+import { validateClasses } from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
 
 const skill = readFileSync(
-	join(import.meta.dirname, "../skills/yummacss/SKILL.md"),
+	join(import.meta.dirname, "../skills/stylecent/SKILL.md"),
 	"utf8",
 );
 
@@ -18,10 +18,10 @@ const wrong = ["w:37px"];
 
 describe("agent skill", () => {
 	it("names itself after its folder and says when to use it", () => {
-		expect(skill).toMatch(/^---\nname: yummacss\ndescription: .+\n/);
+		expect(skill).toMatch(/^---\nname: stylecent\ndescription: .+\n/);
 	});
 
-	it("shows only classes Yumma CSS generates", () => {
+	it("shows only classes Stylecent generates", () => {
 		const classes = shown.filter((code) => !wrong.includes(code));
 		expect(classes.length).toBeGreaterThan(10);
 		expect(validateClasses(classes, {} as never).invalid).toEqual([]);

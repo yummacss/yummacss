@@ -1,4 +1,4 @@
-import { suggestClasses } from "@yummacss/nitro";
+import { suggestClasses } from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
 
 const suggest = (className: string) =>

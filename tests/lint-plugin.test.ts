@@ -5,7 +5,7 @@ import { dirname, join, resolve } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 
 const oxlint = resolve(__dirname, "../node_modules/.bin/oxlint");
-const plugin = resolve(__dirname, "../packages/lint/src/index.ts");
+const plugin = resolve(__dirname, "../packages/oxlint/src/index.ts");
 
 interface Message {
 	message: string;
@@ -15,7 +15,7 @@ interface Message {
 
 // runs the plugin the way a project does: Oxlint loading it as a JS plugin
 function lint(code: string, rules: Record<string, unknown>): Message[] {
-	const dir = mkdtempSync(join(tmpdir(), "yummacss-lint-"));
+	const dir = mkdtempSync(join(tmpdir(), "stylecent-oxlint-"));
 	try {
 		writeFileSync(join(dir, "row.jsx"), code);
 		writeFileSync(
@@ -43,7 +43,7 @@ function lint(code: string, rules: Record<string, unknown>): Message[] {
 			}[];
 		};
 		return diagnostics
-			.filter((d) => d.code.startsWith("yummacss("))
+			.filter((d) => d.code.startsWith("stylecent("))
 			.map((d) => ({ message: d.message, ...d.labels[0]!.span }))
 			.sort((a, b) => a.line - b.line || a.column - b.column)
 			.map(({ message, line, column }) => ({ message, line, column }));
@@ -55,14 +55,14 @@ function lint(code: string, rules: Record<string, unknown>): Message[] {
 const named = (messages: Message[]) =>
 	messages.map((m) => m.message.split("`")[1]);
 
-describe("yummacss/no-unknown-classes", () => {
-	it("should report a class Yumma CSS does not generate, with the closest one", () => {
+describe("stylecent/no-unknown-classes", () => {
+	it("should report a class Stylecent does not generate, with the closest one", () => {
 		const messages = lint('const a = <div className="d:f ai:c bg:redd-5" />;', {
-			"yummacss/no-unknown-classes": "error",
+			"stylecent/no-unknown-classes": "error",
 		});
 
 		expect(messages.map((m) => m.message)).toEqual([
-			"`bg:redd-5` is not a Yumma CSS class, so it generates no CSS. Did you mean `bg:red-5`?",
+			"`bg:redd-5` is not a Stylecent class, so it generates no CSS. Did you mean `bg:red-5`?",
 		]);
 	});
 
@@ -71,19 +71,19 @@ describe("yummacss/no-unknown-classes", () => {
 			"const a = <span className={on ? 'c:indigo fw:600' : 'fw:66'} />;\n" +
 				"const b = <kbd className={`px:2 ${x} zz:9`} />;\n" +
 				"const c = cn('d:f', on && 'qq:1', ['p:4', 'xx:2'], { 'yy:3': on });",
-			{ "yummacss/no-unknown-classes": "error" },
+			{ "stylecent/no-unknown-classes": "error" },
 		);
 
 		expect(named(messages)).toEqual(["fw:66", "zz:9", "qq:1", "xx:2", "yy:3"]);
 	});
 
-	it("should read merge only when it comes from yummacss/merge", () => {
+	it("should read merge only when it comes from stylecent/merge", () => {
 		const messages = lint(
-			"import { merge as m } from 'yummacss/merge';\n" +
+			"import { merge as m } from 'stylecent/merge';\n" +
 				"import merge from 'lodash.merge';\n" +
 				"m('p:4 qq:1');\n" +
 				"merge({}, { notAClass: 1 });",
-			{ "yummacss/no-unknown-classes": "error" },
+			{ "stylecent/no-unknown-classes": "error" },
 		);
 
 		expect(named(messages)).toEqual(["qq:1"]);
@@ -93,7 +93,7 @@ describe("yummacss/no-unknown-classes", () => {
 		const messages = lint(
 			'const a = <div className="@sm:d:b h:bg:red-5 bg:blue-5/50 m:-4 site-logo editor-root" />;',
 			{
-				"yummacss/no-unknown-classes": [
+				"stylecent/no-unknown-classes": [
 					"error",
 					{ allow: ["site-logo", "editor-*"] },
 				],
@@ -105,7 +105,7 @@ describe("yummacss/no-unknown-classes", () => {
 
 	it("should fill a custom message", () => {
 		const messages = lint('const a = <i className="bg:redd-5" />;', {
-			"yummacss/no-unknown-classes": [
+			"stylecent/no-unknown-classes": [
 				"error",
 				{ message: "{{className}} is wrong, try {{suggestions}}." },
 			],
@@ -118,18 +118,18 @@ describe("yummacss/no-unknown-classes", () => {
 
 	it("should leave other attributes alone", () => {
 		const messages = lint('const a = <a href="not-a-class" />;', {
-			"yummacss/no-unknown-classes": "error",
+			"stylecent/no-unknown-classes": "error",
 		});
 
 		expect(messages).toEqual([]);
 	});
 });
 
-describe("yummacss/no-inline-styles", () => {
+describe("stylecent/no-inline-styles", () => {
 	it("should report each inline property, naming the class that writes it", () => {
 		const messages = lint(
 			'const a = <div style={{ display: "flex", justifyContent: "space-between", width: "37px", "--gap": "4px" }} />;',
-			{ "yummacss/no-inline-styles": "error" },
+			{ "stylecent/no-inline-styles": "error" },
 		);
 
 		expect(messages.map((m) => m.message)).toEqual([
@@ -142,7 +142,7 @@ describe("yummacss/no-inline-styles", () => {
 	it("should name the class that takes a custom property", () => {
 		const messages = lint(
 			'const a = <div style={{ width: "var(--panel)", marginTop: "var(--gap)" }} />;',
-			{ "yummacss/no-inline-styles": "error" },
+			{ "stylecent/no-inline-styles": "error" },
 		);
 
 		expect(messages.map((m) => m.message)).toEqual([
@@ -154,7 +154,7 @@ describe("yummacss/no-inline-styles", () => {
 	it("should leave properties no utility writes alone", () => {
 		const messages = lint(
 			'const a = <stop style={{ stopColor: "light-dark(#fff, #000)", fontSize: "9rem" }} />;',
-			{ "yummacss/no-inline-styles": "error" },
+			{ "stylecent/no-inline-styles": "error" },
 		);
 
 		expect(messages.map((m) => m.message)).toEqual([
@@ -166,7 +166,7 @@ describe("yummacss/no-inline-styles", () => {
 		const messages = lint(
 			'const a = <div style={{ width: "37px", gridTemplateAreas: "a b" }} />;',
 			{
-				"yummacss/no-inline-styles": ["error", { allow: ["width", "grid-*"] }],
+				"stylecent/no-inline-styles": ["error", { allow: ["width", "grid-*"] }],
 			},
 		);
 
@@ -179,7 +179,7 @@ function lintTree(
 	files: Record<string, string>,
 	rules: Record<string, unknown>,
 ): { output: string; reported: string[] } {
-	const dir = mkdtempSync(join(tmpdir(), "yummacss-lint-"));
+	const dir = mkdtempSync(join(tmpdir(), "stylecent-oxlint-"));
 	try {
 		for (const [path, source] of Object.entries(files)) {
 			mkdirSync(dirname(join(dir, path)), { recursive: true });
@@ -211,7 +211,7 @@ function lintTree(
 						diagnostics: { code?: string; filename: string; message: string }[];
 					}
 				).diagnostics
-					.filter((d) => d.code?.startsWith("yummacss("))
+					.filter((d) => d.code?.startsWith("stylecent("))
 					.map((d) => `${d.filename}: ${d.message.split("`")[1]}`)
 					.sort()
 			: [];
@@ -225,14 +225,14 @@ describe("config lookup", () => {
 	const brand = 'export default { theme: { colors: { brand: "#4c5fc7" } } };';
 	const row = 'const a = <div className="c:brand d:f" />;';
 
-	it("should give each file the nearest yummacss.config.mjs above it", () => {
+	it("should give each file the nearest stylecent.config.mjs above it", () => {
 		const { reported } = lintTree(
 			{
-				"apps/site/yummacss.config.mjs": brand,
+				"apps/site/stylecent.config.mjs": brand,
 				"apps/site/src/ui/row.jsx": row,
 				"apps/other/row.jsx": row,
 			},
-			{ "yummacss/no-unknown-classes": "error" },
+			{ "stylecent/no-unknown-classes": "error" },
 		);
 
 		expect(reported).toEqual(["apps/other/row.jsx: c:brand"]);
@@ -240,8 +240,8 @@ describe("config lookup", () => {
 
 	it("should find a shared config at the root from any folder", () => {
 		const { reported } = lintTree(
-			{ "yummacss.config.mjs": brand, "packages/a/src/row.jsx": row },
-			{ "yummacss/no-unknown-classes": "error" },
+			{ "stylecent.config.mjs": brand, "packages/a/src/row.jsx": row },
+			{ "stylecent/no-unknown-classes": "error" },
 		);
 
 		expect(reported).toEqual([]);
@@ -250,14 +250,14 @@ describe("config lookup", () => {
 	it("should name a config that does not load", () => {
 		const { output } = lintTree(
 			{
-				"apps/site/yummacss.config.mjs": "export default {",
+				"apps/site/stylecent.config.mjs": "export default {",
 				"apps/site/row.jsx": row,
 			},
-			{ "yummacss/no-unknown-classes": "error" },
+			{ "stylecent/no-unknown-classes": "error" },
 		);
 
 		expect(output).toMatch(
-			/could not load .*apps\/site\/yummacss\.config\.mjs/,
+			/could not load .*apps\/site\/stylecent\.config\.mjs/,
 		);
 	});
 });

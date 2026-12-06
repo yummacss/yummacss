@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";
-import { type Config, generator, loadConfig, scan } from "@yummacss/nitro";
+import { type Config, generator, loadConfig, scan } from "@stylecent/nitro";
 import postcss, { type AtRule, type PluginCreator, type Result } from "postcss";
 
 /** Options for the PostCSS plugin. */
@@ -8,7 +8,7 @@ export interface Options {
 	/** A config to use directly, instead of reading one from disk. */
 	config?: Config;
 
-	/** Path to a config file, when it is not `yummacss.config.mjs` beside `cwd`. */
+	/** Path to a config file, when it is not `stylecent.config.mjs` beside `cwd`. */
 	configPath?: string;
 
 	/**
@@ -19,21 +19,21 @@ export interface Options {
 	cwd?: string;
 }
 
-const PLUGIN_NAME = "@yummacss/postcss";
+const PLUGIN_NAME = "@stylecent/postcss";
 
 let cache: { key: string; css: string } | null = null;
 
 /**
- * Replaces the `@yummacss;` at-rule in a stylesheet with your generated CSS.
+ * Replaces the `@stylecent;` at-rule in a stylesheet with your generated CSS.
  *
  * @example
- * export default { plugins: { "@yummacss/postcss": {} } };
+ * export default { plugins: { "@stylecent/postcss": {} } };
  */
-const yummacss: PluginCreator<Options> = (options = {}) => ({
+const stylecent: PluginCreator<Options> = (options = {}) => ({
 	postcssPlugin: PLUGIN_NAME,
 	async Once(root, { result }) {
 		const markers: AtRule[] = [];
-		root.walkAtRules("yummacss", (atRule) => {
+		root.walkAtRules("stylecent", (atRule) => {
 			markers.push(atRule);
 		});
 
@@ -68,7 +68,7 @@ const yummacss: PluginCreator<Options> = (options = {}) => ({
 	},
 });
 
-yummacss.postcss = true;
+stylecent.postcss = true;
 
 function registerDependencies(
 	result: Result,
@@ -136,4 +136,4 @@ function globDirDependencies(
 	return Array.from(dependencies.values());
 }
 
-export default yummacss;
+export default stylecent;

@@ -1,41 +1,41 @@
 {
-	"name": "yummacss",
-	"version": "4.13.0",
+	"name": "stylecent",
+	"version": "1.0.0",
 	"private": true,
 	"description": "An atomic CSS framework.",
 	"keywords": [
 		"css-framework",
-		"typescript",
-		"yummacss"
+		"stylecent",
+		"typescript"
 	],
-	"homepage": "https://yummacss.com",
+	"homepage": "https://stylecentcss.com",
 	"license": "MIT",
 	"author": "Renildo Pereira",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/yummacss/yummacss.git"
+		"url": "git+https://github.com/stylecent/stylecentcss.git"
 	},
 	"scripts": {
 		"build": "pnpm -r --filter \"./packages/*\" build",
-		"build:site": "pnpm --filter yummacss-docs build",
+		"build:site": "pnpm --filter stylecent-docs build",
 		"bump": "node scripts/bump-version.mjs",
 		"check": "vp check",
-		"check:site": "pnpm --filter yummacss-docs check-types",
+		"check:site": "pnpm --filter stylecent-docs check-types",
 		"clean": "pnpm -r clean",
 		"dev": "pnpm -r --parallel --filter \"./packages/*\" dev",
-		"dev:site": "pnpm --filter yummacss-docs dev",
+		"dev:site": "pnpm --filter stylecent-docs dev",
 		"lint": "vp check --fix",
 		"pnpm:update": "pnpm self-update",
 		"publish-packages": "pnpm -r publish",
 		"release": "node scripts/release.mjs",
 		"sort": "sort-package-json \"package.json\" \"packages/**/package.json\"",
 		"test": "vp test run",
-		"test:site": "pnpm --filter yummacss-docs test",
+		"test:site": "pnpm --filter stylecent-docs test",
 		"test:watch": "vp test"
 	},
 	"devDependencies": {
+		"@stylecent/oxlint": "workspace:*",
 		"@types/node": "^25.0.3",
-		"@yummacss/lint": "workspace:*",
 		"oxlint": "^1.86.0",
 		"postcss": "^8.5.18",
 		"sort-package-json": "^3.6.1",

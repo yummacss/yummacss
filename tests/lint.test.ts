@@ -1,7 +1,7 @@
 import { join } from "node:path";
-import { validateClasses } from "@yummacss/nitro";
+import { validateClasses } from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
-import { extractClasses, lintProject } from "yummacss/services/lint";
+import { extractClasses, lintProject } from "stylecent/services/lint";
 
 const fixtureDir = join(__dirname, "fixtures", "lint-app");
 
@@ -43,7 +43,7 @@ describe("validateClasses (nitro)", () => {
 	});
 });
 
-describe("extractClasses (yummacss lint)", () => {
+describe("extractClasses (stylecent lint)", () => {
 	it("should only extract from class attribute contexts", () => {
 		const classes = extractClasses(
 			'const s = "not-a-class"; <div className="d:f p:4">, cn("m:2 c:white")',
@@ -85,7 +85,7 @@ describe("extractClasses (yummacss lint)", () => {
 	});
 });
 
-describe("lintProject (yummacss lint)", () => {
+describe("lintProject (stylecent lint)", () => {
 	it("should report unknown classes with their files", async () => {
 		const result = await lintProject({ cwd: fixtureDir });
 

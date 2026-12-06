@@ -1,5 +1,5 @@
 import { existsSync, writeFileSync } from "node:fs";
-import { configName, legacyConfigName } from "@yummacss/nitro";
+import { configName } from "@stylecent/nitro";
 import { m } from "../messages";
 import { fail, intro, outro, say } from "../ui";
 
@@ -15,7 +15,7 @@ export function configSource(cwd = process.cwd()): string {
 	);
 	const output = `./${dirs[0] ?? "src"}/styles.css`;
 
-	return `import { defineConfig } from "yummacss";
+	return `import { defineConfig } from "stylecent";
 
 export default defineConfig({
   source: [${globs.join(", ")}],
@@ -26,9 +26,7 @@ export default defineConfig({
 
 export function init(force = false): number {
 	intro();
-	const existing = [configName, legacyConfigName].find((name) =>
-		existsSync(name),
-	);
+	const existing = existsSync(configName) ? configName : undefined;
 	if (existing && !force) {
 		outro("next", m.init.exists(existing));
 		return 0;

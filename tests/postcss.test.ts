@@ -1,21 +1,21 @@
 import { join } from "node:path";
-import yummacss from "@yummacss/postcss";
+import stylecent from "@stylecent/postcss";
 import postcss from "postcss";
 import { describe, expect, it } from "vite-plus/test";
 
 const fixtureDir = join(__dirname, "fixtures", "plugin-app");
 
 function run(css: string, options = {}) {
-	return postcss([yummacss({ cwd: fixtureDir, ...options })]).process(css, {
+	return postcss([stylecent({ cwd: fixtureDir, ...options })]).process(css, {
 		from: join(fixtureDir, "in.css"),
 	});
 }
 
-describe("@yummacss/postcss", () => {
-	it("should replace the @yummacss; marker with generated CSS", async () => {
-		const result = await run("@yummacss;");
+describe("@stylecent/postcss", () => {
+	it("should replace the @stylecent; marker with generated CSS", async () => {
+		const result = await run("@stylecent;");
 
-		expect(result.css).not.toContain("@yummacss");
+		expect(result.css).not.toContain("@stylecent");
 		expect(result.css).toContain(".d\\:f");
 		expect(result.css).toContain(".ai\\:c");
 		expect(result.css).toContain(".bg\\:red-5");
@@ -26,7 +26,7 @@ describe("@yummacss/postcss", () => {
 
 	it("should preserve surrounding CSS", async () => {
 		const result = await run(
-			"body { margin: 0; }\n@yummacss;\n.after { color: red; }",
+			"body { margin: 0; }\n@stylecent;\n.after { color: red; }",
 		);
 
 		expect(result.css).toContain("body { margin: 0; }");
@@ -35,7 +35,7 @@ describe("@yummacss/postcss", () => {
 	});
 
 	it("should register file, config, and directory dependencies", async () => {
-		const result = await run("@yummacss;");
+		const result = await run("@stylecent;");
 
 		const dependencies = result.messages.filter(
 			(message) => message.type === "dependency",
@@ -45,7 +45,7 @@ describe("@yummacss/postcss", () => {
 		);
 
 		const files = dependencies.map((message) => message.file as string);
-		expect(files).toContain(join(fixtureDir, "yummacss.config.mjs"));
+		expect(files).toContain(join(fixtureDir, "stylecent.config.mjs"));
 		expect(files.some((file) => file.endsWith("App.tsx"))).toBe(true);
 		expect(files.some((file) => file.endsWith("Button.tsx"))).toBe(true);
 
@@ -63,7 +63,7 @@ describe("@yummacss/postcss", () => {
 	});
 
 	it("should accept an inline config", async () => {
-		const result = await run("@yummacss;", {
+		const result = await run("@stylecent;", {
 			config: {
 				source: ["src/**/*.tsx"],
 				safelist: ["c:black"],
@@ -76,6 +76,6 @@ describe("@yummacss/postcss", () => {
 		const files = result.messages
 			.filter((message) => message.type === "dependency")
 			.map((message) => message.file as string);
-		expect(files).not.toContain(join(fixtureDir, "yummacss.config.mjs"));
+		expect(files).not.toContain(join(fixtureDir, "stylecent.config.mjs"));
 	});
 });

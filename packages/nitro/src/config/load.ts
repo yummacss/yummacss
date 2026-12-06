@@ -2,12 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { isAbsolute, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import {
-	type Config,
-	ConfigSchema,
-	configName,
-	legacyConfigName,
-} from "./schema";
+import { type Config, ConfigSchema, configName } from "./schema";
 
 export interface LoadConfigOptions {
 	cwd?: string;
@@ -44,19 +39,8 @@ export async function loadConfig(
 	return { config: ConfigSchema.parse(userConfig), path };
 }
 
-const warned = new Set<string>();
-
-/** The config file in a folder: `yummacss.config.mjs`, else the legacy name. */
+/** The config file in a folder, or `null` when it has none. */
 export function findConfig(folder: string): string | null {
 	const path = join(folder, configName);
-	if (existsSync(path)) return path;
-	const legacy = join(folder, legacyConfigName);
-	if (!existsSync(legacy)) return null;
-	if (!warned.has(legacy)) {
-		warned.add(legacy);
-		console.warn(
-			`Yumma CSS: rename ${legacyConfigName} to ${configName}. The old name stops working in 5.0.`,
-		);
-	}
-	return legacy;
+	return existsSync(path) ? path : null;
 }

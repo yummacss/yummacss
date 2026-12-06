@@ -179,12 +179,12 @@ importers:
 
   .:
     devDependencies:
+      '@stylecent/oxlint':
+        specifier: workspace:*
+        version: link:packages/oxlint
       '@types/node':
         specifier: ^25.0.3
         version: 25.0.3
-      '@yummacss/lint':
-        specifier: workspace:*
-        version: link:packages/lint
       oxlint:
         specifier: ^1.86.0
         version: 1.88.0(oxlint-tsgolint@7.0.2004)(vite-plus@1.3.0(@types/node@25.0.3)(@vitest/ui@5.0.5)(esbuild@0.28.2)(tsx@4.23.15)(typescript@5.9.3)(unrun@0.2.21)(yaml@2.9.1))
@@ -204,7 +204,7 @@ importers:
         specifier: 'catalog:'
         version: 5.0.5(@types/node@25.0.3)(@vitest/browser-preview@5.0.5)(@vitest/ui@5.0.5)(@voidzero-dev/vite-plus-core@1.3.0(@types/node@25.0.3)(esbuild@0.28.2)(tsx@4.23.15)(typescript@5.9.3)(unrun@0.2.21)(yaml@2.9.1))(esbuild@0.28.2)(tsx@4.23.15)(typescript@5.9.3)(unrun@0.2.21)(yaml@2.9.1)
 
-  apps/yummacss.com:
+  apps/stylecentcss.com:
     dependencies:
       '@base-ui/react':
         specifier: ^1.9.0
@@ -239,6 +239,12 @@ importers:
       '@shikijs/transformers':
         specifier: 4.4.3
         version: 4.4.3
+      '@stylecent/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@stylecent/nitro':
+        specifier: workspace:*
+        version: link:../../packages/nitro
       '@tabler/icons-react':
         specifier: 3.50.0
         version: 3.50.0(react@19.3.0)
@@ -251,12 +257,6 @@ importers:
       '@vercel/speed-insights':
         specifier: ^2.0.0
         version: 2.0.0(next@16.4.1(@types/node@26.6.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
-      '@yummacss/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@yummacss/nitro':
-        specifier: workspace:*
-        version: link:../../packages/nitro
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -296,6 +296,9 @@ importers:
       remark-stringify:
         specifier: ^11.0.0
         version: 11.0.0
+      stylecent:
+        specifier: workspace:*
+        version: link:../../packages/cli
       unified:
         specifier: ^11.0.5
         version: 11.0.5
@@ -308,9 +311,6 @@ importers:
       web-features:
         specifier: ^3.48.0
         version: 3.48.0
-      yummacss:
-        specifier: workspace:*
-        version: link:../../packages/cli
     devDependencies:
       '@content-collections/cli':
         specifier: ^0.1.9
@@ -324,6 +324,9 @@ importers:
       '@fontsource/outfit':
         specifier: 5.1.0
         version: 5.1.0
+      '@stylecent/postcss':
+        specifier: workspace:*
+        version: link:../../packages/postcss
       '@types/culori':
         specifier: ^4.0.1
         version: 4.0.1
@@ -348,15 +351,9 @@ importers:
       '@types/three':
         specifier: ^0.186.0
         version: 0.186.0
-      '@yummacss/postcss':
-        specifier: workspace:*
-        version: link:../../packages/postcss
       mdast-util-mdx-jsx:
         specifier: ^3.2.0
         version: 3.2.0
-      opentype.js:
-        specifier: 1.3.4
-        version: 1.3.4
       remark-code-preview:
         specifier: ^1.2.6
         version: 1.2.6
@@ -381,10 +378,10 @@ importers:
 
   packages/cli:
     dependencies:
-      '@yummacss/core':
+      '@stylecent/core':
         specifier: workspace:*
         version: link:../core
-      '@yummacss/nitro':
+      '@stylecent/nitro':
         specifier: workspace:*
         version: link:../nitro
     devDependencies:
@@ -410,18 +407,9 @@ importers:
         specifier: 4.0.2
         version: 4.0.2
 
-  packages/lint:
-    dependencies:
-      '@yummacss/core':
-        specifier: workspace:*
-        version: link:../core
-      '@yummacss/nitro':
-        specifier: workspace:*
-        version: link:../nitro
-
   packages/nitro:
     dependencies:
-      '@yummacss/core':
+      '@stylecent/core':
         specifier: workspace:*
         version: link:../core
       fastest-levenshtein:
@@ -434,9 +422,18 @@ importers:
         specifier: ^4.3.4
         version: 4.3.6
 
+  packages/oxlint:
+    dependencies:
+      '@stylecent/core':
+        specifier: workspace:*
+        version: link:../core
+      '@stylecent/nitro':
+        specifier: workspace:*
+        version: link:../nitro
+
   packages/postcss:
     dependencies:
-      '@yummacss/nitro':
+      '@stylecent/nitro':
         specifier: workspace:*
         version: link:../nitro
     devDependencies:
@@ -446,7 +443,7 @@ importers:
 
   packages/vite:
     dependencies:
-      '@yummacss/nitro':
+      '@stylecent/nitro':
         specifier: workspace:*
         version: link:../nitro
       picomatch:
@@ -2757,11 +2754,6 @@ packages:
   oniguruma-to-es@4.3.6:
     resolution: {integrity: sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA==}
 
-  opentype.js@1.3.4:
-    resolution: {integrity: sha512-d2JE9RP/6uagpQAVtJoF0pJJA/fgai89Cc50Yp0EJHk+eLp6QQ7gBoblsnubRULNY132I0J1QKMJ+JTbMqz4sw==}
-    engines: {node: '>= 8.0.0'}
-    hasBin: true
-
   oxfmt@0.73.0:
     resolution: {integrity: sha512-Ke4xbpuzqIBP4bkd48q815RhqWNJqOBzxVA9199M4qcF0y0LtpUv7UTg1dJ5ea6jw0RBUDZvX3qOUMNmmxfxbw==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2998,9 +2990,6 @@ packages:
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
-  string.prototype.codepointat@0.2.1:
-    resolution: {integrity: sha512-2cBVCj6I4IOvEnjgO/hWqXjqBGsY+zwPmHl12Srk9IXSZ56Jwwmy+66XO5Iut/oQVR7t5ihYdLB0GMa4alEUcg==}
-
   stringify-entities@4.0.4:
     resolution: {integrity: sha512-IwfBptatlO+QCJUo19AqvrPNqlVMpW9YEL2LIVY+Rpv2qsjCGxaDLNRgeGsQWJhfItebuJhsGSLjaBbNSQ+ieg==}
 
@@ -3029,9 +3018,6 @@ packages:
 
   text-table@0.2.0:
     resolution: {integrity: sha512-N+8UisAXDGk8PFXP4HAzVR9nbfmVJ3zYLAWiTIoqC5v5isinhr+r5uaO8+7r3BMfuNIufIsA7RdpVgacC2cSpw==}
-
-  tiny-inflate@1.0.3:
-    resolution: {integrity: sha512-pkY1fj1cKHb2seWDy0B16HeWyczlJA9/WW3u3c4z/NiWDsO3DOU5D7nhTLE9CF0yXv/QZFY7sEJmj24dK+Rrqw==}
 
   tinybench@6.2.2:
     resolution: {integrity: sha512-nIZ2N2dFpjBsg2hgitKu7mA+FvsIJuGJOwysRngmVRRmWgR/UyPjwJj8c/fT/dhm8EkHnF5EOogRf+0Z2qrimA==}
@@ -5515,11 +5501,6 @@ snapshots:
       regex: 6.1.0
       regex-recursion: 6.0.2
 
-  opentype.js@1.3.4:
-    dependencies:
-      string.prototype.codepointat: 0.2.1
-      tiny-inflate: 1.0.3
-
   oxfmt@0.73.0(vite-plus@1.3.0(@types/node@25.0.3)(@vitest/ui@5.0.5)(esbuild@0.28.2)(tsx@4.23.15)(typescript@5.9.3)(unrun@0.2.21)(yaml@2.9.1)):
     dependencies:
       tinypool: 2.2.0
@@ -5841,8 +5822,7 @@ snapshots:
 
   semver@7.7.3: {}
 
-  semver@7.8.5:
-    optional: true
+  semver@7.8.5: {}
 
   serialize-error@13.0.2:
     dependencies:
@@ -5922,7 +5902,7 @@ snapshots:
       detect-newline: 4.0.1
       git-hooks-list: 4.2.1
       is-plain-obj: 4.1.0
-      semver: 7.7.3
+      semver: 7.8.5
       sort-object-keys: 2.1.0
       tinyglobby: 0.2.17
 
@@ -5935,8 +5915,6 @@ snapshots:
   space-separated-tokens@2.0.2: {}
 
   std-env@4.3.0: {}
-
-  string.prototype.codepointat@0.2.1: {}
 
   stringify-entities@4.0.4:
     dependencies:
@@ -5959,8 +5937,6 @@ snapshots:
   tagged-tag@1.0.0: {}
 
   text-table@0.2.0: {}
-
-  tiny-inflate@1.0.3: {}
 
   tinybench@6.2.2: {}
 
