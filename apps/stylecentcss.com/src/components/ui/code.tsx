@@ -45,7 +45,7 @@ export default function Code({
 
 	if (preview) {
 		return (
-			<div ref={ref} className="cs:d bg:surface">
+			<div ref={ref} className="bg:surface">
 				<TitleBar title={title} action={copyAction} />
 				<div className="oy:auto ob:c max-h:80">
 					{body ?? <pre className={`${PRE_CLASSES} ff:m lh:5`}>{children}</pre>}
@@ -56,14 +56,14 @@ export default function Code({
 
 	if (grouped) {
 		return (
-			<div ref={ref} className="cs:d">
+			<div ref={ref} className="">
 				{body ?? <pre className={`${PRE_CLASSES} lh:5`}>{children}</pre>}
 			</div>
 		);
 	}
 
 	return (
-		<div ref={ref} className="o:h my:4 cs:d bc:border bg:surface bw:1">
+		<div ref={ref} className="o:h my:4 bc:border bg:surface bw:1 br:xl">
 			<TitleBar title={title} action={copyAction} />
 			{body ?? <pre className={`${PRE_CLASSES} lh:5`}>{children}</pre>}
 		</div>
@@ -89,7 +89,7 @@ export function TitleBar({
 		<div className="d:f bc:border bg:page">
 			{title ? (
 				<div className="d:f ai:c px:6 py:2 brw:1 bc:border bg:surface">
-					<span className="c:accent fs:xs ff:m">{title}</span>
+					<span className="c:ink/70 fs:xs ff:m">{title}</span>
 				</div>
 			) : (
 				heightAnchor
@@ -112,7 +112,7 @@ export function CopyButton({
 	return (
 		<Button
 			onClick={onCopy}
-			className="d:f ai:c g:1 px:2 py:1 c:accent h:c:accent-4 fv:oc:ink fv:ow:2"
+			className="d:f ai:c g:1 px:2 py:1 c:ink/60 h:c:ink fv:oc:accent fv:ow:2"
 			aria-label="Copy code"
 		>
 			{copied ? <Check className="w:4 h:4" /> : <Copy className="w:4 h:4" />}

@@ -74,3 +74,14 @@
 [data-fold]:not([open]) > summary {
 	display: inline;
 }
+
+/* code takes its dark colors under a dark scheme, picked or from the device */
+html[data-theme="dark"] [style*="--shiki-dark"] {
+	color: var(--shiki-dark) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme="light"]) [style*="--shiki-dark"] {
+		color: var(--shiki-dark) !important;
+	}
+}

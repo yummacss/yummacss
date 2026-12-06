@@ -26,7 +26,7 @@ export default function Baseline({ path }: Props) {
 	const tone = TONE[level || "none"];
 
 	return (
-		<div className="mb:6 bc:border bg:surface bw:1">
+		<div className="mb:6 bc:border bg:surface bw:1 br:xl">
 			<div
 				className={`d:f fw:w ai:c jc:sb g:3 py:3 px:4 ff:m fs:sm ${tone.bg}`}
 			>

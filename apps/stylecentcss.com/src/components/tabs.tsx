@@ -19,7 +19,7 @@ export function Tabs({
 	return (
 		<BaseTabs.Root
 			defaultValue={defaultValue}
-			className={`bw:1 bc:border ${className}`}
+			className={`bw:1 bc:border br:lg ${className}`}
 			style={style}
 			{...props}
 		>
