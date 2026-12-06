@@ -22,14 +22,6 @@ export const metadata: Metadata = {
 		"css-native",
 		"utility classes",
 	],
-	icons: {
-		apple: "/apple-touch-icon.png",
-		// the .ico first, for browsers without SVG icons; the SVG last, so the rest pick it and follow the theme
-		icon: [
-			{ url: "/favicon.ico", sizes: "32x32" },
-			{ url: "/favicon.svg", type: "image/svg+xml" },
-		],
-	},
 	metadataBase: new URL("https://stylecentcss.com"),
 	openGraph: {
 		images: [

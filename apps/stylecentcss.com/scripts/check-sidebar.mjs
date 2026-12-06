@@ -44,7 +44,7 @@ const collections = [
 ];
 
 // pages reached from the footer rather than the reading order
-const UNLISTED = new Set(["docs/brand"]);
+const UNLISTED = new Set([]);
 
 const problems = [];
 

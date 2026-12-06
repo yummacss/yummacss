@@ -324,15 +324,9 @@ function Title({
 export default function OgImage({
 	spec,
 	theme = "light",
-	mark,
-	markRatio,
 }: {
 	spec: OgSpec;
 	theme?: OgTheme;
-	/** The product's logo for this theme, as a data URL. */
-	mark: string;
-	/** The logo's width over its height. */
-	markRatio: number;
 }) {
 	const c = PALETTES[theme];
 	return (
@@ -347,10 +341,16 @@ export default function OgImage({
 		>
 			<Rulers c={c} />
 			<div
-				style={{ position: "absolute", left: LEFT, top: 64, display: "flex" }}
+				style={{
+					position: "absolute",
+					left: LEFT,
+					top: 64,
+					display: "flex",
+					fontSize: 40,
+					color: c.ink,
+				}}
 			>
-				{/* biome-ignore lint/performance/noImgElement: ImageResponse draws a plain img */}
-				<img src={mark} width={64 * markRatio} height={64} alt="" />
+				stylecentcss
 			</div>
 			{spec.kind === "home" && <Home c={c} spec={spec} />}
 			{spec.kind === "title" && <Title c={c} spec={spec} />}

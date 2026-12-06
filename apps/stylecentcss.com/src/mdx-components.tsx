@@ -3,7 +3,6 @@ import Image from "next/image";
 import { Children, cloneElement, isValidElement } from "react";
 import Admonition, { Note, Warning } from "@/components/admonition";
 import Baseline from "@/components/baseline";
-import { BrandColors, BrandMarks } from "@/components/brand";
 import Cover from "@/components/cover";
 import {
 	Cursor,
@@ -71,8 +70,6 @@ const inHeading = (children: React.ReactNode) =>
 const components: MDXComponents = {
 	Admonition,
 	Baseline,
-	BrandColors,
-	BrandMarks,
 	Code,
 	CodeGroup,
 	Cover,
