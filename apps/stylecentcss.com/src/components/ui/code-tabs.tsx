@@ -45,8 +45,8 @@ export default function CodeTabs<T extends string>({
 							}}
 							className={`d:f ai:c px:6 py:2 brw:1 bc:border fs:sm ff:m ws:nw c:p a:none ${
 								selected
-									? "c:accent bg:surface"
-									: "c:accent-dim bg:transparent bbw:1"
+									? "c:ink bg:surface"
+									: "c:ink/50 h:c:ink/80 bg:transparent bbw:1"
 							}`}
 						>
 							{tab.label}
