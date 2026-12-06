@@ -219,7 +219,10 @@ const components: MDXComponents = {
 		props.className ? (
 			<blockquote {...props}>{children}</blockquote>
 		) : (
-			<blockquote className="pl:2 bc:accent bg:accent-dim/10 blw:2" {...props}>
+			<blockquote
+				className="pl:2 bc:accent bg:accent-dim/10 blw:2 br:lg"
+				{...props}
+			>
 				{children}
 			</blockquote>
 		),
@@ -233,8 +236,11 @@ const components: MDXComponents = {
 		props.className ? (
 			<table {...props}>{children}</table>
 		) : (
-			<div className="ox:auto my:6">
-				<table className="w:100% bc:border bg:transparent bc:c" {...props}>
+			<div className="ox:auto my:6 bw:1 bc:border br:xl">
+				<table
+					className="w:calc(100%+2px) m:calc(-1px) bc:border bg:transparent bc:c"
+					{...props}
+				>
 					{children}
 				</table>
 			</div>

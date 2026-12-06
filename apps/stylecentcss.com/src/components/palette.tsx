@@ -75,7 +75,7 @@ function FamilyRow({ family, shades }: { family: string; shades: string[] }) {
 						<span>{family}</span>
 						<span>{open ? "Close" : `${shades.length} shades`}</span>
 					</span>
-					<span aria-hidden className="d:f h:7 w:100%">
+					<span aria-hidden className="d:f h:7 w:100% o:h br:md">
 						{shades.map((shade, index) => (
 							<span
 								key={SHADE_LABELS[index]}

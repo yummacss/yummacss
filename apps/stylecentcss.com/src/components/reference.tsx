@@ -17,9 +17,9 @@ interface Props {
 	names?: string[];
 }
 
-// a scrolling table draws no outer border: its box does
+// the table draws no outer border: its box does
 const TABLE = "w:100% bc:c bc:border bg:surface ff:m fs:sm";
-const EDGE = "bw:1";
+const BOX = "ox:auto bw:1 bc:border br:xl";
 const HEAD =
 	"px:4 py:2 bbw:1 bc:border ta:l ff:system fs:xs fw:600 ls:2 tt:u c:silver-8";
 const CELL = "px:4 py:2";
@@ -50,7 +50,7 @@ function Table({
 }) {
 	const long = rows > LONG;
 	const table = (
-		<table className={long ? TABLE : `${TABLE} ${EDGE}`}>
+		<table className={TABLE}>
 			<thead>
 				<tr>
 					<th className={`${HEAD} w:30% p:st t:0 zi:10 bg:surface`}>
@@ -62,7 +62,7 @@ function Table({
 			<tbody>{children}</tbody>
 		</table>
 	);
-	if (!long) return <div className="ox:auto">{table}</div>;
+	if (!long) return <div className={BOX}>{table}</div>;
 	return (
 		<Scroller
 			className="max-h:96 o:h bc:border bw:1 br:xl bg:surface"
@@ -160,8 +160,8 @@ export function Variants({
 						{group.title}
 					</h3>
 					<Prose text={group.description} />
-					<div className="ox:auto">
-						<table className={`${TABLE} ${EDGE}`}>
+					<div className={BOX}>
+						<table className={TABLE}>
 							<tbody>
 								{group.lines.map((line) => (
 									<tr key={line.className} className={ROW}>
