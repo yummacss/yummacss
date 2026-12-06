@@ -3,18 +3,18 @@
 	"type": "light",
 	"colors": {
 		"editor.background": "#ffffff",
-		"editor.foreground": "#0f172a"
+		"editor.foreground": "#09090b"
 	},
 	"tokenColors": [
 		{
 			"settings": {
-				"foreground": "#0f172a"
+				"foreground": "#09090b"
 			}
 		},
 		{
 			"scope": ["comment", "punctuation.definition.comment"],
 			"settings": {
-				"foreground": "#64748b",
+				"foreground": "#71717a",
 				"fontStyle": "italic"
 			}
 		},
@@ -101,13 +101,13 @@
 		{
 			"scope": ["variable", "variable.other", "meta.definition.variable"],
 			"settings": {
-				"foreground": "#0f172a"
+				"foreground": "#09090b"
 			}
 		},
 		{
 			"scope": ["punctuation", "meta.brace", "keyword.operator"],
 			"settings": {
-				"foreground": "#475569"
+				"foreground": "#52525b"
 			}
 		},
 		{

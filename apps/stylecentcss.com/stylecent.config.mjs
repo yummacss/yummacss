@@ -10,13 +10,13 @@ export default defineConfig({
 			accent: { light: "#2563eb", dark: "#7aa7ff" },
 			// blue in both schemes, where accent turns pale in the dark
 			brand: "#296ff0",
-			border: { light: "#e2e8f0", dark: "#1f2937" },
-			code: { light: "#1d4ed8", dark: "#93c5fd" },
-			ink: { light: "#0f172a", dark: "#ffffff" },
-			hover: { light: "#f1f5f9", dark: "#111827" },
-			page: { light: "#f8fafc", dark: "#0b1120" },
-			press: { light: "#e2e8f0", dark: "#0a0f1c" },
-			surface: { light: "#ffffff", dark: "#111827" },
+			border: { light: "#e4e4e7", dark: "#27272a" },
+			code: { light: "#27272a", dark: "#e4e4e7" },
+			ink: { light: "#09090b", dark: "#fafafa" },
+			hover: { light: "#f4f4f5", dark: "#1f1f23" },
+			page: { light: "#ffffff", dark: "#09090b" },
+			press: { light: "#e4e4e7", dark: "#27272a" },
+			surface: { light: "#fafafa", dark: "#18181b" },
 			warning: { light: "#b4581a", dark: "#f0b27a" },
 		},
 		fonts: {
@@ -31,7 +31,7 @@ export default defineConfig({
 			"tactile-press":
 				"0 1px 2px #00000033, inset 0 0 6px 2px #ffffff3d, inset 0 1px 0 #ffffff40, 0 0 0 1px #296ff0",
 			raised:
-				"0 1px 2px light-dark(#0f172a14, #00000066), inset 0 1px 0 light-dark(#ffffff, #ffffff0f)",
+				"0 1px 2px light-dark(#09090b14, #00000066), inset 0 1px 0 light-dark(#ffffff, #ffffff0f)",
 		},
 		// base ui related
 		states: {

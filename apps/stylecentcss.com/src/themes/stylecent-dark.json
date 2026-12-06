@@ -2,19 +2,19 @@
 	"name": "stylecent-dark",
 	"type": "dark",
 	"colors": {
-		"editor.background": "#111827",
-		"editor.foreground": "#e2e8f0"
+		"editor.background": "#18181b",
+		"editor.foreground": "#e4e4e7"
 	},
 	"tokenColors": [
 		{
 			"settings": {
-				"foreground": "#e2e8f0"
+				"foreground": "#e4e4e7"
 			}
 		},
 		{
 			"scope": ["comment", "punctuation.definition.comment"],
 			"settings": {
-				"foreground": "#8b9bb4",
+				"foreground": "#a1a1aa",
 				"fontStyle": "italic"
 			}
 		},
@@ -101,13 +101,13 @@
 		{
 			"scope": ["variable", "variable.other", "meta.definition.variable"],
 			"settings": {
-				"foreground": "#e2e8f0"
+				"foreground": "#e4e4e7"
 			}
 		},
 		{
 			"scope": ["punctuation", "meta.brace", "keyword.operator"],
 			"settings": {
-				"foreground": "#94a3b8"
+				"foreground": "#a1a1aa"
 			}
 		},
 		{
