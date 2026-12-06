@@ -107,7 +107,7 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 								{!typed && (
 									<ProductLinks
 										heading="mb:2 px:7 c:ink/60 fs:sm fw:400"
-										link="p:r d:f ai:c g:2 h:10 px:7 fs:md us:none a:bg:surface fv:oc:ink fv:oo:-2 fv:ow:2"
+										link="p:r d:f f:1 ai:c g:2 h:10 mx:3 px:4 br:lg fs:md us:none a:bg:surface fv:oc:ink fv:oo:-2 fv:ow:2"
 										onNavigate={onClose}
 									/>
 								)}
@@ -132,10 +132,10 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 														<Drawer.Close
 															nativeButton={false}
 															render={<Link href={item.href} />}
-															className={`p:r d:f ai:c g:2 h:10 px:7 fs:md us:none a:bg:surface fv:oc:ink fv:oo:-2 fv:ow:2 ${
+															className={`p:r d:f ai:c g:2 h:10 mx:3 px:4 br:lg fs:md us:none a:bg:surface fv:oc:ink fv:oo:-2 fv:ow:2 ${
 																isActive
-																	? "c:accent td:u tds:d"
-																	: "c:ink/80 h:td:u"
+																	? "bg:accent/10 c:accent fw:500"
+																	: "c:ink/80 h:bg:hover"
 															}`}
 														>
 															<Match text={item.title} query={typed} />
@@ -144,8 +144,7 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 																	<span className="p:a w:px h:px o:h">
 																		, new in {item.since}
 																	</span>
-																	{/* positioned, so the row's underline stops at the title */}
-																	<span className="p:a t:0 r:7 b:0 d:f ai:c">
+																	<span className="p:a t:0 r:4 b:0 d:f ai:c">
 																		<Since version={item.since} />
 																	</span>
 																</>
