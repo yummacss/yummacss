@@ -1,7 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import decompress from "wawoff2/decompress";
 import OgImage, { type OgSpec, type OgTheme } from "@/components/og-image";
 import { docs } from "@/utils/docs";
 import { type Category, getReferenceData } from "@/utils/stylecent";
@@ -39,27 +38,18 @@ export async function ogImage(spec: OgSpec | null, theme: OgTheme = "light") {
 
 	const font = (file: string) =>
 		readFile(join(process.cwd(), "node_modules", file));
-	// the image renderer reads no woff2, which is all Geist ships
-	const [serif, quattro] = await Promise.all([
-		font("geist/dist/fonts/geist-serif/GeistSerif-Square.woff2").then(
-			decompress,
-		),
-		font(
-			"@fontsource/ia-writer-quattro/files/ia-writer-quattro-latin-400-normal.woff",
-		),
+	// the image renderer reads woff, not woff2
+	const [regular, semibold] = await Promise.all([
+		font("@fontsource/inter/files/inter-latin-400-normal.woff"),
+		font("@fontsource/inter/files/inter-latin-600-normal.woff"),
 	]);
 
 	return new ImageResponse(<OgImage spec={spec} theme={theme} />, {
 		width: 1200,
 		height: 630,
 		fonts: [
-			{
-				name: "Geist Serif",
-				data: Buffer.from(serif),
-				weight: 400,
-				style: "normal",
-			},
-			{ name: "Quattro", data: quattro, weight: 400, style: "normal" },
+			{ name: "Inter", data: regular, weight: 400, style: "normal" },
+			{ name: "Inter", data: semibold, weight: 600, style: "normal" },
 		],
 	});
 }

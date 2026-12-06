@@ -20,7 +20,7 @@
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.9.0",
-		"@fontsource/ia-writer-quattro": "^5.3.0",
+		"@fontsource/inter": "^5.3.0",
 		"@mdx-js/loader": "^3.1.1",
 		"@mdx-js/react": "^3.1.1",
 		"@next/mdx": "^16.3.8",
@@ -38,7 +38,6 @@
 		"@vercel/speed-insights": "^2.0.0",
 		"clsx": "^2.1.1",
 		"culori": "4.0.2",
-		"geist": "1.9.0",
 		"next": "16.4.1",
 		"next-mdx-remote-client": "^2.1.12",
 		"react": "19.3.0",
@@ -52,14 +51,12 @@
 		"stylecent": "workspace:*",
 		"unified": "^11.0.5",
 		"unist-util-visit": "^5.1.0",
-		"wawoff2": "^2.0.1",
 		"web-features": "^3.48.0"
 	},
 	"devDependencies": {
 		"@content-collections/cli": "^0.1.9",
 		"@content-collections/core": "^0.15.2",
 		"@content-collections/next": "^0.2.11",
-		"@fontsource/outfit": "5.1.0",
 		"@stylecent/postcss": "workspace:*",
 		"@types/culori": "^4.0.1",
 		"@types/hast": "3.0.5",

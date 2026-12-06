@@ -8,25 +8,25 @@ export type OgTheme = "light" | "dark";
 // the site's own tokens; `on` is what sits on the accent and fills the handles
 const PALETTES = {
 	light: {
-		page: "#f7f8fb",
+		page: "#f8fafc",
 		panel: "#ffffff",
-		rule: "#e3e6ef",
-		tick: "#8b91a3",
-		ink: "#14171f",
-		muted: "#6b7180",
-		accent: "#4c5fc7",
+		rule: "#e2e8f0",
+		tick: "#94a3b8",
+		ink: "#0f172a",
+		muted: "#64748b",
+		accent: "#2563eb",
 		on: "#ffffff",
 	},
 	// the canvas is the surface, as the site's boxes are, so it stands off the page
 	dark: {
-		page: "#1a1d2e",
-		panel: "#20243a",
-		rule: "#2c3152",
-		tick: "#5c6080",
+		page: "#111827",
+		panel: "#1f2937",
+		rule: "#374151",
+		tick: "#6b7280",
 		ink: "#ffffff",
-		muted: "#9a9db0",
-		accent: "#bec6f2",
-		on: "#151724",
+		muted: "#9ca3af",
+		accent: "#7aa7ff",
+		on: "#0b1120",
 	},
 };
 
@@ -179,7 +179,7 @@ function Selected({
 					borderRadius: 0,
 					background: c.accent,
 					color: c.on,
-					fontFamily: "Quattro",
+					fontFamily: "Inter",
 					fontSize: 18,
 					whiteSpace: "nowrap",
 				}}
@@ -203,7 +203,7 @@ const cursor = (c: Palette) => (
 	</svg>
 );
 
-// Geist Serif's average advance is about half its size, so a title fits by length
+// Inter's average advance is about half its size, so a title fits by length
 const titleSize = (text: string, width: number, max: number) =>
 	Math.min(max, Math.floor(width / (text.length * 0.53)));
 
@@ -222,7 +222,8 @@ function Home({
 				top: 306,
 				display: "flex",
 				flexDirection: "column",
-				fontFamily: "Geist Serif",
+				fontFamily: "Inter",
+				fontWeight: 600,
 				fontSize: 124,
 				lineHeight: 1.02,
 				color: c.ink,
@@ -273,7 +274,8 @@ function Title({
 				<Selected c={c} tag={spec.title} pad={14}>
 					<span
 						style={{
-							fontFamily: "Geist Serif",
+							fontFamily: "Inter",
+							fontWeight: 600,
 							fontSize: titleSize(spec.title, 960, 124),
 							lineHeight: 1,
 							color: c.ink,
@@ -287,7 +289,7 @@ function Title({
 				<div
 					style={{
 						display: "flex",
-						fontFamily: "Quattro",
+						fontFamily: "Inter",
 						fontSize: 30,
 						color: c.muted,
 						maxWidth: 1000,
@@ -308,7 +310,7 @@ function Title({
 								borderRadius: 0,
 								background: c.on,
 								color: c.accent,
-								fontFamily: "Quattro",
+								fontFamily: "Inter",
 								fontSize: 20,
 							}}
 						>

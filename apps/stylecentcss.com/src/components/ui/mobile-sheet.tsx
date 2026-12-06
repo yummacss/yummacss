@@ -85,7 +85,7 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 								aria-hidden
 								className="p:a t:2 l:0 r:0 w:14 h:1 mx:auto bg:border"
 							/>
-							<div className="d:f ai:c g:3 h:10 px:3 bc:border bg:surface c:ink/60 bw:1 fw:oc:ink fw:ow:2">
+							<div className="d:f ai:c g:3 h:10 px:3 bc:border bg:surface c:ink/60 bw:1 br:lg fw:oc:ink fw:ow:2">
 								<Search className="fs:0 w:4 h:4" />
 								<Input
 									type="text"

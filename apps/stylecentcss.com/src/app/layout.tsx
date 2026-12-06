@@ -1,7 +1,6 @@
 import "@/styles/globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { GeistSerifSquare } from "geist/font/serif/square";
 import type { Metadata } from "next";
 import JsonLd from "@/components/json-ld";
 import "@/fonts";
@@ -51,7 +50,7 @@ export default function RootLayout({
 }>) {
 	return (
 		<html
-			className={`sb:s spt:20 cs:ld s::bg:accent-dim/10 ${GeistSerifSquare.variable}`}
+			className="sb:s spt:20 cs:ld s::bg:accent-dim/10"
 			lang="en"
 			data-scroll-behavior="smooth"
 		>

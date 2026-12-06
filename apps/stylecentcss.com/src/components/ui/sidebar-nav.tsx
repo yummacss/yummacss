@@ -18,7 +18,7 @@ export function Since({ version }: { version: string }) {
 	return (
 		<span
 			aria-hidden
-			className="ml:auto d:if ai:c h:5 px:2 bg:hover bc:border bw:1 c:ink/70 fs:xs fvn:tn"
+			className="ml:auto d:if ai:c h:5 px:2 bg:hover bc:border bw:1 br:9999 c:ink/70 fs:xs fvn:tn"
 		>
 			{version}
 		</span>

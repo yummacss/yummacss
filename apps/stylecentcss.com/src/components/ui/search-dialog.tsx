@@ -34,7 +34,7 @@ interface SearchDialogProps {
 }
 
 const KBD =
-	"d:if ai:c jc:c h:5 px:1 bc:border bw:1 bg:transparent c:ink/60 fs:xs c:p h:bg:hover h:c:ink fv:oc:ink fv:ow:2";
+	"d:if ai:c jc:c h:5 px:1 bc:border bw:1 br:sm bg:transparent c:ink/60 fs:xs c:p h:bg:hover h:c:ink fv:oc:ink fv:ow:2";
 const LABEL = "px:3 py:1 c:ink/60 fs:xs ls:2 tt:u";
 
 /** The title with the typed text in the accent. */
@@ -59,7 +59,7 @@ function Details({
 				<Button
 					type="button"
 					onClick={() => onCopy(item)}
-					className="d:if ai:c h:8 px:3 w:fc bc:border bg:surface h:bg:hover a:bg:press c:ink bw:1 fs:sm fv:oc:ink fv:ow:2"
+					className="d:if ai:c h:8 px:3 w:fc bc:border bg:surface h:bg:hover a:bg:press c:ink bw:1 br:lg fs:sm fv:oc:ink fv:ow:2"
 				>
 					{copied ? "Copied" : "Copy hex"}
 				</Button>
@@ -327,7 +327,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 					<Dialog.Popup
 						data-chrome
 						aria-label="Search"
-						className="tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none d:f fd:c o:h w:100% h:dvh bg:page pe:auto @md:w:224 @md:max-w:calc(100vw-4rem) @md:h:144 @md:max-h:calc(100dvh-8rem) @md:bc:border @md:bw:1"
+						className="tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none d:f fd:c o:h w:100% h:dvh bg:page pe:auto @md:w:224 @md:max-w:calc(100vw-4rem) @md:h:144 @md:max-h:calc(100dvh-8rem) @md:bc:border @md:bw:1 @md:br:xl"
 						onKeyDown={handleKeyDown}
 					>
 						<div className="d:f fs:0 ai:c g:3 px:4 h:14 bc:border bbw:1">
@@ -337,7 +337,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 									type="button"
 									onClick={leave}
 									aria-label={`Back from ${category.title}`}
-									className="d:if fs:0 ai:c g:1 h:6 px:2 bc:border bg:transparent h:bg:hover c:ink/80 bw:1 fs:sm fv:oc:ink fv:ow:2"
+									className="d:if fs:0 ai:c g:1 h:6 px:2 bc:border bg:transparent h:bg:hover c:ink/80 bw:1 br:lg fs:sm fv:oc:ink fv:ow:2"
 								>
 									<NavArrowLeft className="w:3 h:3" />
 									{category.title}
@@ -362,7 +362,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 							/>
 							<Dialog.Close
 								aria-label="Close search"
-								className="d:if fs:0 ai:c jc:c h:6 px:2 bc:border bg:transparent c:ink/60 bw:1 fs:xs fv:oc:ink fv:ow:2"
+								className="d:if fs:0 ai:c jc:c h:6 px:2 bc:border bg:transparent c:ink/60 bw:1 br:sm fs:xs fv:oc:ink fv:ow:2"
 							>
 								Esc
 							</Dialog.Close>
@@ -437,7 +437,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 																		copy(item);
 																	}}
 																	onMouseEnter={() => setSelectedIndex(current)}
-																	className={`d:f fd:c g:1 p:1 bw:1 bg:transparent c:p ${selected ? "bc:ink/60" : "bc:transparent"}`}
+																	className={`d:f fd:c g:1 p:1 bw:1 br:lg bg:transparent c:p ${selected ? "bc:ink/60" : "bc:transparent"}`}
 																>
 																	<span
 																		className={`d:b h:8 ${SWATCH}`}

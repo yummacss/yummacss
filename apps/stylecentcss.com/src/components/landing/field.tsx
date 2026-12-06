@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import GradientASCII from "./gradient-ascii";
 
-/** The landing page's field of class initials, fading into indigo on either scheme. */
+/** The landing page's field of class initials, fading into blue on either scheme. */
 export default function Field() {
 	const [dark, setDark] = useState(false);
 
@@ -21,14 +21,14 @@ export default function Field() {
 			shape="pinch"
 			colors={
 				dark
-					? ["#151724", "#232a5c", "#3a49a8", "#4c5fc7"]
-					: ["#f7f8fb", "#c7cdf0", "#8796e4", "#4c5fc7"]
+					? ["#0b1120", "#172554", "#1d4ed8", "#2563eb"]
+					: ["#f8fafc", "#bfdbfe", "#60a5fa", "#2563eb"]
 			}
 			characters=" .:dfjcsbp"
 			cellSize={22}
 			glyphOpacity={1}
 			gradientOpacity={0.25}
-			fontFamily='"iA Writer Quattro", monospace'
+			fontFamily="Inter, sans-serif"
 			lightMode={!dark}
 			mouseInteraction={false}
 			intro={false}

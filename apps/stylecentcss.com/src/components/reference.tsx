@@ -65,7 +65,7 @@ function Table({
 	if (!long) return <div className="ox:auto">{table}</div>;
 	return (
 		<Scroller
-			className="max-h:96 bc:border bw:1 bg:surface"
+			className="max-h:96 o:h bc:border bw:1 br:xl bg:surface"
 			viewportClassName="ox:auto"
 		>
 			{table}
