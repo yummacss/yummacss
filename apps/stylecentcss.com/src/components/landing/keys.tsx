@@ -8,8 +8,10 @@ import { type ReactNode, useState } from "react";
 
 const BUTTON =
 	"d:if ai:c jc:c g:3 h:11 px:5 fs:sm td:none bw:1 br:lg fv:oc:ink fv:ow:2";
-const PRIMARY = "bg:brand bc:brand c:white";
-const SECONDARY = "bg:surface bc:border c:ink";
+const PRIMARY =
+	"bg:brand bc:transparent c:white bs-o:tactile h:bg:brand/95 a:bs-o:tactile-press a:tty:px";
+const SECONDARY =
+	"bg:surface bc:border c:ink bs-o:raised h:bg:hover a:bg:press";
 
 /** The key that triggers a button, drawn inside it. */
 function Key({ hotkey, primary }: { hotkey: LetterKey; primary?: boolean }) {

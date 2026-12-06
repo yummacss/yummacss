@@ -23,17 +23,17 @@ import {
 } from "@shikijs/transformers";
 import type { Element, Root } from "hast";
 import { decorateCodeHast } from "@/lib/code-decorate.mjs";
-import eclipsa from "@/themes/eclipsa.json";
+import dark from "@/themes/stylecent-dark.json";
+import light from "@/themes/stylecent-light.json";
 
-const theme = eclipsa as unknown as ThemeRegistrationAny;
-const THEME_NAME = eclipsa.name ?? "eclipsa";
+const THEMES = [light, dark] as unknown as ThemeRegistrationAny[];
 
 let highlighter: HighlighterCore | null = null;
 
 function get(): HighlighterCore {
 	if (!highlighter) {
 		highlighter = createHighlighterCoreSync({
-			themes: [theme],
+			themes: THEMES,
 			langs: [
 				html,
 				css,
@@ -66,7 +66,8 @@ export function highlight(
 
 	const hast: Root = shiki.codeToHast(code, {
 		lang: resolved,
-		theme: THEME_NAME,
+		// light by default; globals.css swaps in --shiki-dark under a dark scheme
+		themes: { light: light.name, dark: dark.name },
 		meta: { __raw: meta ?? "" },
 		transformers: [
 			transformerNotationDiff(),

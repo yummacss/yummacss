@@ -45,7 +45,7 @@ export default function Code({
 
 	if (preview) {
 		return (
-			<div ref={ref} className="cs:d bg:surface">
+			<div ref={ref} className="bg:surface">
 				<TitleBar title={title} action={copyAction} />
 				<div className="oy:auto ob:c max-h:80">
 					{body ?? <pre className={`${PRE_CLASSES} ff:m lh:5`}>{children}</pre>}
@@ -56,14 +56,14 @@ export default function Code({
 
 	if (grouped) {
 		return (
-			<div ref={ref} className="cs:d">
+			<div ref={ref} className="">
 				{body ?? <pre className={`${PRE_CLASSES} lh:5`}>{children}</pre>}
 			</div>
 		);
 	}
 
 	return (
-		<div ref={ref} className="o:h my:4 cs:d bc:border bg:surface bw:1 br:xl">
+		<div ref={ref} className="o:h my:4 bc:border bg:surface bw:1 br:xl">
 			<TitleBar title={title} action={copyAction} />
 			{body ?? <pre className={`${PRE_CLASSES} lh:5`}>{children}</pre>}
 		</div>

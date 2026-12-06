@@ -14,7 +14,7 @@ const preloadSearch = () => {
 };
 
 const SQUARE =
-	"d:f ai:c jc:c w:9 h:9 bc:border bg:surface a:bg:press c:ink bw:1 br:lg fv:oc:ink fv:ow:2";
+	"d:f ai:c jc:c w:9 h:9 bc:border bg:surface a:bg:press c:ink bw:1 br:9999 bs-o:raised fv:oc:ink fv:ow:2";
 
 /** The landing page's bar: the logo, search, GitHub and Get started, with no links in between. */
 export default function LandingHeader() {
