@@ -100,4 +100,4 @@ export function swatchStyle(color: string): CSSProperties {
 }
 
 /** The classes that draw a swatch from `swatchStyle`. */
-export const SWATCH = "bg:var(--swatch) bw:1 bc:var(--edge)";
+export const SWATCH = "bg:var(--swatch) bw:1 bc:var(--edge) br:md";

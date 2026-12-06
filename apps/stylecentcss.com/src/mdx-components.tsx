@@ -219,7 +219,10 @@ const components: MDXComponents = {
 		props.className ? (
 			<blockquote {...props}>{children}</blockquote>
 		) : (
-			<blockquote className="pl:2 bc:accent bg:accent-dim/10 blw:2" {...props}>
+			<blockquote
+				className="pl:2 bc:accent bg:accent-dim/10 blw:2 br:lg"
+				{...props}
+			>
 				{children}
 			</blockquote>
 		),
@@ -233,8 +236,8 @@ const components: MDXComponents = {
 		props.className ? (
 			<table {...props}>{children}</table>
 		) : (
-			<div className="ox:auto my:6">
-				<table className="w:100% bc:border bg:transparent bc:c" {...props}>
+			<div className="ox:auto my:6 bw:1 bc:border br:xl bg:surface">
+				<table className="w:100% min-w:176 bc:c fs:sm" {...props}>
 					{children}
 				</table>
 			</div>
@@ -243,23 +246,32 @@ const components: MDXComponents = {
 		props.className ? (
 			<thead {...props}>{children}</thead>
 		) : (
-			<thead className="bg:surface" {...props}>
-				{children}
-			</thead>
+			<thead {...props}>{children}</thead>
 		),
 	th: ({ children, ...props }) =>
 		props.className ? (
 			<th {...props}>{children}</th>
 		) : (
-			<th className="px:4 py:2 bc:border c:ink bw:1 ta:l fw:500" {...props}>
+			<th
+				className="px:3 py:2 bbw:1 bc:border c:ink ta:l va:b fw:500 @md:px:4"
+				{...props}
+			>
 				{children}
 			</th>
+		),
+	tr: ({ children, ...props }) =>
+		props.className ? (
+			<tr {...props}>{children}</tr>
+		) : (
+			<tr className="bbw:1 bc:border lc:bbw:0" {...props}>
+				{children}
+			</tr>
 		),
 	td: ({ children, ...props }) =>
 		props.className ? (
 			<td {...props}>{children}</td>
 		) : (
-			<td className="px:4 py:2 bc:border c:ink/80 bw:1" {...props}>
+			<td className="px:3 py:3 c:ink/80 va:t @md:px:4 @md:py:2" {...props}>
 				{children}
 			</td>
 		),

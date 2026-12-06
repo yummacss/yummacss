@@ -31,7 +31,7 @@ export default function ProductLinks({
 								href={href}
 								onClick={onNavigate}
 								aria-current={isActive ? "page" : undefined}
-								className={`${link} ${isActive ? "c:accent td:u tds:d" : "c:ink/70 h:c:accent"}`}
+								className={`${link} ${isActive ? "bg:accent/10 c:accent fw:500" : "c:ink/70 h:c:accent"}`}
 							>
 								{title}
 							</Link>
