@@ -101,7 +101,7 @@ function FamilyRow({ family, shades }: { family: string; shades: string[] }) {
 			</Collapsible.Root>
 			<div className="d:none @md:d:f ai:c g:3">
 				<p className="m:0 ff:m fs:sm c:ink/60 w:20 min-w:20">{family}</p>
-				<div className="d:f g:2 f:1 min-w:0">
+				<div className="d:f jc:sb g:2 f:1 min-w:0">
 					{shades.map((shade, index) => (
 						<ColorSwatch
 							key={SHADE_LABELS[index]}
@@ -148,11 +148,11 @@ function ColorSwatch({
 		<Button
 			onClick={handleClick}
 			aria-label={`${name} ${label}: ${shade}${copied ? ", copied" : ""}`}
-			className={`d:f fd:c ai:c g:1 min-w:0 p:0 bw:0 bg:transparent c:p br:9999 fv:oc:ink fv:oo:2 fv:ow:2 ${tile ? "" : "f:1"}`}
+			className="d:f fd:c ai:c g:1 fs:0 p:0 bw:0 bg:transparent c:p br:9999 fv:oc:ink fv:oo:2 fv:ow:2"
 		>
 			<span
 				aria-hidden
-				className={`d:f ai:c jc:c ${tile ? "w:12" : "w:100% max-w:10"} ar:1/1 ${ink} ${DOT}`}
+				className={`d:f ai:c jc:c ${tile ? "w:12" : "w:5"} ar:1/1 ${ink} ${DOT}`}
 				style={swatchStyle(shade)}
 			>
 				{copied && <Check className="w:3 h:3" />}

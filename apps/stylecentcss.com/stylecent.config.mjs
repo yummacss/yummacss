@@ -8,15 +8,18 @@ export default defineConfig({
 			"diff-add": { light: "#2e7d5b", dark: "#a8e1ad" },
 			"diff-remove": { light: "#a8372b", dark: "#e1a8a8" },
 			accent: { light: "#2563eb", dark: "#7aa7ff" },
-			// blue in both schemes, where accent turns pale in the dark
+			// blue in both schemes, where accent turns pale in the dark; the greys are Stylecent's slate
 			brand: "#296ff0",
-			border: { light: "#e2e8f0", dark: "#262626" },
+			border: {
+				light: "oklch(0.901 0.041 257)",
+				dark: "oklch(0.331 0.041 257)",
+			},
 			code: { light: "#1d4ed8", dark: "#93c5fd" },
-			ink: { light: "#0f172a", dark: "#ffffff" },
-			hover: { light: "#f1f5f9", dark: "#1c1c1c" },
-			page: { light: "#f8fafc", dark: "#0a0a0a" },
-			press: { light: "#e2e8f0", dark: "#050505" },
-			surface: { light: "#ffffff", dark: "#141414" },
+			ink: { light: "oklch(0.22 0.041 257)", dark: "#ffffff" },
+			hover: { light: "oklch(0.97 0.014 257)", dark: "oklch(0.276 0.041 257)" },
+			page: { light: "oklch(0.97 0.014 257)", dark: "oklch(0.22 0.041 257)" },
+			press: { light: "oklch(0.901 0.041 257)", dark: "oklch(0.19 0.041 257)" },
+			surface: { light: "#ffffff", dark: "oklch(0.276 0.041 257)" },
 			warning: { light: "#b4581a", dark: "#f0b27a" },
 		},
 		fonts: {
