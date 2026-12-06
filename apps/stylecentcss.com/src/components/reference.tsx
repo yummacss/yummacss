@@ -21,8 +21,8 @@ interface Props {
 const TABLE = "w:100% bc:c bc:border bg:surface ff:m fs:sm";
 const BOX = "ox:auto bw:1 bc:border br:xl";
 const HEAD =
-	"px:4 py:2 bbw:1 bc:border ta:l ff:system fs:xs fw:600 ls:2 tt:u c:silver-8";
-const CELL = "px:4 py:2";
+	"px:3 py:2 bbw:1 bc:border ta:l ff:system fs:xs fw:600 ls:2 tt:u c:silver-8 @md:px:4";
+const CELL = "px:3 py:3 va:t @md:px:4 @md:py:2";
 // rows draw the lines between them, so the last one leaves the edge to the box
 const ROW = "bbw:1 bc:border lc:bbw:0";
 

@@ -8,10 +8,12 @@ import {
 	generateShades,
 	isLight,
 	SHADE_LABELS,
-	SWATCH,
 	swatchStyle,
 	toHex,
 } from "@/utils/colors";
+
+// a swatch drawn as a circle, its edge from the shade
+const DOT = "bg:var(--swatch) bw:1 bc:var(--edge) br:9999";
 
 interface ColorItem {
 	name: string;
@@ -75,17 +77,17 @@ function FamilyRow({ family, shades }: { family: string; shades: string[] }) {
 						<span>{family}</span>
 						<span>{open ? "Close" : `${shades.length} shades`}</span>
 					</span>
-					<span aria-hidden className="d:f h:7 w:100% o:h br:md">
+					<span aria-hidden className="d:f jc:sb w:100%">
 						{shades.map((shade, index) => (
 							<span
 								key={SHADE_LABELS[index]}
-								className="f:1 bg:var(--swatch)"
+								className={`w:5 h:5 ${DOT}`}
 								style={swatchStyle(shade)}
 							/>
 						))}
 					</span>
 				</Collapsible.Trigger>
-				<Collapsible.Panel className="d:g gtc:4 g:px">
+				<Collapsible.Panel className="d:g gtc:4 g:3 py:2">
 					{shades.map((shade, index) => (
 						<ColorSwatch
 							key={SHADE_LABELS[index]}
@@ -99,7 +101,7 @@ function FamilyRow({ family, shades }: { family: string; shades: string[] }) {
 			</Collapsible.Root>
 			<div className="d:none @md:d:f ai:c g:3">
 				<p className="m:0 ff:m fs:sm c:ink/60 w:20 min-w:20">{family}</p>
-				<div className="d:f g:px f:1 min-w:0">
+				<div className="d:f g:2 f:1 min-w:0">
 					{shades.map((shade, index) => (
 						<ColorSwatch
 							key={SHADE_LABELS[index]}
@@ -134,28 +136,29 @@ function ColorSwatch({
 		setTimeout(() => setCopied(false), 1500);
 	};
 
+	const text = tile
+		? label === "Base"
+			? name
+			: `${name}-${label}`
+		: label === "Base"
+			? ""
+			: label;
+
 	return (
 		<Button
 			onClick={handleClick}
 			aria-label={`${name} ${label}: ${shade}${copied ? ", copied" : ""}`}
-			className={`d:f fd:c jc:sb ai:fs min-w:0 ${tile ? "h:13 p:2" : "f:1 h:10 p:1"} c:p ff:m fs:xs lh:1 fv:oc:ink fv:oo:2 fv:ow:2 ${ink} ${SWATCH}`}
-			style={swatchStyle(shade)}
+			className={`d:f fd:c ai:c g:1 min-w:0 p:0 bw:0 bg:transparent c:p br:9999 fv:oc:ink fv:oo:2 fv:ow:2 ${tile ? "" : "f:1"}`}
 		>
-			{copied ? (
-				<Check aria-hidden className="w:3 h:3" />
-			) : (
-				<span aria-hidden className="fs:sm fw:500">
-					Aa
-				</span>
-			)}
-			<span aria-hidden className="o:80">
-				{tile
-					? label === "Base"
-						? name
-						: `${name}-${label}`
-					: label === "Base"
-						? ""
-						: label}
+			<span
+				aria-hidden
+				className={`d:f ai:c jc:c ${tile ? "w:12" : "w:100% max-w:10"} ar:1/1 ${ink} ${DOT}`}
+				style={swatchStyle(shade)}
+			>
+				{copied && <Check className="w:3 h:3" />}
+			</span>
+			<span aria-hidden className="h:3 ff:m fs:xs lh:1 c:ink/60">
+				{text}
 			</span>
 		</Button>
 	);

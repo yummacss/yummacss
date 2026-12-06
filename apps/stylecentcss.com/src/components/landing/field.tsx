@@ -21,7 +21,7 @@ export default function Field() {
 			shape="pinch"
 			colors={
 				dark
-					? ["#0b1120", "#172554", "#1d4ed8", "#2563eb"]
+					? ["#0a0a0a", "#172554", "#1d4ed8", "#2563eb"]
 					: ["#f8fafc", "#bfdbfe", "#60a5fa", "#2563eb"]
 			}
 			characters=" .:dfjcsbp"
