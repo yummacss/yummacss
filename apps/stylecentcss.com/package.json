@@ -51,7 +51,7 @@
 		"stylecent": "workspace:*",
 		"unified": "^11.0.5",
 		"unist-util-visit": "^5.1.0",
-		"web-features": "^3.48.0"
+		"web-features": "^3.49.0"
 	},
 	"devDependencies": {
 		"@content-collections/cli": "^0.1.9",
