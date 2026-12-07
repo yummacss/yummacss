@@ -3,7 +3,7 @@ import {
 	opacity,
 	pseudoClasses,
 	pseudoElements,
-} from "@yummacss/core";
+} from "@stylecent/core";
 import { describe, expect, it } from "vite-plus/test";
 
 describe("Variant Exports", () => {

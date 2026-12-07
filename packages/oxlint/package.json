@@ -1,0 +1,51 @@
+{
+	"name": "@stylecent/oxlint",
+	"version": "1.0.0",
+	"description": "Lint rules for Stylecent, for Oxlint",
+	"keywords": [
+		"ai",
+		"css-framework",
+		"eslint-plugin",
+		"lint",
+		"linter",
+		"oxlint",
+		"stylecent",
+		"typescript"
+	],
+	"homepage": "https://stylecentcss.com",
+	"license": "MIT",
+	"author": "Renildo Pereira",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/stylecent/stylecentcss.git",
+		"directory": "packages/oxlint"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"module": "dist/index.mjs",
+	"types": "dist/index.d.mts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.mts",
+			"default": "./dist/index.mjs"
+		}
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"scripts": {
+		"build": "vp pack",
+		"dev": "vp pack --watch",
+		"prepublishOnly": "pnpm build"
+	},
+	"dependencies": {
+		"@stylecent/core": "workspace:*",
+		"@stylecent/nitro": "workspace:*"
+	},
+	"engines": {
+		"node": "^20.19.0 || >=22.12.0"
+	}
+}

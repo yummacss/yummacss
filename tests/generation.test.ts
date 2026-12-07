@@ -1,5 +1,5 @@
-import { coreUtils } from "@yummacss/core";
-import { generator } from "@yummacss/nitro";
+import { coreUtils } from "@stylecent/core";
+import { generator } from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
 
 describe("Utility Generation", () => {

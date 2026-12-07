@@ -1,10 +1,10 @@
-import { coreUtils } from "@yummacss/core";
+import { coreUtils } from "@stylecent/core";
 import {
 	type Config,
 	ConfigSchema,
 	generator,
 	validateClasses,
-} from "@yummacss/nitro";
+} from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
 import { normalizeCSS } from "../packages/nitro/src/normalize";
 import { tokenizer } from "../packages/nitro/src/tokenizer";
@@ -158,12 +158,22 @@ describe("CSS functions", () => {
 		["w:max(min-content,10rem)", "width: max(min-content,10rem);"],
 		["m:calc(-1*var(--gap))", "margin: calc(-1*var(--gap));"],
 		["c:var(--brand)", "color: var(--brand);"],
+		[
+			"tty:calc(var(--a)+var(--b))",
+			"transform: translateY(calc(var(--a) + var(--b)));",
+		],
 		["max-h:calc(100dvh-5rem)", ".max-h\\:calc\\(100dvh-5rem\\)"],
+		["td:calc(40ms)", "transition-delay: calc(40ms);"],
+		["adu:calc(460ms)", "animation-duration: calc(460ms);"],
+		[
+			"tdu:max(150ms,var(--speed))",
+			"transition-duration: max(150ms,var(--speed));",
+		],
 	])("%s writes %s", (className, expected) => {
 		expect(css(className)).toContain(expected);
 	});
 
-	it("refuses math where a length makes no sense, and unknown functions", () => {
+	it("refuses math where no length or time fits, and unknown functions", () => {
 		const classes = ["d:calc(1+1)", "w:attr(width)", "w:calc(100%", "w:37px"];
 
 		expect(invalid(classes)).toEqual(classes);

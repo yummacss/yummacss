@@ -9,7 +9,7 @@ import {
 	type Utilities,
 	type Utility,
 	valueRenames,
-} from "@yummacss/core";
+} from "@stylecent/core";
 import { distance as levenshtein } from "fastest-levenshtein";
 import type { Config } from "./config/schema";
 import { normalizeCSS } from "./normalize";
@@ -259,8 +259,8 @@ export function suggestClasses(
 
 		if (!className) continue;
 
-		// m--4 is the 3.x negative. folding hides the second dash, so the minus
-		// has to be carried across by hand or the answer comes back positive
+		// m--4 is a dashed guess at a negative. folding hides the second dash, so
+		// the minus has to be carried across by hand or the answer comes back positive
 		const negative = className.match(/^([a-z]+)--(.+)$/);
 		if (negative?.[1] && negative[2]) {
 			const candidate = `${negative[1]}:-${negative[2]}`;
@@ -297,7 +297,7 @@ export function suggestClasses(
 			}
 			const distance = levenshtein(folded, foldedCandidate);
 			if (distance > maxDistance) continue;
-			// folding leaves a 3.x class at distance zero from its 4.0 spelling,
+			// folding leaves a dashed guess at distance zero from the real class,
 			// which is the best suggestion there is, not the absence of one
 			if (distance === 0 && candidate === className) continue;
 
@@ -489,8 +489,9 @@ function matchValue(
 }
 
 const FUNCTION = /^(calc|clamp|min|max|var)\((.*)\)$/;
-const LENGTH = /\d(?:rem|px|em|%|vw|vh|dvh|svh|lvh|ch)$/;
-const takesLength = new WeakMap<Utility, boolean>();
+// a wrapped value, such as translateY(1rem), ends on its closing paren
+const DIMENSION = /\d(?:rem|px|em|%|vw|vh|dvh|svh|lvh|ch|ms|s)\)?$/;
+const takesDimension = new WeakMap<Utility, boolean>();
 
 /** A `calc()`, `clamp()`, `min()`, `max()` or `var()` value, as CSS writes it. */
 function functionValue(value: string, util: Utility): string | null {
@@ -498,14 +499,14 @@ function functionValue(value: string, util: Utility): string | null {
 	const match = FUNCTION.exec(value);
 	if (!match || !balanced(value)) return null;
 
-	// var() is any value; the math functions only make sense where a length does
+	// var() is any value; the math functions only make sense where a length or a time does
 	if (match[1] !== "var") {
-		let lengths = takesLength.get(util);
-		if (lengths === undefined) {
-			lengths = Object.values(util.values).some((v) => LENGTH.test(v));
-			takesLength.set(util, lengths);
+		let dimensions = takesDimension.get(util);
+		if (dimensions === undefined) {
+			dimensions = Object.values(util.values).some((v) => DIMENSION.test(v));
+			takesDimension.set(util, dimensions);
 		}
-		if (!lengths) return null;
+		if (!dimensions) return null;
 	}
 
 	return spaceOperators(value);
@@ -604,9 +605,14 @@ function applyOpacity(value: string, percentage: string): string {
 	return `color-mix(in oklch, ${value} ${percentage}, transparent)`;
 }
 
+const flip = (part: string) =>
+	part.startsWith("-") ? part.slice(1) : `-${part}`;
+
 function negateValue(value: string): string | null {
-	if (/^-?[\d.]/.test(value)) {
-		return value.startsWith("-") ? value.slice(1) : `-${value}`;
+	// a two-value translate, such as 50% 50%, turns on both axes
+	const parts = value.split(" ");
+	if (parts.every((part) => /^-?[\d.]/.test(part))) {
+		return parts.map(flip).join(" ");
 	}
 
 	const functionMatch = value.match(/^([a-zA-Z]+\()(-?[\d.]+)(.*)$/);

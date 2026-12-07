@@ -1,22 +1,22 @@
 {
-	"name": "yummacss",
-	"version": "4.13.0",
-	"description": "An atomic CSS framework.",
+	"name": "stylecent",
+	"version": "1.0.0",
+	"description": "The lightest CSS your agent will ever write",
 	"keywords": [
 		"css-framework",
-		"typescript",
-		"yummacss"
+		"stylecent",
+		"typescript"
 	],
-	"homepage": "https://yummacss.com",
+	"homepage": "https://stylecentcss.com",
 	"license": "MIT",
 	"author": "Renildo Pereira",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/yummacss/yummacss.git",
+		"url": "git+https://github.com/stylecent/stylecentcss.git",
 		"directory": "packages/cli"
 	},
 	"bin": {
-		"yummacss": "./dist/cli.mjs"
+		"stylecent": "./dist/cli.mjs"
 	},
 	"files": [
 		"dist"
@@ -42,8 +42,8 @@
 		"prepublishOnly": "pnpm build"
 	},
 	"dependencies": {
-		"@yummacss/core": "workspace:*",
-		"@yummacss/nitro": "workspace:*"
+		"@stylecent/core": "workspace:*",
+		"@stylecent/nitro": "workspace:*"
 	},
 	"devDependencies": {
 		"@clack/prompts": "^1.8.1",

@@ -1,7 +1,7 @@
 import { join } from "node:path";
-import { validateClasses } from "@yummacss/nitro";
+import { validateClasses } from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
-import { extractClasses, lintProject } from "yummacss/services/lint";
+import { extractClasses, lintProject } from "stylecent/services/lint";
 
 const fixtureDir = join(__dirname, "fixtures", "lint-app");
 
@@ -43,7 +43,7 @@ describe("validateClasses (nitro)", () => {
 	});
 });
 
-describe("extractClasses (yummacss lint)", () => {
+describe("extractClasses (stylecent lint)", () => {
 	it("should only extract from class attribute contexts", () => {
 		const classes = extractClasses(
 			'const s = "not-a-class"; <div className="d:f p:4">, cn("m:2 c:white")',
@@ -64,9 +64,28 @@ describe("extractClasses (yummacss lint)", () => {
 		expect(classes.has("d:f")).toBe(true);
 		expect(classes.has("p:4")).toBe(true);
 	});
+
+	it("should extract classes with a function value", () => {
+		const classes = extractClasses(
+			'<i class="d:f zz:calc(1px) td:calc(40ms) w:min(100%,calc(100vw-2rem))"></i>',
+		);
+
+		expect(classes.has("zz:calc(1px)")).toBe(true);
+		expect(classes.has("td:calc(40ms)")).toBe(true);
+		expect(classes.has("w:min(100%,calc(100vw-2rem))")).toBe(true);
+	});
+
+	it("should report a function value that builds nothing", () => {
+		const { invalid } = validateClasses(
+			["zz:calc(1px)", "d:calc(1+1)", "w:calc(100%-2rem)"],
+			{},
+		);
+
+		expect(invalid).toEqual(["zz:calc(1px)", "d:calc(1+1)"]);
+	});
 });
 
-describe("lintProject (yummacss lint)", () => {
+describe("lintProject (stylecent lint)", () => {
 	it("should report unknown classes with their files", async () => {
 		const result = await lintProject({ cwd: fixtureDir });
 

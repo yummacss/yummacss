@@ -1,18 +1,18 @@
 {
-	"name": "@yummacss/nitro",
-	"version": "4.13.0",
-	"description": "Fast CSS generation for Yumma CSS",
+	"name": "@stylecent/nitro",
+	"version": "1.0.0",
+	"description": "Fast CSS generation for Stylecent",
 	"keywords": [
 		"css-framework",
-		"typescript",
-		"yummacss"
+		"stylecent",
+		"typescript"
 	],
-	"homepage": "https://yummacss.com",
+	"homepage": "https://stylecentcss.com",
 	"license": "MIT",
 	"author": "Renildo Pereira",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/yummacss/yummacss.git",
+		"url": "git+https://github.com/stylecent/stylecentcss.git",
 		"directory": "packages/nitro"
 	},
 	"files": [
@@ -41,7 +41,7 @@
 		"prepublishOnly": "pnpm build"
 	},
 	"dependencies": {
-		"@yummacss/core": "workspace:*",
+		"@stylecent/core": "workspace:*",
 		"fastest-levenshtein": "^1.0.16",
 		"tinyglobby": "^0.2.15",
 		"zod": "^4.3.4"

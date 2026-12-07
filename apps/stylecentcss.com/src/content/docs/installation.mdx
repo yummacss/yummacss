@@ -1,0 +1,184 @@
+---
+title: Installation
+description: Install Stylecent using a bundler plugin or the CLI.
+---
+
+<Cover />
+
+## Setting up a framework
+
+Add Stylecent to your chosen framework with just one plugin.
+
+### Using Vite
+
+Use the `@stylecent/vite` plugin with Vite & Vite-based frameworks like SvelteKit, Astro, Nuxt, and Solid. Generated CSS is rebuilt automatically as you work.
+
+<Stepper>
+  <Step title="Install Stylecent">
+    ```bash
+    pnpm add stylecent @stylecent/vite -D
+    ```
+  </Step>
+
+  <Step title="Add the plugin">
+    Register the plugin in your Vite configuration.
+
+    ```ts title="vite.config.ts" mark={2,5}
+    import { defineConfig } from "vite";
+    import stylecent from "@stylecent/vite";
+
+    export default defineConfig({
+      plugins: [stylecent()],
+    });
+    ```
+
+  </Step>
+
+  <Step title="Configure sources">
+    Specify the locations/paths of your project files in the config file.
+
+    ```mjs title="stylecent.config.mjs" mark={4}
+    import { defineConfig } from "stylecent";
+
+    export default defineConfig({
+      source: ["./src/**/*.{ts,tsx}"],
+    });
+    ```
+
+  </Step>
+
+  <Step title="Add the marker">
+    Add the `@stylecent;` marker to your CSS entry file. The plugin replaces it with generated CSS.
+
+    ```css title="src/styles.css"
+    @stylecent;
+    ```
+
+  </Step>
+</Stepper>
+
+### Using PostCSS
+
+Use the `@stylecent/postcss` plugin with any build that runs PostCSS, Turbopack & Webpack included.
+
+<Stepper>
+  <Step title="Install Stylecent">
+    ```bash
+    pnpm add stylecent @stylecent/postcss -D
+    ```
+  </Step>
+
+  <Step title="Configure PostCSS">
+    Register the plugin in your PostCSS configuration.
+
+    ```mjs title="postcss.config.mjs" mark={3}
+    export default {
+      plugins: {
+        "@stylecent/postcss": {},
+      },
+    };
+    ```
+
+  </Step>
+
+  <Step title="Configure sources">
+    Specify the locations/paths of your project files in the config file.
+
+    ```mjs title="stylecent.config.mjs" mark={4}
+    import { defineConfig } from "stylecent";
+
+    export default defineConfig({
+      source: ["./src/**/*.{ts,tsx}"],
+    });
+    ```
+
+  </Step>
+
+  <Step title="Add the marker">
+    Add the `@stylecent;` marker to your global CSS file. The plugin replaces it with generated CSS.
+
+    ```css title="globals.css"
+    @stylecent;
+    ```
+
+  </Step>
+</Stepper>
+
+### Plugin options
+
+Both plugins read `stylecent.config.mjs` from where the build runs. Use these options when the config lives elsewhere.
+
+In a monorepo, PostCSS often runs from the repo root, so `cwd` points it at your app.
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `config` | `Config` | | Inline configuration, read instead of the file. |
+| `configPath` | `string` | `stylecent.config.mjs` | Path to the config file. |
+| `cwd` | `string` | `process.cwd()` | PostCSS only. Where the config & `source` globs resolve from. |
+
+```js title="postcss.config.mjs" "cwd"
+export default {
+  plugins: {
+    "@stylecent/postcss": { cwd: import.meta.dirname },
+  },
+};
+```
+
+## Running without a framework
+
+Not using a framework? Stylecent runs without one.
+
+### Using the CLI
+
+Prefer generating a plain CSS file? Install Stylecent with your favorite package manager & use the CLI:
+
+<Stepper>
+  <Step title="Install Stylecent">
+    ```bash
+    pnpm add stylecent -D
+    ```
+  </Step>
+
+  <Step title="Initialize configuration">
+    Create a configuration file in your project.
+
+    ```bash
+    pnpm dlx stylecent init
+    ```
+
+  </Step>
+
+  <Step title="Configure sources">
+    Specify the locations/paths of your project files in the config file.
+
+    ```mjs title="stylecent.config.mjs" mark={4-5}
+    import { defineConfig } from "stylecent";
+
+    export default defineConfig({
+      source: ["./src/**/*.{ts,tsx}"],
+      output: "./src/styles.css",
+    });
+    ```
+
+  </Step>
+
+  <Step title="Build styles">
+    Start using Stylecent classes, then generate your styles.
+
+    ```bash
+    pnpm dlx stylecent build
+    ```
+
+  </Step>
+</Stepper>
+
+## Reading the utilities
+
+`@stylecent/core` returns every utility definition, one function per category.
+
+```js "coreUtils"
+import { boxModelUtils, coreUtils } from "@stylecent/core";
+
+const boxModel = boxModelUtils();
+const everything = coreUtils();
+```

@@ -1,11 +1,11 @@
 import { mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { loadConfig } from "@yummacss/nitro";
+import { loadConfig } from "@stylecent/nitro";
 import { afterAll, describe, expect, it } from "vite-plus/test";
 
-const dir = mkdtempSync(join(tmpdir(), "yumma-reload-"));
-const configPath = join(dir, "yummacss.config.mjs");
+const dir = mkdtempSync(join(tmpdir(), "stylecent-reload-"));
+const configPath = join(dir, "stylecent.config.mjs");
 
 const write = (colors: Record<string, string>) =>
 	writeFileSync(

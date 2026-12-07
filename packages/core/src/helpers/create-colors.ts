@@ -71,7 +71,7 @@ export const generateShades = (
 	darkPercentage: number = 14,
 ): string[] => {
 	const base = oklch(color);
-	if (!base) throw new Error(`Yumma CSS could not read the color "${color}"`);
+	if (!base) throw new Error(`Stylecent could not read the color "${color}"`);
 	const lightest = Math.min(
 		base.l + (LIGHTEST - base.l) * (lightPercentage / 14),
 		1,

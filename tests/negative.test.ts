@@ -1,5 +1,5 @@
-import { acceptsNegative, coreUtils } from "@yummacss/core";
-import { generator, validateClasses } from "@yummacss/nitro";
+import { acceptsNegative, coreUtils } from "@stylecent/core";
+import { generator, validateClasses } from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
 
 const config = { buildOptions: { reset: false } };
@@ -78,6 +78,16 @@ describe("Negative values", () => {
 	it("keeps negative grid line numbers, which count back from the end", () => {
 		expect(css("gcs:-1")).toContain("grid-column-start: -1");
 		expect(css("gre:-1")).toContain("grid-row-end: -1");
+	});
+
+	it("negates both axes of a two-value translate", () => {
+		expect(css("tr:-50%")).toContain("translate: -50% -50%");
+		expect(css("tr:-4")).toContain("translate: -1rem -1rem");
+	});
+
+	it("builds no half or full on translate", () => {
+		expect(css("tr:half")).toBeNull();
+		expect(css("ttx:-full")).toBeNull();
 	});
 
 	it("keeps negative scale, which mirrors", () => {

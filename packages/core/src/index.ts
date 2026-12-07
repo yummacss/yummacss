@@ -22,7 +22,7 @@ import {
 	pseudoElements as peList,
 } from "./variants";
 
-/** Every utility Yumma CSS defines, keyed by CSS property name. */
+/** Every utility Stylecent defines, keyed by CSS property name. */
 export const coreUtils = (): Utilities => core;
 export const animationUtils = (): Utilities => animation;
 export const backgroundUtils = (): Utilities => background;
@@ -110,10 +110,13 @@ export function splitVariants(className: string): {
 }
 
 /**
- * Values 4.0 spelled out, keyed by the prefix that carries them. The codemod
- * rewrites them and the suggester answers with them, so they live here once.
+ * Short values a guess may use, keyed by the prefix that carries them, with the
+ * value Stylecent spells out. The suggester answers with them.
  */
 export const valueRenames: Record<string, Record<string, string>> = {
 	tt: { n: "none" },
 	tl: { a: "auto" },
+	tr: { full: "100%", half: "50%" },
+	ttx: { full: "100%", half: "50%" },
+	tty: { full: "100%", half: "50%" },
 };

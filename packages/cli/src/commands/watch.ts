@@ -1,6 +1,6 @@
 import { watch as watchFiles } from "node:fs";
 import { join, relative, resolve } from "node:path";
-import { configName, findConfig } from "@yummacss/nitro";
+import { configName, findConfig } from "@stylecent/nitro";
 import picomatch from "picomatch";
 import { m } from "../messages";
 import { build, readConfig } from "../services/build";

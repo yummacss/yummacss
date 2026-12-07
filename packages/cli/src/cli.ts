@@ -3,7 +3,6 @@ import { version } from "../package.json";
 import { build } from "./commands/build";
 import { init } from "./commands/init";
 import { lint } from "./commands/lint";
-import { migrate } from "./commands/migrate";
 import { watch } from "./commands/watch";
 import { m } from "./messages";
 import { c, repaint } from "./ui";
@@ -11,7 +10,6 @@ import { c, repaint } from "./ui";
 const options = {
 	allow: { type: "string", short: "a", multiple: true },
 	config: { type: "string", short: "c" },
-	"dry-run": { type: "boolean" },
 	force: { type: "boolean" },
 	help: { type: "boolean", short: "h" },
 	version: { type: "boolean", short: "V" },
@@ -63,9 +61,6 @@ async function main(): Promise<number> {
 					?.flatMap((value) => value.split(","))
 					.map((entry) => entry.trim()),
 			});
-		case "migrate":
-		case "m":
-			return migrate({ dryRun: values["dry-run"], configPath });
 		case "help":
 		case undefined:
 			console.log(m.help(version));

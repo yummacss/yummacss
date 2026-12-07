@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const rootDir = path.resolve(fileURLToPath(import.meta.url), "../..");
-const REPO = "yummacss/yummacss";
+const REPO = "stylecent/stylecentcss";
 
 const read = (p) => readFileSync(path.join(rootDir, p), "utf-8");
 const git = (args) =>

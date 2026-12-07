@@ -1,18 +1,18 @@
 {
-	"name": "@yummacss/core",
-	"version": "4.13.0",
-	"description": "Core utility definitions for Yumma CSS",
+	"name": "@stylecent/core",
+	"version": "1.0.0",
+	"description": "Core utility definitions for Stylecent",
 	"keywords": [
 		"css-framework",
-		"typescript",
-		"yummacss"
+		"stylecent",
+		"typescript"
 	],
-	"homepage": "https://yummacss.com",
+	"homepage": "https://stylecentcss.com",
 	"license": "MIT",
 	"author": "Renildo Pereira",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/yummacss/yummacss.git",
+		"url": "git+https://github.com/stylecent/stylecentcss.git",
 		"directory": "packages/core"
 	},
 	"files": [

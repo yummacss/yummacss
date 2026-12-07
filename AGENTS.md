@@ -3,7 +3,7 @@
 - **PR bodies**: one sentence saying what the PR does, then the checks line.
   `This PR adds the **[Margin](link)** utility page.` No blocks, no detail:
   the diff and the CHANGELOG carry it. No cause, no history, no
-  justification; the why goes in the notes, the private `yummacss/notes` repo.
+  justification; the why goes in the notes, the private `stylecent/notes` repo.
 - **Commit messages**: a subject and a couple of lines. No essays.
 - **CHANGELOG entries**: one line each, saying what was added, changed or
   fixed. No examples, no reasons, no behaviour details: the docs explain.
@@ -23,7 +23,7 @@
   session footer when it creates a PR. Re-save the body right after creating
   the PR; an edit does not add it back.
 - No em dashes.
-- Never name another framework to explain a Yumma decision.
+- Never name another framework to explain a Stylecent decision.
 
 # Copy
 
@@ -43,10 +43,20 @@
   starting an idea that is not on it, say in one line which listed item it
   pushes back, and start only on a yes.
 - A new idea goes on the list first; building it waits for its turn.
+- An issue is titled `Phase {N}: {Title}`, N its place in the order of
+  work, so the open issues read as the path.
+- One issue per session. When its PR is merged or closed, name the open
+  issue with the lowest phase and wait for a yes.
 
 # Working
 
 - PRs, never direct commits to `main`.
+- A PR stays yours until it is merged or closed. Subscribe to its activity
+  once it is open, fix every failing check, and answer every review comment:
+  push the fix and resolve the thread, or reply saying why not.
+- Sessions are cleared between PRs, so a new one starts by listing open PRs
+  with a red check or an unanswered thread. It reports them and works on one
+  only when told.
 - Verify an issue or a note against the code before acting on it. Most are
   right about the symptom and wrong about the cause.
 - A generated file opens with a comment naming the script that writes it.
@@ -55,8 +65,8 @@
 
 # The site
 
-`apps/yummacss.com` is yummacss.com. Paths in this part are inside it. Yumma
-UI and its site live in the yummaui repo, along with their rules.
+`apps/stylecentcss.com` is stylecentcss.com. Paths in this part are inside it. Stylecent
+UI and its site live in the stylecentui repo, along with their rules.
 
 ## Writing
 
@@ -67,7 +77,7 @@ Short. These were said out loud enough times to belong in a file.
   taken from the Vercel bot's comment on the PR. Never build it from the
   branch name: a long one is cut and hashed in the host. Once a branch is
   merged its alias dies, so a link to shipped work is
-  `https://www.yummacss.com/...` again.
+  `https://www.stylecentcss.com/...` again.
 - The same link rule applies in chat, not only in PR bodies.
 - **PR bodies**: one sentence saying what the PR does, then the checks line
   (`vp check`, test count, `next build`). No blocks, no detail, no cause, no
@@ -99,8 +109,8 @@ Short. These were said out loud enough times to belong in a file.
 - **The notes record decisions, not people.** No names, no one's private
   details, no user or traffic numbers, and no other framework. A decision
   reads "Decided 2026-10-16", not whose call it was.
-- Never name another framework to explain a Yumma decision, and do not borrow
-  its vocabulary either. Focus draws an **outline**, never a ring: Yumma has
+- Never name another framework to explain a Stylecent decision, and do not borrow
+  its vocabulary either. Focus draws an **outline**, never a ring: Stylecent has
   `os-`, `ow-`, `oo-` and `oc-`, so a box-shadow word for it describes a
   workaround the library does not need.
 
@@ -118,7 +128,7 @@ Short. These were said out loud enough times to belong in a file.
   `f-1 min-h-0`, because a viewport on `h-100%` under a `max-height` parent
   grows to its content and never scrolls.
 - The scrollbar is 12px and square, sits above sticky headers (`zi:20`), and
-  fades with `hovering:` and `scrolling:`, two states in `yummacss.config.mjs`.
+  fades with `hovering:` and `scrolling:`, two states in `stylecent.config.mjs`.
 - Site icons come from `src/icons.tsx`, Tabler outline at a 1.5 stroke; the
   notes, "Icons at 16px", have the measurements.
 
@@ -137,7 +147,7 @@ Short. These were said out loud enough times to belong in a file.
   anything else with a primitive uses it; where a primitive has to render a
   different element, that is its `render` prop, not a raw tag. Raw tags are for
   what Base UI has no part for: layout, text, lists.
-- The notes live in the private `yummacss/notes` repo: `docs/NOTES.md` holds
+- The notes live in the private `stylecent/notes` repo: `docs/NOTES.md` holds
   what is true now and why, not history, and `docs/TODO.md` is the list, one
   phase per blocking level, ordered within a phase. A closed entry leaves it.
   Update them alongside the change, never in this repo.

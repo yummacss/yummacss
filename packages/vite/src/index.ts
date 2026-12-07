@@ -4,10 +4,9 @@ import {
 	type Config,
 	configName,
 	generator,
-	legacyConfigName,
 	loadConfig,
 	scan,
-} from "@yummacss/nitro";
+} from "@stylecent/nitro";
 import picomatch from "picomatch";
 import type { Plugin, ViteDevServer } from "vite";
 
@@ -16,20 +15,20 @@ export interface Options {
 	/** A config to use directly, instead of reading one from disk. */
 	config?: Config;
 
-	/** Path to a config file, when it is not `yummacss.config.mjs` beside the root. */
+	/** Path to a config file, when it is not `stylecent.config.mjs` beside the root. */
 	configPath?: string;
 }
 
-const MARKER = /@yummacss\s*;/;
+const MARKER = /@stylecent\s*;/;
 
 /**
- * Generates your CSS at build time and replaces the `@yummacss;` marker in a
+ * Generates your CSS at build time and replaces the `@stylecent;` marker in a
  * stylesheet with it. Rebuilds on a source or config change in dev.
  *
  * @example
- * export default defineConfig({ plugins: [yummacss()] });
+ * export default defineConfig({ plugins: [stylecent()] });
  */
-export default function yummacss(options: Options = {}): Plugin {
+export default function stylecent(options: Options = {}): Plugin {
 	let config: Config;
 	let root: string;
 	let server: ViteDevServer | undefined;
@@ -54,7 +53,7 @@ export default function yummacss(options: Options = {}): Plugin {
 	}
 
 	return {
-		name: "@yummacss/vite",
+		name: "@stylecent/vite",
 		enforce: "pre",
 
 		async configResolved(viteConfig) {
@@ -68,9 +67,7 @@ export default function yummacss(options: Options = {}): Plugin {
 				options.configPath
 					? resolve(file) === resolve(root, options.configPath)
 					: dirname(resolve(file)) === resolve(root) &&
-						[configName, legacyConfigName].some(
-							(name) => resolve(file) === resolve(root, name),
-						);
+						resolve(file) === resolve(root, configName);
 
 			devServer.watcher.on("all", async (event, file) => {
 				if (event !== "add" && event !== "change" && event !== "unlink") {
