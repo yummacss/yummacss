@@ -27,11 +27,11 @@ export default function Home() {
 					<p className="m:0 fs:xs ls:5 tt:u c:ink/60">Vite · PostCSS · CLI</p>
 					<div className="d:f fd:c g:6">
 						<h1 className="m:0 ff:display fw:400 fs:4xl lh:1 c:ink @sm:fs:5xl">
-							An atomic CSS framework.
+							The lightest CSS your agent will ever write
 						</h1>
 						<p className="m:0 fs:sm lh:5 ls:3 c:ink/70">
-							Every class is a property and its value, by their initials. d:f is
-							display: flex.
+							Let your agent write the styles while Stylecent ships them as one
+							lightweight stylesheet with the full power of atomic CSS
 						</p>
 						<div className="d:f fd:c g:2 @lg:ai:fs">
 							<HotkeyLink href="/docs/installation" hotkey="D" primary>

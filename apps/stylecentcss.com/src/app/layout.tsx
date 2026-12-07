@@ -6,11 +6,11 @@ import JsonLd from "@/components/json-ld";
 import "@/fonts";
 
 const description =
-	"Fixed scales for spacing, colors, type and radius without arbitrary utilities.";
+	"Let your agent write the styles while Stylecent ships them as one lightweight stylesheet with the full power of atomic CSS";
 
 export const metadata: Metadata = {
 	title: {
-		default: "Stylecent - An atomic CSS framework",
+		default: "Stylecent - The lightest CSS your agent will ever write",
 		template: "%s · Stylecent",
 	},
 	description,
@@ -28,13 +28,13 @@ export const metadata: Metadata = {
 				url: "/og.png",
 				width: 1200,
 				height: 630,
-				alt: "Stylecent - An atomic CSS framework",
+				alt: "Stylecent - The lightest CSS your agent will ever write",
 			},
 		],
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Stylecent - An atomic CSS framework",
+		title: "Stylecent - The lightest CSS your agent will ever write",
 		description,
 		images: ["/og.png"],
 	},
