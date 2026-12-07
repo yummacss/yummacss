@@ -7,7 +7,9 @@
 
 # Stylecent
 
-An atomic CSS framework whose classes are the initials of a property and its value: `d:f` is `display: flex`, `jc:sb` is `justify-content: space-between`, on a fixed scale.
+The lightest CSS your agent will ever write
+
+Let your agent write the styles while Stylecent ships them as one lightweight stylesheet with the full power of atomic CSS
 
 [Documentation](https://www.stylecentcss.com/docs/installation) • [Stylecent UI](https://github.com/stylecent/stylecentui) • [X](https://x.com/stylecent)
 

@@ -1,6 +1,6 @@
 # stylecent
 
-An atomic CSS framework.
+The lightest CSS your agent will ever write
 
 `d:f` is `display: flex`. `jc:sb` is `justify-content: space-between`. Initials
 of the property, initials of the value, drawn from a fixed scale rather than
