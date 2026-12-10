@@ -9,10 +9,8 @@ import Glide from "@/components/ui/glide";
 import Scroller from "@/components/ui/scroller";
 import {
 	LongArrowDownLeftSolid,
-	NavArrowDown,
 	NavArrowLeft,
 	NavArrowRight,
-	NavArrowUp,
 	Search,
 } from "@/icons";
 import { SWATCH, swatchStyle } from "@/utils/colors";
@@ -34,52 +32,7 @@ interface SearchDialogProps {
 	onClose: () => void;
 }
 
-const KBD =
-	"d:if ai:c jc:c h:5 px:1 bc:border bw:1 br:sm bg:transparent c:ink/60 fs:xs c:p h:bg:hover h:c:ink fv:oc:ink fv:ow:2";
 const LABEL = "px:3 py:1 c:ink/60 fs:xs fw:500";
-
-/** The title with the typed text in the accent. */
-/** The highlighted page's details, shown once, on the right. */
-function Details({
-	item,
-	copied,
-	onCopy,
-}: {
-	item: SearchItem;
-	copied: boolean;
-	onCopy: (item: SearchItem) => void;
-}) {
-	if (item.category === "colors" && item.color) {
-		return (
-			<div className="d:f fd:c g:4 p:5">
-				<div className={`h:40 ${SWATCH}`} style={swatchStyle(item.color)} />
-				<div className="d:f fd:c g:1">
-					<span className="c:ink ff:display fs:xl">{item.title}</span>
-					<span className="c:ink/70">{item.description}</span>
-				</div>
-				<Button
-					type="button"
-					onClick={() => onCopy(item)}
-					className="d:if ai:c h:8 px:3 w:fc bc:border bg:surface h:bg:hover a:bg:press c:ink bw:1 br:lg fs:sm fv:oc:ink fv:ow:2"
-				>
-					{copied ? "Copied" : "Copy hex"}
-				</Button>
-			</div>
-		);
-	}
-	return (
-		<div className="d:f fd:c g:3 p:5">
-			<span className="c:ink/60 fs:xs fw:500">
-				{CATEGORY_LABELS[item.category]}
-			</span>
-			<span className="c:ink ff:display fs:xxl">{item.title}</span>
-			{item.description && (
-				<span className="c:ink/70 fs:sm lh:5">{item.description}</span>
-			)}
-			<span className="mt:2 c:ink/60 fs:xs">{item.path}</span>
-		</div>
-	);
-}
 
 export function SearchDialog({ open, onClose }: SearchDialogProps) {
 	const router = useRouter();
@@ -258,16 +211,6 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 		],
 	);
 
-	// the footer's keys are buttons too, pressing the key they show
-	const press = (key: string) => {
-		handleKeyDown({
-			key,
-			target: null,
-			preventDefault: () => {},
-		} as unknown as React.KeyboardEvent);
-		inputRef.current?.focus();
-	};
-
 	useEffect(() => {
 		if (listRef.current && rows.length > 0) {
 			const items = listRef.current.querySelectorAll("[data-search-item]");
@@ -276,7 +219,6 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 		}
 	}, [selectedIndex, rows.length]);
 
-	const highlighted = current;
 	// the selected row's fill is the Glide behind the list, so it slides between rows
 	const rowClass =
 		"p:r d:f b:0 ai:c g:3 w:100% px:3 py:2 br:lg ta:l c:p bg:transparent";
@@ -303,11 +245,11 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 				className={rowClass}
 			>
 				<span className="d:f f:1 min-w:0 ai:b g:3">
-					<span className="fs:0 c:ink fs:md ws:nw">
+					<span className="fs:0 c:ink fs:sm ws:nw">
 						<Match text={item.title} query={query} />
 					</span>
 					{description && item.description && (
-						<span className="o:h c:ink/60 fs:sm to:e ws:nw @md:d:none">
+						<span className="o:h c:ink/60 fs:xs to:e ws:nw">
 							{item.description}
 						</span>
 					)}
@@ -327,10 +269,10 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 					<Dialog.Popup
 						data-chrome
 						aria-label="Search"
-						className="tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none d:f fd:c o:h w:100% h:dvh bg:page pe:auto @md:w:224 @md:max-w:calc(100vw-4rem) @md:h:144 @md:max-h:calc(100dvh-8rem) @md:p:1 @md:bg:hover @md:bc:border @md:bw:1 @md:br:xl"
+						className="tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none d:f fd:c o:h w:100% h:dvh bg:page pe:auto @md:w:144 @md:max-w:calc(100vw-4rem) @md:h:auto @md:max-h:112 @md:bc:border @md:bw:1 @md:br:xl @md:bs-o:raised"
 						onKeyDown={handleKeyDown}
 					>
-						<div className="d:f fs:0 ai:c g:3 px:4 h:14 bc:border bbw:1 @md:h:12 @md:px:3 @md:bbw:0">
+						<div className="d:f fs:0 ai:c g:3 px:4 h:12 bc:border bbw:1">
 							<Search className="fs:0 w:5 h:5 c:ink/60" />
 							{category && (
 								<Button
@@ -366,7 +308,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 							</Dialog.Close>
 						</div>
 
-						<div className="d:f f:1 min-h:0 o:h @md:br:lg @md:bg:page @md:bw:1 @md:bc:border @md:bs-o:raised">
+						<div className="d:f f:1 min-h:0 o:h">
 							<Scroller
 								viewportRef={listRef}
 								viewportClassName="p:r px:2 py:2"
@@ -393,7 +335,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 													data-selected={selected || undefined}
 													className={rowClass}
 												>
-													<span className="f:1 c:ink fs:md">
+													<span className="f:1 c:ink fs:sm">
 														{section.title}
 													</span>
 													<span className="d:f ai:c g:2 c:ink/60 fs:sm">
@@ -476,109 +418,6 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 									</div>
 								)}
 							</Scroller>
-
-							<div className="d:none p:r w:40% fs:0 o:h bc:border blw:1 @md:d:b">
-								<div className="p:r zi:10 h:100% oy:auto">
-									{highlighted && "pages" in highlighted ? (
-										<div className="py:2 px:2">
-											<div className={LABEL}>
-												{highlighted.title} · {highlighted.pages.length}
-											</div>
-											{highlighted.pages.slice(0, 12).map((page) => (
-												<div key={page.path} className="px:3 py:2 c:ink">
-													{page.title}
-												</div>
-											))}
-											{highlighted.pages.length > 12 && (
-												<div className="px:3 py:1 c:ink/60 fs:sm">
-													{highlighted.pages.length - 12} more
-												</div>
-											)}
-										</div>
-									) : highlighted ? (
-										<Details
-											item={highlighted}
-											copied={copiedColor === highlighted.title}
-											onCopy={copy}
-										/>
-									) : null}
-								</div>
-							</div>
-						</div>
-
-						{/* keys to press, so only where a keyboard is likely: the navbar's Ctrl K hint shows from the same width */}
-						<div className="d:none fs:0 ai:c g:4 px:3 h:10 c:ink/60 fs:xs @lg:d:f">
-							<span className="d:f ai:c g:1">
-								<Button
-									aria-label="Move up"
-									onClick={() => press("ArrowUp")}
-									className={KBD}
-								>
-									<NavArrowUp aria-hidden className="w:3 h:3" />
-								</Button>
-								<Button
-									aria-label="Move down"
-									onClick={() => press("ArrowDown")}
-									className={KBD}
-								>
-									<NavArrowDown aria-hidden className="w:3 h:3" />
-								</Button>
-								{onSwatch && (
-									<>
-										<Button
-											aria-label="Move left"
-											onClick={() => press("ArrowLeft")}
-											className={KBD}
-										>
-											<NavArrowLeft aria-hidden className="w:3 h:3" />
-										</Button>
-										<Button
-											aria-label="Move right"
-											onClick={() => press("ArrowRight")}
-											className={KBD}
-										>
-											<NavArrowRight aria-hidden className="w:3 h:3" />
-										</Button>
-									</>
-								)}
-								<span className="ml:1">to move</span>
-							</span>
-							{browsing && (
-								<span className="d:f ai:c g:1">
-									<Button
-										aria-label="Open the category"
-										onClick={() => press("ArrowRight")}
-										className={KBD}
-									>
-										<NavArrowRight aria-hidden className="w:3 h:3" />
-									</Button>
-									<span className="ml:1">to open a category</span>
-								</span>
-							)}
-							{category && !searching && (
-								<span className="d:f ai:c g:1">
-									<Button
-										aria-label="Go back"
-										onClick={() => press("ArrowLeft")}
-										className={KBD}
-									>
-										<NavArrowLeft aria-hidden className="w:3 h:3" />
-									</Button>
-									<span className="ml:1">to go back</span>
-								</span>
-							)}
-							{!browsing && (
-								<span className="d:f ai:c g:1">
-									<Button
-										aria-label="Open or copy"
-										onClick={() => press("Enter")}
-										className={KBD}
-									>
-										<LongArrowDownLeftSolid aria-hidden className="w:3 h:3" />
-									</Button>
-									<span className="ml:1">to open, or copy a color</span>
-								</span>
-							)}
 						</div>
 					</Dialog.Popup>
 				</div>

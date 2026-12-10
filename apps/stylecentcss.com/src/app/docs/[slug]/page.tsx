@@ -63,7 +63,9 @@ export default async function Page({
 							{doc.title}
 						</h1>
 						<div className="d:f fs:0 ai:c g:2">
-							<PageActions />
+							<div className="@lg:d:none">
+								<PageActions />
+							</div>
 							<Pagination
 								previous={navigation.previous}
 								next={navigation.next}

@@ -18,8 +18,7 @@ const preloadSearch = () => {
 
 const MobileSheet = lazy(() => import("./mobile-sheet"));
 
-// below @lg the page runs up to the navbar with no line between
-const BASE = "p:f ix:0 t:0 zi:10 bg:page/70 bf-b:md bc:border @lg:bbw:1";
+const BASE = "p:f ix:0 t:0 zi:10 bg:page/70 bf-b:md";
 
 interface NavbarProps {
 	className?: string;
@@ -62,18 +61,14 @@ export default function Navbar({ className, menu }: NavbarProps) {
 
 						<div className="d:f ai:c jc:fe g:2">
 							<a
-								href="https://github.com/stylecent/stylecentcss/releases"
-								aria-label={`Version ${ver}, release notes`}
-								className="d:none @sm:d:if ai:c h:7 px:2 br:9999 bc:border bw:1 ff:m fs:xs c:ink/70 td:none h:c:ink fv:oc:ink fv:ow:2"
-							>
-								v{ver}
-							</a>
-							<a
 								href="https://github.com/stylecent/stylecentcss"
-								aria-label="GitHub"
-								className={`d:none @lg:d:f ai:c jc:c w:9 h:9 ${SECONDARY}`}
+								aria-label={`GitHub, version ${ver}`}
+								className={`d:none @lg:d:if ai:c g:2 h:9 pl:3 pr:1 td:none ${SECONDARY}`}
 							>
 								<GitHub className="w:4 h:4" />
+								<span className="d:if ai:c h:7 px:2 br:md bw:1 bc:border bg:page ff:m fs:xs c:ink/70">
+									v{ver}
+								</span>
 							</a>
 
 							{menu && (

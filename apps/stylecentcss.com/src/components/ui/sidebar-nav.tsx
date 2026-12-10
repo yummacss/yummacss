@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import SectionIcon from "./section-icon";
 import Scroller from "@/components/ui/scroller";
 import { useReveal } from "@/utils/reveal";
 
@@ -53,10 +52,7 @@ export default function SidebarNav({ sections, basePath }: Props) {
 			>
 				{sections.map((section) => (
 					<div key={section.title} className="d:f fd:c g:3">
-						<h3 className="d:f ai:c g:2 fs:sm fw:500 c:ink">
-							<SectionIcon title={section.title} />
-							{section.title}
-						</h3>
+						<h3 className="fs:sm fw:500 c:ink">{section.title}</h3>
 						<ul className="d:f fd:c g:2">
 							{section.entries.map((entry) => {
 								if ("slug" in entry) {

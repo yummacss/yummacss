@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { type CSSProperties, useMemo, useRef, useState } from "react";
 import Scroller from "@/components/ui/scroller";
 import { Search } from "@/icons";
-import SectionIcon from "./section-icon";
 import { useReveal } from "@/utils/reveal";
 import Match from "./match";
 import { Since } from "./sidebar-nav";
@@ -111,8 +110,7 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 								)}
 								{sections.map((section) => (
 									<section key={section.title} className="d:f fd:c">
-										<h3 className="d:f ai:c g:2 mb:2 px:7 c:ink fs:sm fw:500">
-											<SectionIcon title={section.title} />
+										<h3 className="mb:2 px:7 c:ink fs:sm fw:500">
 											{section.title}
 										</h3>
 										<ul>
