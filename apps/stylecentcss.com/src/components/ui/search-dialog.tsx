@@ -264,15 +264,15 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 	return (
 		<Dialog.Root open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
 			<Dialog.Portal>
-				<Dialog.Backdrop className="tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none p:f zi:10 t:0 l:0 r:0 b:0 bg:black/60" />
+				<Dialog.Backdrop className="tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none p:f zi:10 t:0 l:0 r:0 b:0 bg:black/40 bf-b:sm" />
 				<div className="d:f p:f zi:10 t:0 l:0 r:0 b:0 ai:fs jc:c pe:none @md:pt:24">
 					<Dialog.Popup
 						data-chrome
 						aria-label="Search"
-						className="tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none d:f fd:c o:h w:100% h:dvh bg:page pe:auto @md:w:144 @md:max-w:calc(100vw-4rem) @md:h:auto @md:max-h:112 @md:bc:border @md:bw:1 @md:br:xl @md:bs-o:raised"
+						className="tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none d:f fd:c o:h w:100% h:dvh bg:page pe:auto @md:w:144 @md:max-w:calc(100vw-4rem) @md:h:auto @md:max-h:66 @md:p:1 @md:bg:hover @md:bc:border @md:bw:1 @md:br:xl"
 						onKeyDown={handleKeyDown}
 					>
-						<div className="d:f fs:0 ai:c g:3 px:4 h:12 bc:border bbw:1">
+						<div className="d:f fs:0 ai:c g:2 px:4 h:12 bc:border bbw:1 @md:h:9 @md:px:3 @md:bbw:0">
 							<Search className="fs:0 w:5 h:5 c:ink/60" />
 							{category && (
 								<Button
@@ -298,17 +298,17 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 									setSelectedIndex(0);
 								}}
 								autoFocus
-								className="f:1 min-w:0 bg:transparent c:ink os:none fs:md"
+								className="f:1 min-w:0 bg:transparent c:ink os:none fs:md @md:fs:sm"
 							/>
 							<Dialog.Close
 								aria-label="Close search"
-								className="d:if fs:0 ai:c jc:c h:6 px:2 bc:border bg:transparent c:ink/60 bw:1 br:sm fs:xs fv:oc:ink fv:ow:2"
+								className="d:if fs:0 ai:c jc:c h:5 px:1 bc:border bg:transparent c:ink/60 bw:1 br:sm fs:xs fv:oc:ink fv:ow:2"
 							>
 								Esc
 							</Dialog.Close>
 						</div>
 
-						<div className="d:f f:1 min-h:0 o:h">
+						<div className="d:f f:1 min-h:0 o:h @md:br:lg @md:bg:page @md:bw:1 @md:bc:border @md:bs-o:raised">
 							<Scroller
 								viewportRef={listRef}
 								viewportClassName="p:r px:2 py:2"

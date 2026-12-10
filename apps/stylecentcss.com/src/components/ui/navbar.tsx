@@ -37,7 +37,16 @@ export default function Navbar({ className, menu }: NavbarProps) {
 			<header className={clsx(BASE, className)}>
 				<div className="mx:auto px:6 py:2 max-w:clamp(40rem,80vw,96rem)">
 					<nav className="d:f ai:c jc:sb g:4 @lg:d:g @lg:gtc:3">
-						<HomeMark className="fs:lg fw:600 c:ink" />
+						<div className="d:f ai:c g:3">
+							<HomeMark className="fs:lg fw:600 c:ink" />
+							<a
+								href="https://github.com/stylecent/stylecentcss/releases"
+								aria-label={`Version ${ver}, release notes`}
+								className="d:if ai:c h:6 px:2 br:9999 bg:hover ff:m fs:xs c:ink/70 td:none h:bg:press h:c:ink fv:oc:ink fv:ow:2"
+							>
+								v{ver}
+							</a>
+						</div>
 
 						<div className="d:none @lg:d:f jc:c">
 							<Button
@@ -62,13 +71,10 @@ export default function Navbar({ className, menu }: NavbarProps) {
 						<div className="d:f ai:c jc:fe g:2">
 							<a
 								href="https://github.com/stylecent/stylecentcss"
-								aria-label={`GitHub, version ${ver}`}
-								className={`d:none @lg:d:if ai:c g:2 h:9 pl:3 pr:1 td:none ${SECONDARY}`}
+								aria-label="GitHub"
+								className={`d:none @lg:d:f ai:c jc:c w:9 h:9 ${SECONDARY}`}
 							>
 								<GitHub className="w:4 h:4" />
-								<span className="d:if ai:c h:7 px:2 br:md bw:1 bc:border bg:page ff:m fs:xs c:ink/70">
-									v{ver}
-								</span>
 							</a>
 
 							{menu && (
