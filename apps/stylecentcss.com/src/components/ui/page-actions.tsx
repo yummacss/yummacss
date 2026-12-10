@@ -16,24 +16,69 @@ const PART =
 const ITEM =
 	"d:f ai:fs g:3 px:2 py:2 br:md fs:sm c:ink td:none c:p os:none highlighted:bg:hover";
 
-/** The page's Markdown twin, copied or opened in a chat, beside the title. */
-export default function PageActions() {
+/** The page's Markdown path, the chat prompt & a copy action, for both layouts. */
+function usePage() {
 	const pathname = usePathname().replace(/\/$/, "");
 	const [copied, setCopied] = useState(false);
-	const group = useRef<HTMLSpanElement>(null);
-	if (!pathname.startsWith("/docs/")) return null;
-
 	const md = `${pathname}.md`;
 	const ask = encodeURIComponent(
 		`Read ${SITE}${md} and answer my questions about it.`,
 	);
-
 	const copy = async () => {
 		const text = await (await fetch(md)).text();
 		await navigator.clipboard.writeText(text);
 		setCopied(true);
 		setTimeout(() => setCopied(false), 1500);
 	};
+	return { docs: pathname.startsWith("/docs/"), md, ask, copied, copy };
+}
+
+const LINK =
+	"d:f ai:c g:2 p:0 b:0 bw:0 bg:transparent fs:sm c:ink/70 td:none ta:l c:p h:c:ink fv:oc:ink fv:ow:2 fv:oo:2";
+
+/** The page's Markdown twin as quiet links, closing the table of contents. */
+export function PageLinks() {
+	const { docs, md, ask, copied, copy } = usePage();
+	if (!docs) return null;
+	const out = { target: "_blank", rel: "noopener" };
+	return (
+		<ul className="d:f fd:c g:2 m:0 p:0 lst:none">
+			<li>
+				<Button type="button" onClick={copy} className={LINK}>
+					<CopyGlyph copied={copied} />
+					<CopyLabel copied={copied} idle="Copy page" />
+				</Button>
+				<span aria-live="polite" className="p:a w:px h:px o:h">
+					{copied ? "Copied" : ""}
+				</span>
+			</li>
+			<li>
+				<a href={md} className={LINK}>
+					<FileMd className="fs:0 w:4 h:4" />
+					View as Markdown
+				</a>
+			</li>
+			<li>
+				<a href={`https://claude.ai/new?q=${ask}`} {...out} className={LINK}>
+					<Claude className="fs:0 w:4 h:4" />
+					Open in Claude
+				</a>
+			</li>
+			<li>
+				<a href={`https://chatgpt.com/?q=${ask}`} {...out} className={LINK}>
+					<GPT className="fs:0 w:4 h:4" />
+					Open in ChatGPT
+				</a>
+			</li>
+		</ul>
+	);
+}
+
+/** The page's Markdown twin, copied or opened in a chat, beside the title. */
+export default function PageActions() {
+	const { docs, md, ask, copied, copy } = usePage();
+	const group = useRef<HTMLSpanElement>(null);
+	if (!docs) return null;
 
 	const link = (
 		href: string,
