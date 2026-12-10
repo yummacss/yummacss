@@ -15,6 +15,7 @@ import Stepper, { Step } from "@/components/stepper";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/tabs";
 import Code from "@/components/ui/code-block";
 import CodeGroup from "@/components/ui/code-group";
+import Cover from "@/components/cover";
 
 function textOf(node: React.ReactNode): string {
 	if (typeof node === "string" || typeof node === "number") return String(node);
@@ -70,6 +71,7 @@ const components: MDXComponents = {
 	Admonition,
 	Baseline,
 	Code,
+	Cover,
 	CodeGroup,
 	Cursor,
 	Note,
