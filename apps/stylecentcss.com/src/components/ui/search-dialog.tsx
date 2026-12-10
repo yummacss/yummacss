@@ -5,6 +5,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { Input } from "@base-ui/react/input";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Glide from "@/components/ui/glide";
 import Scroller from "@/components/ui/scroller";
 import {
 	LongArrowDownLeftSolid,
@@ -35,7 +36,7 @@ interface SearchDialogProps {
 
 const KBD =
 	"d:if ai:c jc:c h:5 px:1 bc:border bw:1 br:sm bg:transparent c:ink/60 fs:xs c:p h:bg:hover h:c:ink fv:oc:ink fv:ow:2";
-const LABEL = "px:3 py:1 c:ink/60 fs:xs ls:2 tt:u";
+const LABEL = "px:3 py:1 c:ink/60 fs:xs fw:500";
 
 /** The title with the typed text in the accent. */
 /** The highlighted page's details, shown once, on the right. */
@@ -68,7 +69,7 @@ function Details({
 	}
 	return (
 		<div className="d:f fd:c g:3 p:5">
-			<span className="c:ink/60 fs:xs ls:2 tt:u">
+			<span className="c:ink/60 fs:xs fw:500">
 				{CATEGORY_LABELS[item.category]}
 			</span>
 			<span className="c:ink ff:display fs:xxl">{item.title}</span>
@@ -276,8 +277,9 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 	}, [selectedIndex, rows.length]);
 
 	const highlighted = current;
-	const rowClass = (selected: boolean) =>
-		`d:f b:0 ai:c g:3 w:100% px:3 py:2 br:lg ta:l c:p ${selected ? "bg:hover" : "bg:transparent"}`;
+	// the selected row's fill is the Glide behind the list, so it slides between rows
+	const rowClass =
+		"p:r d:f b:0 ai:c g:3 w:100% px:3 py:2 br:lg ta:l c:p bg:transparent";
 
 	let rowIndex = -1;
 	const row = (
@@ -297,7 +299,8 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 					choose(item);
 				}}
 				onMouseEnter={() => setSelectedIndex(current)}
-				className={rowClass(selected)}
+				data-selected={selected || undefined}
+				className={rowClass}
 			>
 				<span className="d:f f:1 min-w:0 ai:b g:3">
 					<span className="fs:0 c:ink fs:md ws:nw">
@@ -366,9 +369,14 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 						<div className="d:f f:1 min-h:0">
 							<Scroller
 								viewportRef={listRef}
-								viewportClassName="px:2 py:2"
+								viewportClassName="p:r px:2 py:2"
 								className="f:1 min-h:0 min-w:0"
 							>
+								<Glide
+									selector="[data-search-item][data-selected]"
+									at={`${selectedIndex} ${category?.title} ${query} ${browsing}`}
+									className="bg:hover br:lg"
+								/>
 								{browsing &&
 									categories.map((section, at) => {
 										const selected = selectedIndex === at;
@@ -382,7 +390,8 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 														enter(section);
 													}}
 													onMouseEnter={() => setSelectedIndex(at)}
-													className={rowClass(selected)}
+													data-selected={selected || undefined}
+													className={rowClass}
 												>
 													<span className="f:1 c:ink fs:md">
 														{section.title}
@@ -432,7 +441,8 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 																		copy(item);
 																	}}
 																	onMouseEnter={() => setSelectedIndex(current)}
-																	className={`d:f fd:c g:1 p:1 bw:1 br:lg bg:transparent c:p ${selected ? "bc:ink/60" : "bc:transparent"}`}
+																	data-selected={selected || undefined}
+																	className="p:r d:f fd:c g:1 p:1 bw:1 bc:transparent br:lg bg:transparent c:p"
 																>
 																	<span
 																		className={`d:b h:8 ${SWATCH}`}

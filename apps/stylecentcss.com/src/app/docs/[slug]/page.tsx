@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Baseline from "@/components/baseline";
+import Availability from "@/components/availability";
 import JsonLd from "@/components/json-ld";
 import Pagination from "@/components/ui/pagination";
 import PageActions from "@/components/ui/page-actions";
@@ -52,7 +52,7 @@ export default async function Page({
 	if (!doc) notFound();
 	const MDXContent = doc.mdx;
 	const navigation = getDocsNavigation(slug);
-	const baseline = /<Baseline path="([^"]+)"/.exec(doc.content)?.[1];
+	const baseline = /<Availability path="([^"]+)"/.exec(doc.content)?.[1];
 
 	return (
 		<div className="mb:16">
@@ -73,7 +73,12 @@ export default async function Page({
 					)}
 					<div className="d:f fw:w ai:c g:3 mt:4">
 						<PageActions />
-						{baseline && <Baseline path={baseline} />}
+						{baseline && (
+							<>
+								<span aria-hidden className="w:px h:5 bg:border" />
+								<Availability path={baseline} />
+							</>
+						)}
 					</div>
 				</div>
 			)}

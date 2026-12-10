@@ -167,7 +167,8 @@ function component(node: Element, source: string): RootContent[] {
 	const name = node.name ?? "";
 	const a = attrs(node);
 
-	if (name === "Baseline") return a.path ? markdown(buildBaseline(a.path)) : [];
+	if (name === "Availability")
+		return a.path ? markdown(buildBaseline(a.path)) : [];
 	if (name === "Palette") {
 		// a post's own colors, or the current palette when it names none
 		const data = node.attributes.find(

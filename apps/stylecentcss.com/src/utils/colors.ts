@@ -11,6 +11,7 @@ import {
 	modeOklch,
 	modeRgb,
 	useMode,
+	wcagContrast,
 	wcagLuminance,
 } from "culori/fn";
 
@@ -79,6 +80,9 @@ export const COLOR_GROUPS: { name: string; families: string[] }[] = [
 /** A color as uppercase hex, for copying. */
 export const toHex = (color: string): string =>
 	(formatHex(color) ?? color).toUpperCase();
+
+/** The WCAG contrast ratio between two colors. */
+export const contrast = (a: string, b: string): number => wcagContrast(a, b);
 
 /** Whether dark text reads better than white on the color. */
 export const isLight = (color: string): boolean => wcagLuminance(color) > 0.179;

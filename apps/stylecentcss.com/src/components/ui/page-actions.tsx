@@ -2,9 +2,10 @@
 
 import { Button, Menu } from "@base-ui/react";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { MODELS } from "@/components/landing/models";
-import { Check, Copy, FileMd, NavArrowDown } from "@/icons";
+import { FileMd, NavArrowDown } from "@/icons";
+import { CopyGlyph, CopyLabel } from "./copy-glyph";
 
 const SITE = "https://stylecentcss.com";
 const { Logo: Claude } = MODELS[0];
@@ -19,6 +20,7 @@ const ITEM =
 export default function PageActions() {
 	const pathname = usePathname().replace(/\/$/, "");
 	const [copied, setCopied] = useState(false);
+	const group = useRef<HTMLSpanElement>(null);
 	if (!pathname.startsWith("/docs/")) return null;
 
 	const md = `${pathname}.md`;
@@ -58,28 +60,40 @@ export default function PageActions() {
 	);
 
 	return (
-		<span className="d:if ai:c o:h bc:border bg:surface bw:1 br:lg bs-o:raised">
+		<span
+			ref={group}
+			className="p:r d:if ai:c o:h bc:border bg:surface bw:1 br:lg bs-o:raised"
+		>
 			<Button
 				type="button"
 				onClick={copy}
-				aria-label={copied ? "Copied" : "Copy page as Markdown"}
+				aria-label="Copy page as Markdown"
 				className={`${PART} px:3`}
 			>
-				{copied ? <Check className="w:4 h:4" /> : <Copy className="w:4 h:4" />}
-				{copied ? "Copied" : "Copy page"}
+				<CopyGlyph copied={copied} />
+				<CopyLabel copied={copied} idle="Copy page" />
 			</Button>
+			<span aria-hidden className="w:px h:5 bg:border" />
+			<span aria-live="polite" className="p:a w:px h:px o:h">
+				{copied ? "Copied" : ""}
+			</span>
 			<Menu.Root>
 				<Menu.Trigger
 					aria-label="More ways to read this page"
-					className={`${PART} px:2 blw:1 bc:border`}
+					className={`${PART} px:2`}
 				>
 					<NavArrowDown className="w:4 h:4" />
 				</Menu.Trigger>
 				<Menu.Portal>
-					<Menu.Positioner sideOffset={6} align="start" className="zi:20">
+					<Menu.Positioner
+						anchor={group}
+						sideOffset={6}
+						align="start"
+						className="zi:20"
+					>
 						<Menu.Popup
 							data-chrome
-							className="os:none tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none d:f fd:c min-w:60 p:1 bg:surface bc:border bw:1 br:lg bs-o:raised"
+							className="os:none tp:a tdu:150 ttf:out-quart opening:o:0 opening:s:96 closing:o:0 closing:s:96 @prm:tp:none tor:var(--transform-origin) d:f fd:c min-w:60 p:1 bg:surface bc:border bw:1 br:lg bs-o:raised"
 						>
 							{link(
 								md,

@@ -29,7 +29,7 @@ describe("Markdown routes", () => {
 
 	it("renders browser support wherever the page shows it", () => {
 		const missing = contentPages("docs")
-			.filter(({ source }) => source.includes("<Baseline"))
+			.filter(({ source }) => source.includes("<Availability"))
 			.map(({ slug, source }) => ({ slug, body: mdxToMarkdown(source) }))
 			.filter(
 				({ body }) =>

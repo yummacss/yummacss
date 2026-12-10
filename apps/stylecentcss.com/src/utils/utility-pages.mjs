@@ -726,7 +726,7 @@ export function utilityBody(page) {
 			: `<Reference category="${page.category}" name="${table}" />`,
 	);
 	return [
-		`<Baseline path="${page.baseline}" />`,
+		`<Availability path="${page.baseline}" />`,
 		"",
 		...reference.flatMap((line) => [line, ""]),
 		"## Variants",

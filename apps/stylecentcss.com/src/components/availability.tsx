@@ -18,7 +18,7 @@ interface Props {
 	path: string;
 }
 
-export default function Baseline({ path }: Props) {
+export default function Availability({ path }: Props) {
 	const baseline = baselineFor(path);
 	if (!baseline) return null;
 
