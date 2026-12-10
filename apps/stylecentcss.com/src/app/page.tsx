@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Field from "@/components/landing/field";
 import LandingHeader from "@/components/landing/header";
 import { CopyPrompt, HotkeyLink } from "@/components/landing/keys";
-import { Terminal } from "@/icons";
+import { AGENTS } from "@/components/landing/agents";
 import SkipLink from "@/components/ui/skip-link";
 
 export const metadata: Metadata = {
@@ -25,19 +25,20 @@ export default function Home() {
 				className="f:1 d:f fd:c w:100% mx:auto max-w:280 blw:1 brw:1 bc:border @lg:p:r"
 			>
 				<section className="p:r zi:10 d:f fd:c jc:sb g:10 px:6 py:10 bg:page @lg:p:a @lg:t:0 @lg:b:0 @lg:r:0 @lg:w:115 @lg:px:10 @lg:py:12 @lg:blw:1 @lg:bc:border">
-					<ul className="d:f ai:c g:5 m:0 p:0 lst:none fs:xs ls:5 tt:u c:ink/60">
-						<li className="d:f ai:c g:2">
-							<img src="/logos/vite.svg" alt="" className="w:4 h:4" />
-							Vite
-						</li>
-						<li className="d:f ai:c g:2">
-							<img src="/logos/postcss.svg" alt="" className="w:4 h:4" />
-							PostCSS
-						</li>
-						<li className="d:f ai:c g:2">
-							<Terminal className="w:4 h:4" />
-							CLI
-						</li>
+					<ul
+						aria-label="Works with"
+						className="d:f ai:c g:4 m:0 p:0 lst:none c:ink"
+					>
+						{AGENTS.map(({ name, Logo }) => (
+							<li key={name} className="d:f">
+								<Logo
+									role="img"
+									aria-hidden={false}
+									aria-label={name}
+									className="w:5 h:5"
+								/>
+							</li>
+						))}
 					</ul>
 					<div className="d:f fd:c g:6">
 						<h1 className="m:0 ff:display fw:400 fs:4xl lh:1 c:ink @sm:fs:5xl">
