@@ -1,5 +1,4 @@
 import type { ComponentType, ReactNode } from "react";
-import Baseline from "@/components/baseline";
 import Reference, { Variants } from "@/components/reference";
 import { useMDXComponents } from "@/mdx-components";
 import type { Category } from "@/utils/stylecent";
@@ -22,7 +21,6 @@ export default function UtilityPage({ page }: Props) {
 
 	return (
 		<>
-			<Baseline path={page.baseline} />
 			{page.tables.map((table) =>
 				Array.isArray(table) ? (
 					<Reference key={table[0]} category={category} names={table} />

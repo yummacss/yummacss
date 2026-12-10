@@ -2,7 +2,6 @@ import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
 import { Children, cloneElement, isValidElement } from "react";
 import Admonition, { Note, Warning } from "@/components/admonition";
-import Baseline from "@/components/baseline";
 import {
 	Cursor,
 	VisualStudioCode,
@@ -69,7 +68,8 @@ const inHeading = (children: React.ReactNode) =>
 
 const components: MDXComponents = {
 	Admonition,
-	Baseline,
+	// the page header shows the baseline pill
+	Baseline: () => null,
 	Code,
 	Cover,
 	CodeGroup,
