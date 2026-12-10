@@ -3,18 +3,18 @@
 	"type": "dark",
 	"colors": {
 		"editor.background": "#1c1f25",
-		"editor.foreground": "#e4e4e7"
+		"editor.foreground": "#f4f4f5"
 	},
 	"tokenColors": [
 		{
 			"settings": {
-				"foreground": "#e4e4e7"
+				"foreground": "#f4f4f5"
 			}
 		},
 		{
 			"scope": ["comment", "punctuation.definition.comment"],
 			"settings": {
-				"foreground": "#a1a1aa",
+				"foreground": "#6b7280",
 				"fontStyle": "italic"
 			}
 		},
@@ -29,7 +29,7 @@
 				"keyword.operator.expression"
 			],
 			"settings": {
-				"foreground": "#7aa7ff"
+				"foreground": "#dbe6ff"
 			}
 		},
 		{
@@ -40,7 +40,7 @@
 				"punctuation.definition.string"
 			],
 			"settings": {
-				"foreground": "#67e8f9"
+				"foreground": "#5b8cff"
 			}
 		},
 		{
@@ -52,7 +52,7 @@
 				"variable.language"
 			],
 			"settings": {
-				"foreground": "#fdba74"
+				"foreground": "#7aa7ff"
 			}
 		},
 		{
@@ -62,7 +62,7 @@
 				"meta.function-call entity.name.function"
 			],
 			"settings": {
-				"foreground": "#a5b4fc"
+				"foreground": "#a9c2ff"
 			}
 		},
 		{
@@ -74,7 +74,7 @@
 				"entity.other.inherited-class"
 			],
 			"settings": {
-				"foreground": "#7dd3fc"
+				"foreground": "#a9c2ff"
 			}
 		},
 		{
@@ -84,7 +84,7 @@
 				"support.class.component"
 			],
 			"settings": {
-				"foreground": "#7aa7ff"
+				"foreground": "#dbe6ff"
 			}
 		},
 		{
@@ -95,19 +95,19 @@
 				"support.type.property-name.css"
 			],
 			"settings": {
-				"foreground": "#67e8f9"
+				"foreground": "#7aa7ff"
 			}
 		},
 		{
 			"scope": ["variable", "variable.other", "meta.definition.variable"],
 			"settings": {
-				"foreground": "#e4e4e7"
+				"foreground": "#f4f4f5"
 			}
 		},
 		{
 			"scope": ["punctuation", "meta.brace", "keyword.operator"],
 			"settings": {
-				"foreground": "#a1a1aa"
+				"foreground": "#6b7280"
 			}
 		},
 		{
@@ -117,19 +117,19 @@
 				"keyword.other.unit"
 			],
 			"settings": {
-				"foreground": "#fdba74"
+				"foreground": "#7aa7ff"
 			}
 		},
 		{
 			"scope": ["markup.inserted"],
 			"settings": {
-				"foreground": "#67e8f9"
+				"foreground": "#7aa7ff"
 			}
 		},
 		{
 			"scope": ["markup.deleted"],
 			"settings": {
-				"foreground": "#fdba74"
+				"foreground": "#6b7280"
 			}
 		}
 	]

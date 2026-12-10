@@ -11,6 +11,8 @@ import {
 	modeOklch,
 	modeRgb,
 	useMode,
+	converter,
+	wcagContrast,
 	wcagLuminance,
 } from "culori/fn";
 
@@ -79,6 +81,34 @@ export const COLOR_GROUPS: { name: string; families: string[] }[] = [
 /** A color as uppercase hex, for copying. */
 export const toHex = (color: string): string =>
 	(formatHex(color) ?? color).toUpperCase();
+
+const toRgb = converter("rgb");
+const toHsl = converter("hsl");
+const toOklch = converter("oklch");
+const round = (value = 0, digits = 0) => Number(value.toFixed(digits));
+
+/** The color written in each format the drawer offers to copy. */
+export function colorFormats(color: string): [string, string][] {
+	const rgb = toRgb(color);
+	const hsl = toHsl(color);
+	const ok = toOklch(color);
+	const channel = (v = 0) => Math.round(Math.min(1, Math.max(0, v)) * 255);
+	return [
+		["Hex", toHex(color)],
+		["RGB", `rgb(${channel(rgb?.r)} ${channel(rgb?.g)} ${channel(rgb?.b)})`],
+		[
+			"HSL",
+			`hsl(${round(hsl?.h, 1)} ${round((hsl?.s ?? 0) * 100, 1)}% ${round((hsl?.l ?? 0) * 100, 1)}%)`,
+		],
+		[
+			"OKLCH",
+			`oklch(${round(ok?.l, 3)} ${round(ok?.c, 3)} ${round(ok?.h, 1)})`,
+		],
+	];
+}
+
+/** The WCAG contrast ratio between two colors. */
+export const contrast = (a: string, b: string): number => wcagContrast(a, b);
 
 /** Whether dark text reads better than white on the color. */
 export const isLight = (color: string): boolean => wcagLuminance(color) > 0.179;

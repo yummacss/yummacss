@@ -2,7 +2,8 @@
 
 import { Button } from "@base-ui/react";
 import { type ReactNode, useRef, useState } from "react";
-import { Check, Copy } from "@/icons";
+import { CopyGlyph, CopyLabel } from "./copy-glyph";
+import { FRAME, FRAME_HEAD, SHEET } from "./inset";
 import { PRE_CLASSES } from "@/lib/code-decorate.mjs";
 
 interface Props {
@@ -63,9 +64,14 @@ export default function Code({
 	}
 
 	return (
-		<div ref={ref} className="o:h my:4 bc:border bg:surface bw:1 br:xl">
-			<TitleBar title={title} action={copyAction} />
-			{body ?? <pre className={`${PRE_CLASSES} lh:5`}>{children}</pre>}
+		<div ref={ref} className={`my:4 ${FRAME}`}>
+			<div className={`${FRAME_HEAD} jc:sb`}>
+				<span className="ff:m">{title}</span>
+				{copyAction}
+			</div>
+			<div className={SHEET}>
+				{body ?? <pre className={`${PRE_CLASSES} lh:5`}>{children}</pre>}
+			</div>
 		</div>
 	);
 }
@@ -112,11 +118,16 @@ export function CopyButton({
 	return (
 		<Button
 			onClick={onCopy}
-			className="d:f ai:c g:1 px:2 py:1 c:ink/60 h:c:ink fv:oc:accent fv:ow:2"
+			className="p:r d:f ai:c g:1 px:2 py:1 c:ink/60 h:c:ink fv:oc:accent fv:ow:2"
 			aria-label="Copy code"
 		>
-			{copied ? <Check className="w:4 h:4" /> : <Copy className="w:4 h:4" />}
-			<span className="fs:xs">{copied ? "Copied!" : "Copy"}</span>
+			<CopyGlyph copied={copied} />
+			<span className="fs:xs">
+				<CopyLabel copied={copied} />
+			</span>
+			<span aria-live="polite" className="p:a w:px h:px o:h">
+				{copied ? "Copied" : ""}
+			</span>
 		</Button>
 	);
 }

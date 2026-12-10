@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Baseline from "@/components/baseline";
+import Availability from "@/components/availability";
 import JsonLd from "@/components/json-ld";
 import Pagination from "@/components/ui/pagination";
-import ViewMarkdown from "@/components/ui/view-markdown";
+import PageActions from "@/components/ui/page-actions";
 import { docs } from "@/utils/docs";
 import { getDocsNavigation } from "@/utils/pagination";
 
@@ -52,29 +52,35 @@ export default async function Page({
 	if (!doc) notFound();
 	const MDXContent = doc.mdx;
 	const navigation = getDocsNavigation(slug);
-	const baseline = /<Baseline path="([^"]+)"/.exec(doc.content)?.[1];
+	const baseline = /<Availability path="([^"]+)"/.exec(doc.content)?.[1];
 
 	return (
 		<div className="mb:16">
 			{doc && (
 				<div className="my:8" data-meta>
-					<div className="d:f ai:c jc:sb mb:2">
+					<div className="d:f fd:c ai:fs g:4 mb:2 @md:fd:r @md:ai:c @md:jc:sb">
 						<h1 className="ff:display min-w:0 c:ink fs:4xl fw:400 ow:bw">
 							{doc.title}
 						</h1>
-						<Pagination
-							previous={navigation.previous}
-							next={navigation.next}
-							basePath="/docs"
-						/>
+						<div className="d:f fs:0 ai:c g:2">
+							<div className="@lg:d:none">
+								<PageActions />
+							</div>
+							<Pagination
+								previous={navigation.previous}
+								next={navigation.next}
+								basePath="/docs"
+							/>
+						</div>
 					</div>
 					{doc.description && (
 						<p className="c:ink/70 fs:lg">{doc.description}</p>
 					)}
-					<div className="d:f fw:w ai:c g:3 mt:4">
-						<ViewMarkdown />
-						{baseline && <Baseline path={baseline} />}
-					</div>
+					{baseline && (
+						<div className="mt:4">
+							<Availability path={baseline} />
+						</div>
+					)}
 				</div>
 			)}
 			<MDXContent />

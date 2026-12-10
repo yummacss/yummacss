@@ -1,26 +1,15 @@
 import type { ReactNode } from "react";
-import { Diamond, TextLayer } from "@/icons";
+import { Alert, Info } from "@/icons";
+import { FRAME, FRAME_HEAD, SHEET } from "./ui/inset";
 
 type Kind = "note" | "warning";
 
-// the cover's tag on a tinted box; a flex column keeps the paragraphs' margins inside the tint
-const KINDS: Record<
-	Kind,
-	{ label: string; box: string; tag: string; Icon: typeof TextLayer }
-> = {
-	note: {
-		label: "Note",
-		box: "bc:accent bg:accent/10",
-		tag: "bg:accent",
-		Icon: TextLayer,
-	},
-	warning: {
-		label: "Warning",
-		box: "bc:warning bg:warning/10",
-		tag: "bg:warning",
-		Icon: Diamond,
-	},
-};
+// built like a code block: the kind named in the frame, the text on the sheet
+const KINDS: Record<Kind, { label: string; tone: string; Icon: typeof Info }> =
+	{
+		note: { label: "Note", tone: "c:accent", Icon: Info },
+		warning: { label: "Warning", tone: "c:warning", Icon: Alert },
+	};
 
 interface Props {
 	kind?: Kind;
@@ -29,21 +18,15 @@ interface Props {
 }
 
 export default function Admonition({ kind = "note", title, children }: Props) {
-	const { label, box, tag, Icon } = KINDS[kind] ?? KINDS.note;
+	const { label, tone, Icon } = KINDS[kind] ?? KINDS.note;
 
 	return (
-		<aside
-			aria-label={title ?? label}
-			className={`p:r d:f fd:c mt:10 mb:6 px:4 blw:2 btrr:lg bbr:lg ${box}`}
-		>
-			<span
-				className={`p:a l:calc(-2px) b:100% d:if ai:c g:1 px:2 py:1 btr:md c:surface ff:m fs:xs lh:1 ${tag}`}
-				aria-hidden
-			>
-				<Icon className="w:3 h:3" />
+		<aside aria-label={title ?? label} className={`my:6 ${FRAME}`}>
+			<span aria-hidden className={`${FRAME_HEAD} fw:600 ${tone}`}>
+				<Icon className="w:4 h:4" />
 				{title ?? label}
 			</span>
-			{children}
+			<div className={`d:f fd:c px:4 ${SHEET}`}>{children}</div>
 		</aside>
 	);
 }

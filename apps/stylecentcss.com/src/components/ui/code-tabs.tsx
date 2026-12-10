@@ -17,11 +17,11 @@ export default function CodeTabs<T extends string>({
 	action?: ReactNode;
 }) {
 	return (
-		<div className="d:f bc:border bg:page">
+		<div className="d:f ai:c g:2 min-h:8 pr:1 pb:1">
 			<div
 				role="tablist"
 				aria-orientation="horizontal"
-				className="d:f f:1 ox:auto"
+				className="d:f ai:c g:1 f:1 ox:auto"
 			>
 				{tabs.map((tab, index) => {
 					const selected = tab.id === active;
@@ -43,21 +43,18 @@ export default function CodeTabs<T extends string>({
 									onSelect(tabs[(index - 1 + tabs.length) % tabs.length].id);
 								}
 							}}
-							className={`d:f ai:c px:6 py:2 brw:1 bc:border fs:sm ff:m ws:nw c:p a:none ${
+							className={`d:f ai:c h:7 px:3 br:md bw:1 fs:xs ff:m ws:nw c:p tp:c tdu:150 @prm:tp:none fv:oc:ink fv:ow:2 ${
 								selected
-									? "c:ink bg:surface"
-									: "c:ink/50 h:c:ink/80 bg:transparent bbw:1"
+									? "c:ink bg:page bc:border bs-o:raised"
+									: "c:ink/60 h:c:ink bg:transparent bc:transparent"
 							}`}
 						>
 							{tab.label}
 						</Button>
 					);
 				})}
-				<div className="f:1 bbw:1 bc:border" />
 			</div>
-			{action ? (
-				<div className="d:f ai:c px:2 bbw:1 bc:border">{action}</div>
-			) : null}
+			{action}
 		</div>
 	);
 }

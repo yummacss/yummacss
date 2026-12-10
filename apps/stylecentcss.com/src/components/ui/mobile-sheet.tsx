@@ -110,7 +110,7 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 								)}
 								{sections.map((section) => (
 									<section key={section.title} className="d:f fd:c">
-										<h3 className="mb:2 px:7 c:ink/60 fs:sm fw:400">
+										<h3 className="mb:2 px:7 c:ink fs:sm fw:500">
 											{section.title}
 										</h3>
 										<ul>

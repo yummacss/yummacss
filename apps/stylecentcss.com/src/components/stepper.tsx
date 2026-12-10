@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 
 interface StepperProps {
@@ -13,23 +11,24 @@ interface StepProps {
 
 interface InjectedStepProps {
 	stepNumber?: number;
-	isLast?: boolean;
+	total?: number;
 }
 
 export function Stepper({ children }: StepperProps) {
-	const childArray = React.Children.toArray(children);
+	const childArray = React.Children.toArray(children).filter(
+		React.isValidElement,
+	);
 
 	return (
-		<ol className="p:r ml:4 bc:border blw:2 bs:d">
-			{childArray.map((child, i) => {
-				if (React.isValidElement<StepProps & InjectedStepProps>(child)) {
-					return React.cloneElement(child, {
-						stepNumber: i + 1,
-						isLast: i === childArray.length - 1,
-					});
-				}
-				return child;
-			})}
+		<ol className="d:f fd:c g:6 my:8 p:0 lst:none">
+			{childArray.map((child, i) =>
+				React.isValidElement<StepProps & InjectedStepProps>(child)
+					? React.cloneElement(child, {
+							stepNumber: i + 1,
+							total: childArray.length,
+						})
+					: child,
+			)}
 		</ol>
 	);
 }
@@ -38,17 +37,15 @@ export function Step({
 	children,
 	title,
 	stepNumber,
-	isLast,
+	total,
 }: StepProps & InjectedStepProps) {
 	return (
-		<li className={isLast ? "ml:8" : "mb:10 ml:8"}>
-			<div className="d:f p:a l:-3 ai:c jc:c w:6 h:6 bc:border bg:surface bw:1 br:9999">
-				<span className="c:accent fs:xs">{stepNumber}</span>
-			</div>
-			<div className="d:f ai:c mb:2">
-				<p className="c:ink">{title}</p>
-			</div>
-			<div className="my:5 c:ink/80">{children}</div>
+		<li>
+			<span className="d:b fs:xs c:ink/60 fvn:tn">
+				Step {stepNumber} of {total}
+			</span>
+			<p className="m:0 c:ink fw:600">{title}</p>
+			<div className="c:ink/80">{children}</div>
 		</li>
 	);
 }

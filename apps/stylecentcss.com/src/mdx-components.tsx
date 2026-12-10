@@ -69,7 +69,7 @@ const inHeading = (children: React.ReactNode) =>
 const components: MDXComponents = {
 	Admonition,
 	// the page header shows the baseline pill
-	Baseline: () => null,
+	Availability: () => null,
 	Code,
 	Cover,
 	CodeGroup,

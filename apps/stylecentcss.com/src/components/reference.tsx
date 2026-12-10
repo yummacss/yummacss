@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FRAME, SHEET } from "@/components/ui/inset";
 import Scroller from "@/components/ui/scroller";
 import { generateId } from "@/utils/doc-properties";
 import {
@@ -18,10 +19,11 @@ interface Props {
 }
 
 // the table draws no outer border: its box does
-const TABLE = "w:100% bc:c bc:border bg:surface ff:m fs:sm";
-const BOX = "ox:auto bw:1 bc:border br:xl";
-const HEAD =
-	"px:3 py:2 bbw:1 bc:border ta:l ff:system fs:xs fw:600 ls:2 tt:u c:silver-8 @md:px:4";
+const TABLE = "w:100% bc:c bc:border ff:m fs:sm";
+// the column names show in the frame; the table keeps its own for screen readers
+const HEAD = "p:a w:px h:px o:h ws:nw";
+// tables with no header row are a sheet on its own, with no frame
+const BOX = `ox:auto ${SHEET}`;
 const CELL = "px:3 py:3 va:t @md:px:4 @md:py:2";
 // rows draw the lines between them, so the last one leaves the edge to the box
 const ROW = "bbw:1 bc:border lc:bbw:0";
@@ -53,23 +55,27 @@ function Table({
 		<table className={TABLE}>
 			<thead>
 				<tr>
-					<th className={`${HEAD} w:30% p:st t:0 zi:10 bg:surface`}>
-						{head[0]}
-					</th>
-					<th className={`${HEAD} p:st t:0 zi:10 bg:surface`}>{head[1]}</th>
+					<th className={HEAD}>{head[0]}</th>
+					<th className={HEAD}>{head[1]}</th>
 				</tr>
 			</thead>
 			<tbody>{children}</tbody>
 		</table>
 	);
-	if (!long) return <div className={BOX}>{table}</div>;
 	return (
-		<Scroller
-			className="max-h:96 o:h bc:border bw:1 br:xl bg:surface"
-			viewportClassName="ox:auto"
-		>
-			{table}
-		</Scroller>
+		<div className={`my:4 ${FRAME}`}>
+			<div aria-hidden className="d:f ai:c min-h:8 px:px fs:xs fw:500 c:ink/60">
+				<span className="w:30% px:3 @md:px:4">{head[0]}</span>
+				<span className="px:3 @md:px:4">{head[1]}</span>
+			</div>
+			{long ? (
+				<Scroller className={`max-h:96 ${SHEET}`} viewportClassName="ox:auto">
+					{table}
+				</Scroller>
+			) : (
+				<div className={`ox:auto ${SHEET}`}>{table}</div>
+			)}
+		</div>
 	);
 }
 

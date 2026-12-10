@@ -48,13 +48,11 @@ export default function SidebarNav({ sections, basePath }: Props) {
 			<Scroller
 				viewportRef={viewport}
 				className="p:st t:20 max-h:calc(100dvh-5rem)"
-				viewportClassName="d:f fd:c g:8 mx:-2 px:2 pb:12"
+				viewportClassName="d:f fd:c g:8 mx:-4 px:4 pt:1 pb:12"
 			>
 				{sections.map((section) => (
 					<div key={section.title} className="d:f fd:c g:3">
-						<h3 className="ff:system c:silver-8 fs:xs fw:600 ls:2 tt:u">
-							{section.title}
-						</h3>
+						<h3 className="fs:sm fw:500 c:ink">{section.title}</h3>
 						<ul className="d:f fd:c g:2">
 							{section.entries.map((entry) => {
 								if ("slug" in entry) {
