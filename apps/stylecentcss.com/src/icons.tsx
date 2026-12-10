@@ -37,6 +37,7 @@ import {
 	IconLogout,
 	IconMarkdown,
 	IconPlus,
+	IconX,
 	IconSearch,
 	IconSettings2,
 	IconTerminal2,
@@ -67,6 +68,7 @@ export const NavArrowRight = line(IconChevronRight);
 export const NavArrowUp = line(IconChevronUp);
 export const OpenBook = line(IconBook);
 export const Page = line(IconFile);
+export const Close = line(IconX);
 export const Plus = line(IconPlus);
 export const Search = line(IconSearch);
 export const Settings = line(IconSettings2);

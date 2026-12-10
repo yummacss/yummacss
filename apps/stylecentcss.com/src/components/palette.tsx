@@ -2,17 +2,18 @@
 
 import { Button } from "@base-ui/react";
 import { Drawer } from "@base-ui/react/drawer";
-import { type CSSProperties, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
 	COLOR_GROUPS,
 	generateShades,
+	colorFormats,
 	contrast,
-	isLight,
 	SHADE_LABELS,
 	swatchStyle,
-	toHex,
 } from "@/utils/colors";
+import { Close } from "@/icons";
 import { CopyGlyph } from "./ui/copy-glyph";
+import { FRAME, FRAME_HEAD, SHEET } from "./ui/inset";
 
 interface ColorItem {
 	name: string;
@@ -24,13 +25,6 @@ interface Props {
 	whitePercentage?: number;
 	blackPercentage?: number;
 }
-
-// the phone menu's motion, sliding from the right; see mobile-sheet.tsx
-const MOTION = {
-	"--sheet-ease": "cubic-bezier(0.32, 0.72, 0, 1)",
-	"--sheet-close": "calc(var(--drawer-swipe-strength, 1) * 400ms)",
-	"--sheet-fade": "calc(1 - var(--drawer-swipe-progress, 0))",
-} as CSSProperties;
 
 interface Picked {
 	family: string;
@@ -109,16 +103,18 @@ export default function Palette({
 			<Drawer.Root open={open} onOpenChange={setOpen} swipeDirection="right">
 				<Drawer.Portal>
 					<Drawer.Backdrop
-						style={MOTION}
-						className="p:f i:0 zi:10 bg:black/40 o:var(--sheet-fade) tp:o tdu:300 ttf:var(--sheet-ease) opening:o:0 closing:o:0 closing:tdu:var(--sheet-close) swiping:tdu:0 @prm:tp:none"
+						data-chrome
+						className="p:f i:0 zi:10 bg:black/30 tp:o tdu:300 ttf:out-quart opening:o:0 closing:o:0 closing:tdu:200 closing:ttf:eo swiping:tp:none @prm:tp:none"
 					/>
-					<Drawer.Viewport className="d:f p:f i:0 zi:10 jc:fe">
+					<Drawer.Viewport className="d:f p:f i:0 zi:20 jc:fe">
 						<Drawer.Popup
 							data-chrome
-							style={MOTION}
-							className="d:f fd:c w:100% max-w:sm h:100% bg:page c:ink blw:1 bc:border os:none tp:t tdu:300 ttf:var(--sheet-ease) opening:ttx:100% closing:ttx:100% closing:tdu:var(--sheet-close) swiping:tdu:0 @prm:tp:none"
+							className="d:f h:100% w:104 max-w:100% p:3 os:none ttx:var(--drawer-swipe-movement-x) opening:ttx:100% closing:ttx:100% tp:t tdu:300 ttf:out-quart closing:tdu:200 closing:ttf:eo swiping:tp:none @prm:tp:none"
 						>
-							{picked && <Details picked={picked} />}
+							{/* the panel floats inside the popup's padding, so sliding the popup out takes it all the way off */}
+							<div className="d:f fd:c g:5 f:1 min-w:0 p:5 oy:auto br:3xl bw:1 bc:border bg:page">
+								{picked && <Details picked={picked} />}
+							</div>
 						</Drawer.Popup>
 					</Drawer.Viewport>
 				</Drawer.Portal>
@@ -127,57 +123,72 @@ export default function Palette({
 	);
 }
 
-/** A shade's names and values to copy, and whether text reads on it. */
+/** A shade's formats to copy, and whether text reads on it. */
 function Details({ picked }: { picked: Picked }) {
 	const name = className(picked);
-	const hex = toHex(picked.shade);
-	const ink = isLight(picked.shade) ? "c:black" : "c:white";
-	const rows = [
-		["Background", `bg:${name}`],
-		["Text", `c:${name}`],
-		["Border", `bc:${name}`],
-		["Hex", hex],
-		["OKLCH", picked.shade],
-	];
-	const tones = [
-		["White text", "#ffffff", "c:white"],
-		["Black text", "#000000", "c:black"],
+	const family = picked.family[0].toUpperCase() + picked.family.slice(1);
+	const tones: [string, string][] = [
+		["White text", "#ffffff"],
+		["Black text", "#000000"],
 	];
 
 	return (
 		<>
-			<div
-				className={`d:f ai:fe jc:sb h:48 p:5 ${ink} bg:var(--swatch)`}
-				style={swatchStyle(picked.shade)}
-			>
-				<Drawer.Title className="m:0 fs:xl fw:600">{name}</Drawer.Title>
-				<span className="ff:m fs:sm">{hex}</span>
-			</div>
-			<div className="d:f fd:c p:3">
-				{rows.map(([label, value]) => (
-					<CopyRow key={label} label={label} value={value} />
-				))}
-			</div>
-			<div className="d:g gtc:2 g:2 px:5">
-				{tones.map(([label, against, text]) => {
-					const ratio = contrast(picked.shade, against);
-					return (
-						<div
-							key={label}
-							className={`d:f fd:c g:1 p:3 br:lg fs:sm fw:600 bg:var(--swatch) ${text}`}
+			<div className="d:f ai:fs jc:sb g:3">
+				<div className="d:f fd:c g:1">
+					<Drawer.Title className="d:f ai:c g:3 m:0 ff:display fs:xxl fw:400 c:ink">
+						<span
+							aria-hidden
+							className="fs:0 w:5 h:5 br:md bw:1 bc:var(--edge) bg:var(--swatch)"
 							style={swatchStyle(picked.shade)}
-						>
-							{label}
-							<span
-								className={`ff:m fs:xs ${ratio >= 4.5 ? "c:diff-add" : "c:warning"} bg:page px:1 br:sm w:fc`}
-							>
-								{ratio >= 4.5 ? "Passes" : "Fails"} AA · {ratio.toFixed(1)}
-							</span>
-						</div>
-					);
-				})}
+						/>
+						{name}
+					</Drawer.Title>
+					<Drawer.Description className="m:0 fs:sm c:ink/60">
+						{picked.label === "Base"
+							? `${family}, the base shade`
+							: `${family}, shade ${picked.label} of 12`}
+					</Drawer.Description>
+				</div>
+				<Drawer.Close
+					aria-label="Close"
+					className="d:f fs:0 ai:c jc:c w:8 h:8 br:9999 bw:1 bc:border bg:surface bs-o:raised c:ink c:p h:bg:hover a:bg:press fv:oc:ink fv:ow:2"
+				>
+					<Close className="w:4 h:4" />
+				</Drawer.Close>
 			</div>
-			<p className="m:0 px:5 py:3 fs:xs c:ink/60">
+			<section className={FRAME}>
+				<h3 className={`m:0 ${FRAME_HEAD} fw:500`}>Formats</h3>
+				<div className={`d:f fd:c px:1 ${SHEET}`}>
+					{colorFormats(picked.shade).map(([label, value]) => (
+						<CopyRow key={label} label={label} value={value} />
+					))}
+				</div>
+			</section>
+			<section className={FRAME}>
+				<h3 className={`m:0 ${FRAME_HEAD} fw:500`}>Contrast</h3>
+				<div className={`d:f fd:c px:1 ${SHEET}`}>
+					{tones.map(([label, against]) => {
+						const ratio = contrast(picked.shade, against);
+						const pass = ratio >= 4.5;
+						return (
+							<div
+								key={label}
+								className="d:f ai:c jc:sb g:3 px:2 py:2 bbw:1 bc:border lc:bbw:0 fs:sm"
+							>
+								<span className="c:ink/60">{label}</span>
+								<span className="d:f ai:c g:2">
+									<span className="ff:m">{ratio.toFixed(1)}</span>
+									<span className={pass ? "c:diff-add" : "c:warning"}>
+										{pass ? "Passes AA" : "Fails AA"}
+									</span>
+								</span>
+							</div>
+						);
+					})}
+				</div>
+			</section>
+			<p className="m:0 fs:xs c:ink/60">
 				Body text needs a contrast of 4.5 to 1 for AA.
 			</p>
 		</>
@@ -197,7 +208,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
 	};
 
 	return (
-		<div className="d:f ai:c jc:sb g:3 px:2 py:2 br:lg h:bg:hover">
+		<div className="d:f ai:c jc:sb g:3 px:2 py:2 bbw:1 bc:border lc:bbw:0">
 			<span className="fs:sm c:ink/60">{label}</span>
 			<span className="d:f ai:c g:2 min-w:0">
 				<code className="ff:m fs:sm ws:nw o:h to:e">{value}</code>

@@ -11,6 +11,7 @@ import {
 } from "react";
 import { CopyButton } from "@/components/ui/code";
 import CodeTabs from "@/components/ui/code-tabs";
+import { FRAME, SHEET } from "@/components/ui/inset";
 
 interface CodeChildProps {
 	title?: string;
@@ -52,7 +53,7 @@ export default function CodeGroup({ children }: Props) {
 	};
 
 	return (
-		<div className="o:h my:4 bc:border bg:surface bw:1 br:xl">
+		<div className={`my:4 ${FRAME}`}>
 			<CodeTabs
 				idPrefix={groupId}
 				active={String(current)}
@@ -64,6 +65,7 @@ export default function CodeGroup({ children }: Props) {
 				action={<CopyButton copied={copied} onCopy={handleCopy} />}
 			/>
 			<div
+				className={SHEET}
 				role="tabpanel"
 				id={`${groupId}-panel-${current}`}
 				aria-labelledby={`${groupId}-tab-${current}`}

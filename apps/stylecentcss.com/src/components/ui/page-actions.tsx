@@ -88,7 +88,7 @@ export default function PageActions() {
 					<Menu.Positioner
 						anchor={group}
 						sideOffset={6}
-						align="start"
+						align="end"
 						className="zi:20"
 					>
 						<Menu.Popup

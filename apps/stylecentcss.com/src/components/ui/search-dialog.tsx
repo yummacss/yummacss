@@ -327,10 +327,10 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 					<Dialog.Popup
 						data-chrome
 						aria-label="Search"
-						className="tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none d:f fd:c o:h w:100% h:dvh bg:page pe:auto @md:w:224 @md:max-w:calc(100vw-4rem) @md:h:144 @md:max-h:calc(100dvh-8rem) @md:bc:border @md:bw:1 @md:br:xl"
+						className="tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none d:f fd:c o:h w:100% h:dvh bg:page pe:auto @md:w:224 @md:max-w:calc(100vw-4rem) @md:h:144 @md:max-h:calc(100dvh-8rem) @md:p:1 @md:bg:hover @md:bc:border @md:bw:1 @md:br:xl"
 						onKeyDown={handleKeyDown}
 					>
-						<div className="d:f fs:0 ai:c g:3 px:4 h:14 bc:border bbw:1">
+						<div className="d:f fs:0 ai:c g:3 px:4 h:14 bc:border bbw:1 @md:h:12 @md:px:3 @md:bbw:0">
 							<Search className="fs:0 w:5 h:5 c:ink/60" />
 							{category && (
 								<Button
@@ -366,7 +366,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 							</Dialog.Close>
 						</div>
 
-						<div className="d:f f:1 min-h:0">
+						<div className="d:f f:1 min-h:0 o:h @md:br:lg @md:bg:page @md:bw:1 @md:bc:border @md:bs-o:raised">
 							<Scroller
 								viewportRef={listRef}
 								viewportClassName="p:r px:2 py:2"
@@ -507,7 +507,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 						</div>
 
 						{/* keys to press, so only where a keyboard is likely: the navbar's Ctrl K hint shows from the same width */}
-						<div className="d:none fs:0 ai:c g:4 px:4 h:10 bc:border c:ink/60 btw:1 fs:xs @lg:d:f">
+						<div className="d:none fs:0 ai:c g:4 px:3 h:10 c:ink/60 fs:xs @lg:d:f">
 							<span className="d:f ai:c g:1">
 								<Button
 									aria-label="Move up"

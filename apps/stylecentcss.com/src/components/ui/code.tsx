@@ -3,6 +3,7 @@
 import { Button } from "@base-ui/react";
 import { type ReactNode, useRef, useState } from "react";
 import { CopyGlyph, CopyLabel } from "./copy-glyph";
+import { FRAME, FRAME_HEAD, SHEET } from "./inset";
 import { PRE_CLASSES } from "@/lib/code-decorate.mjs";
 
 interface Props {
@@ -63,9 +64,14 @@ export default function Code({
 	}
 
 	return (
-		<div ref={ref} className="o:h my:4 bc:border bg:surface bw:1 br:xl">
-			<TitleBar title={title} action={copyAction} />
-			{body ?? <pre className={`${PRE_CLASSES} lh:5`}>{children}</pre>}
+		<div ref={ref} className={`my:4 ${FRAME}`}>
+			<div className={`${FRAME_HEAD} jc:sb`}>
+				<span className="ff:m">{title}</span>
+				{copyAction}
+			</div>
+			<div className={SHEET}>
+				{body ?? <pre className={`${PRE_CLASSES} lh:5`}>{children}</pre>}
+			</div>
 		</div>
 	);
 }

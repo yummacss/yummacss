@@ -58,28 +58,27 @@ export default async function Page({
 		<div className="mb:16">
 			{doc && (
 				<div className="my:8" data-meta>
-					<div className="d:f ai:c jc:sb mb:2">
+					<div className="d:f fd:c ai:fs g:4 mb:2 @md:fd:r @md:ai:c @md:jc:sb">
 						<h1 className="ff:display min-w:0 c:ink fs:4xl fw:400 ow:bw">
 							{doc.title}
 						</h1>
-						<Pagination
-							previous={navigation.previous}
-							next={navigation.next}
-							basePath="/docs"
-						/>
+						<div className="d:f fs:0 ai:c g:2">
+							<PageActions />
+							<Pagination
+								previous={navigation.previous}
+								next={navigation.next}
+								basePath="/docs"
+							/>
+						</div>
 					</div>
 					{doc.description && (
 						<p className="c:ink/70 fs:lg">{doc.description}</p>
 					)}
-					<div className="d:f fw:w ai:c g:3 mt:4">
-						<PageActions />
-						{baseline && (
-							<>
-								<span aria-hidden className="w:px h:5 bg:border" />
-								<Availability path={baseline} />
-							</>
-						)}
-					</div>
+					{baseline && (
+						<div className="mt:4">
+							<Availability path={baseline} />
+						</div>
+					)}
 				</div>
 			)}
 			<MDXContent />
