@@ -1,0 +1,113 @@
+/* glass coins drifting through the hero, each carrying a model's mark */
+.field {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	container-type: size;
+	perspective: 1400px;
+	--size: min(30cqh, 200px);
+	--face: radial-gradient(
+		circle at 35% 28%,
+		#ffffffee,
+		#dbeafecc 38%,
+		#a5c3fbb3 72%,
+		#2563ebcc
+	);
+	--rim-a: #2563eb;
+	--rim-b: #7c6cf6;
+	--glow: inset 0 0 22px #ffffffcc, inset 0 -10px 24px #2563eb59;
+	--mark: #0b1220;
+}
+
+@media (prefers-color-scheme: dark) {
+	.field {
+		--face: radial-gradient(
+			circle at 35% 28%,
+			#c7d8ffcc,
+			#5b8cff8c 40%,
+			#2b4fb873 75%,
+			#1d4ed8b3
+		);
+		--rim-a: #3b6ff5;
+		--rim-b: #8b7cff;
+		--glow: inset 0 0 22px #ffffff59, inset 0 -10px 24px #0b122080;
+		--mark: #ffffff;
+	}
+}
+
+.coin {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: var(--size);
+	height: var(--size);
+	transform-style: preserve-3d;
+	animation: flow 24s linear infinite;
+	animation-delay: calc(var(--i) * -4s);
+}
+
+.spin {
+	position: absolute;
+	inset: 0;
+	transform-style: preserve-3d;
+	animation: flip 8s linear infinite;
+	animation-delay: calc(var(--i) * -1.3s);
+}
+
+.rim,
+.face {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+}
+
+.rim {
+	background: linear-gradient(135deg, var(--rim-a), var(--rim-b));
+	transform: translateZ(var(--z));
+}
+
+.face {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--face);
+	border: 3px solid var(--rim-a);
+	box-shadow: var(--glow);
+	color: var(--mark);
+	backface-visibility: hidden;
+	transform: translateZ(9px);
+}
+
+.face.back {
+	transform: rotateY(180deg) translateZ(9px);
+}
+
+.face svg {
+	width: 42%;
+	height: 42%;
+}
+
+@keyframes flow {
+	from {
+		transform: translate3d(-35cqw, -30cqh, 0) rotateZ(-18deg);
+	}
+	to {
+		transform: translate3d(115cqw, 110cqh, 0) rotateZ(-18deg);
+	}
+}
+
+@keyframes flip {
+	from {
+		transform: rotateX(18deg) rotateY(0deg);
+	}
+	to {
+		transform: rotateX(18deg) rotateY(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.coin,
+	.spin {
+		animation-play-state: paused;
+	}
+}
