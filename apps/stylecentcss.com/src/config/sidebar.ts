@@ -7,33 +7,11 @@ export const sidebarConfig = {
 	docs: [
 		{
 			title: "Get Started",
-			items: ["installation", "configuration", "agents"],
+			items: ["get-started", "installation", "configuration"],
 		},
 		{
 			title: "Customization",
 			items: ["color-system", "dark-mode"],
-		},
-		{
-			title: "Handbook",
-			items: [
-				"naming-convention",
-				"normalize",
-				"negative-values",
-				"css-functions",
-				"class-merge",
-			],
-		},
-		{
-			title: "Variants",
-			items: [
-				"media-queries",
-				"container-queries",
-				"pseudo-classes",
-				"pseudo-elements",
-				"states",
-				"starting-style",
-				"nested-variants",
-			],
 		},
 		{
 			title: "Animation",
@@ -265,6 +243,28 @@ export const sidebarConfig = {
 						"writing-mode",
 					],
 				},
+			],
+		},
+		{
+			title: "Handbook",
+			items: [
+				"naming-convention",
+				"normalize",
+				"negative-values",
+				"css-functions",
+				"class-merge",
+			],
+		},
+		{
+			title: "Variants",
+			items: [
+				"media-queries",
+				"container-queries",
+				"pseudo-classes",
+				"pseudo-elements",
+				"states",
+				"starting-style",
+				"nested-variants",
 			],
 		},
 	] satisfies SidebarSection[],

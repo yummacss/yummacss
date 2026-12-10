@@ -33,19 +33,33 @@ export function docsOg(slug: string): OgSpec | null {
 	};
 }
 
-export async function ogImage(spec: OgSpec | null) {
+export async function ogImage(
+	spec: OgSpec | null,
+	scheme: "light" | "dark" = "light",
+) {
 	if (!spec) return new Response("Not found", { status: 404 });
 
 	const font = (file: string) =>
 		readFile(join(process.cwd(), "node_modules", file));
 	// the image renderer reads woff, not woff2
+	const regular = await font(
+		"@fontsource/inter/files/inter-latin-400-normal.woff",
+	);
 	const semibold = await font(
 		"@fontsource/inter/files/inter-latin-600-normal.woff",
 	);
 
-	return new ImageResponse(<OgImage />, {
+	const still = await readFile(
+		join(process.cwd(), "public", "og", `field-${scheme}.png`),
+	);
+	const field = `data:image/png;base64,${still.toString("base64")}`;
+
+	return new ImageResponse(<OgImage scheme={scheme} field={field} />, {
 		width: 1200,
 		height: 630,
-		fonts: [{ name: "Inter", data: semibold, weight: 600, style: "normal" }],
+		fonts: [
+			{ name: "Inter", data: regular, weight: 400, style: "normal" },
+			{ name: "Inter", data: semibold, weight: 600, style: "normal" },
+		],
 	});
 }

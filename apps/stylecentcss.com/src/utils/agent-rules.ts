@@ -4,7 +4,6 @@ import {
 	pseudoClasses,
 	pseudoElements,
 } from "@stylecent/core";
-import { UI_ORIGIN } from "./hosts";
 
 export const SITE = "https://stylecentcss.com";
 
@@ -16,30 +15,6 @@ export const SYNTAX = [
 	"- Opacity follows a slash: `bg:red-5/50`. A negative value takes a minus after the colon: `ml:-4`.",
 	"- There are no arbitrary values: `w:37px` is not a class. A value off the scale is a CSS function with no spaces: `max-h:calc(100dvh-5rem)`, `w:var(--width)`.",
 	"- There is no dash between property and value: `d:f` and `p:4`, never `d-f` or `p-4`.",
-];
-
-/** Stylecent UI components whose source shows classes combining, each at `/components/<id>.md` on stylecentcss.com/ui. */
-export const EXAMPLES = [
-	{
-		id: "button",
-		shows:
-			"variants, sizes and shapes as class maps, hover, a focus outline, opacity, and `merge` for overrides",
-	},
-	{
-		id: "field",
-		shows:
-			"a label, input and message stacked with flex, with border, outline and icon colors for its error and success states",
-	},
-	{
-		id: "tabs",
-		shows:
-			"a sliding indicator positioned under the selected tab, with a transition that can be turned off",
-	},
-	{
-		id: "dialog",
-		shows:
-			"an overlay and a popup that animate with `opening:` and `closing:`, and `@prm:tp:none` for reduced motion",
-	},
 ];
 
 const list = (
@@ -82,16 +57,6 @@ export function agentRules(): string {
 		`- States: ${list(pseudoClasses, "", ":")}.`,
 		`- Pseudo-elements: ${list(pseudoElements, "", "::")}.`,
 		"- Colors, breakpoints and states the project adds live in `stylecent.config.mjs` under `theme`. Read it before using a name that is not listed here.",
-		"",
-		"## Examples",
-		"",
-		"Stylecent UI components are written in these classes. Read one before building something similar:",
-		"",
-		...EXAMPLES.map(
-			({ id, shows }) => `- ${UI_ORIGIN}/components/${id}.md: ${shows}.`,
-		),
-		"",
-		"`opening:` and `closing:` are states a project declares under `theme.states`, as the Stylecent UI installation page shows. Check `stylecent.config.mjs` before using them.",
 		"",
 		"## Check",
 		"",

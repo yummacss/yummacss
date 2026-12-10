@@ -2,7 +2,7 @@
 	"name": "stylecent-dark",
 	"type": "dark",
 	"colors": {
-		"editor.background": "#18181b",
+		"editor.background": "#1c1f25",
 		"editor.foreground": "#e4e4e7"
 	},
 	"tokenColors": [

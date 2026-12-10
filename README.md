@@ -11,9 +11,21 @@ The lightest CSS your agent will ever write
 
 Let your agent write the styles while Stylecent ships them as one lightweight stylesheet with the full power of atomic CSS
 
-[Documentation](https://www.stylecentcss.com/docs/installation) • [Stylecent UI](https://github.com/stylecent/stylecentui) • [X](https://x.com/stylecent)
+[Get started](https://www.stylecentcss.com/docs/get-started) • [Documentation](https://www.stylecentcss.com/docs/installation) • [X](https://x.com/stylecent)
 
-## Installation
+## Get started
+
+Paste this into Claude Code, Codex or Gemini CLI at the project root:
+
+```text
+Set up Stylecent in this project.
+Follow https://stylecentcss.com/docs/installation.md
+and pick the Vite plugin, PostCSS or the CLI to match the build.
+Then add https://stylecentcss.com/agents.md to the end
+of your rules file: CLAUDE.md, AGENTS.md or GEMINI.md.
+```
+
+Or install it yourself:
 
 ```bash
 pnpm add stylecent -D
@@ -21,8 +33,6 @@ pnpm dlx stylecent init
 ```
 
 ## Agent skill
-
-Teach your coding agent Stylecent and Stylecent UI:
 
 ```bash
 npx skills add stylecent/stylecentcss

@@ -3,7 +3,13 @@ import { join } from "node:path";
 import { extractProperties } from "./src/utils/doc-properties";
 
 const docsRedirects = [
-	{ source: "/docs", destination: "/docs/installation", permanent: true },
+	{ source: "/docs", destination: "/docs/get-started", permanent: true },
+	{ source: "/docs/agents", destination: "/docs/get-started", permanent: true },
+	{
+		source: "/docs/agents.md",
+		destination: "/docs/get-started.md",
+		permanent: true,
+	},
 	{
 		source: "/docs/colors",
 		destination: "/docs/color-system",

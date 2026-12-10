@@ -5,6 +5,8 @@ import { useHotkey } from "@tanstack/react-hotkeys";
 import Link from "next/link";
 import { useState } from "react";
 import { GitHub, Search } from "@/icons";
+import { SECONDARY } from "../ui/controls";
+import Logomark from "../ui/logomark";
 import { loadSearchIndex } from "@/utils/search-data";
 import { SearchDialog } from "../ui/search-dialog";
 import { HotkeyLink } from "./keys";
@@ -13,8 +15,7 @@ const preloadSearch = () => {
 	loadSearchIndex().catch(() => {});
 };
 
-const SQUARE =
-	"d:f ai:c jc:c w:9 h:9 bc:border bg:surface a:bg:press c:ink bw:1 br:9999 bs-o:raised fv:oc:ink fv:ow:2";
+const SQUARE = `d:f ai:c jc:c w:9 h:9 ${SECONDARY}`;
 
 /** The landing page's bar: the logo, search, GitHub and Get started, with no links in between. */
 export default function LandingHeader() {
@@ -27,8 +28,9 @@ export default function LandingHeader() {
 			<header className="d:f ai:c jc:sb h:16 px:4">
 				<Link
 					href="/"
-					className="d:b w:fc td:none fs:lg fw:600 c:ink fv:oc:ink fv:ow:2"
+					className="d:f ai:c g:2 w:fc td:none fs:lg fw:600 c:ink fv:oc:ink fv:ow:2"
 				>
+					<Logomark className="w:6 h:6" />
 					stylecentcss
 				</Link>
 
@@ -51,10 +53,9 @@ export default function LandingHeader() {
 						<GitHub className="w:4 h:4" />
 					</a>
 					<HotkeyLink
-						href="/docs/installation"
-						hotkey="G"
+						href="/docs/get-started"
 						primary
-						className="d:none ai:c g:3 h:9 px:4 fs:sm td:none bw:1 br:lg fv:oc:ink fv:ow:2 @sm:d:if"
+						className="d:none ai:c g:3 h:9 px:4 fs:sm td:none @sm:d:if"
 					>
 						Get started
 					</HotkeyLink>

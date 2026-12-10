@@ -1,12 +1,12 @@
 ---
 name: stylecent
-description: Write Stylecent classes and use Stylecent UI components correctly. Use when a project depends on `stylecent`, has a `stylecent.config.mjs`, or uses classes such as `d:f`, `p:4`, `bg:indigo-7` or `h:bg:red`. Triggers on "Stylecent", "Stylecent UI", "stylecent", "stylecentui", "style this with Stylecent", "add a Stylecent UI component", "migrate Stylecent from 3.x", "stylecent lint", and on editing `className` in a project that styles with Stylecent.
+description: Write Stylecent classes correctly. Use when a project depends on `stylecent`, has a `stylecent.config.mjs`, or uses classes such as `d:f`, `p:4`, `bg:indigo-7` or `h:bg:red`. Triggers on "Stylecent", "stylecent", "style this with Stylecent", "stylecent lint", and on editing `className` in a project that styles with Stylecent.
 license: MIT
 ---
 
 # Stylecent
 
-Stylecent is an atomic CSS framework whose classes are property initials and value initials: `d:f` is `display: flex`. Stylecent UI is a set of components written in those classes, copied into a project with `npx stylecentui add <component>`.
+Stylecent is an atomic CSS framework whose classes are property initials and value initials: `d:f` is `display: flex`.
 
 ## Read the live rules first
 
@@ -14,10 +14,9 @@ The rules change with each release, so fetch them before writing classes:
 
 - `https://www.stylecentcss.com/agents.md`: the syntax, every value scale, the breakpoints and states.
 - `https://www.stylecentcss.com/docs/<css-property>.md`: one utility, named after its CSS property, for example `https://www.stylecentcss.com/docs/justify-content.md`.
-- `https://www.stylecentcss.com/llms.txt`: the index of every page, Stylecent UI included.
-- `https://www.stylecentcss.com/ui/components/<component>.md`: a Stylecent UI component, its props and its source.
+- `https://www.stylecentcss.com/llms.txt`: the index of every page.
 
-If they cannot be fetched, the rules below hold for every 4.x release.
+If they cannot be fetched, the rules below hold for every 1.x release.
 
 ## Syntax
 
@@ -32,12 +31,6 @@ If they cannot be fetched, the rules below hold for every 4.x release.
 ## The config
 
 `stylecent.config.mjs` holds what a project adds under `theme`: colors, breakpoints, fonts, states such as `opening:`, easings for `ttf:` and `atf:`, and keyframes for `an:`. Read it before using a name the live rules do not list.
-
-## Stylecent UI
-
-- Install a component with `npx stylecentui add <component>`. The first run sets up Stylecent and writes the states, easings and keyframes the components animate with.
-- An installed component is a file the project owns. Change its classes there, or pass `className`, which `merge` folds in last.
-- Before building something a component already does, read its `.md` page.
 
 ## Check
 

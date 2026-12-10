@@ -35,7 +35,6 @@ export const c = {
 };
 
 // the prompt library names its colours; repaint them in the docs palette.
-// The same file lives in stylecentui; keep the two alike.
 const REPAINT: Record<string, string> = {
 	"31": DANGER,
 	"32": SUCCESS,

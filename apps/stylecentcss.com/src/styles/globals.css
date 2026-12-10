@@ -57,12 +57,6 @@
 	color: HighlightText;
 }
 
-/* No line-height step reaches .74, and a theme colour drops its alpha. */
-.footer-version {
-	line-height: 0.74;
-	color: light-dark(rgb(76 95 199 / 0.45), rgb(190 198 242 / 0.32));
-}
-
 [data-fold] > summary {
 	list-style: none;
 }
