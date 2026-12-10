@@ -24,7 +24,12 @@ const SCHEMES = {
 	dark: { page: "#15171c", ink: "#fafafa", mark: "#5b8cff", border: "#2b2f38" },
 };
 
-/** The social image: the name and headline beside a still of the landing page's field. */
+// the frame's lines, as in the sketch: a gutter, the field's edge, the rule over the headline
+const GUTTER = 128;
+const SPLIT = 666;
+const RULE = 455;
+
+/** The social image: the name and headline framed by lines beside a still of the landing page's field. */
 export default function OgImage({
 	scheme = "light",
 	field,
@@ -34,6 +39,9 @@ export default function OgImage({
 	field: string;
 }) {
 	const { page, ink, mark, border } = SCHEMES[scheme];
+	const line = (style: Record<string, number | string>) => (
+		<div style={{ position: "absolute", background: border, ...style }} />
+	);
 	return (
 		<div
 			style={{
@@ -49,30 +57,32 @@ export default function OgImage({
 			<img
 				src={field}
 				alt=""
-				width={560}
+				width={1200 - SPLIT}
 				height={630}
 				style={{
 					position: "absolute",
-					right: 0,
+					left: SPLIT,
 					top: 0,
 					objectFit: "cover",
 					objectPosition: "top",
-					borderLeft: `1px solid ${border}`,
 				}}
 			/>
+			{line({ left: GUTTER, top: 0, width: 1, height: 630 })}
+			{line({ left: SPLIT, top: 0, width: 1, height: 630 })}
+			{line({ left: 0, top: RULE, width: SPLIT, height: 1 })}
 			<div
 				style={{
 					position: "absolute",
-					left: 80,
-					top: 72,
+					left: GUTTER + 40,
+					top: 44,
 					display: "flex",
 					alignItems: "center",
 					gap: 14,
-					fontSize: 34,
+					fontSize: 32,
 					fontWeight: 600,
 				}}
 			>
-				<svg viewBox="0 3 40 40" width={40} height={40}>
+				<svg viewBox="0 3 40 40" width={38} height={38}>
 					<g fill={mark}>
 						<path
 							opacity={0.7}
@@ -89,16 +99,21 @@ export default function OgImage({
 			<div
 				style={{
 					position: "absolute",
-					left: 80,
-					bottom: 150,
-					width: 520,
-					fontSize: 58,
+					left: GUTTER + 40,
+					top: RULE,
+					height: 630 - RULE,
+					width: SPLIT - GUTTER - 64,
+					display: "flex",
+					flexDirection: "column",
+					justifyContent: "center",
+					fontSize: 44,
 					fontWeight: 400,
-					lineHeight: 1.04,
+					lineHeight: 1.1,
 					letterSpacing: "-0.02em",
 				}}
 			>
-				The lightest CSS your agent will ever write
+				<span>The lightest CSS your</span>
+				<span>agent will ever write</span>
 			</div>
 		</div>
 	);
