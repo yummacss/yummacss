@@ -19,6 +19,39 @@ of your rules file: CLAUDE.md, AGENTS.md or GEMINI.md.
 
 [Installation](/docs/installation) walks through the same steps for Vite, PostCSS & the CLI.
 
-## Keeping your agent on track
+## Installing the skill
 
-The prompt saves [agents.md](/agents.md), so later sessions write Stylecent classes & check them. [Coding Agents](/docs/agents) covers the file.
+An agent that loads skills, such as [Claude Code](https://claude.ai/), learns Stylecent from the skill.
+
+```bash
+npx skills add stylecent/stylecentcss
+```
+
+## Adding the rules by hand
+
+Save [agents.md](/agents.md) as the instructions file your agent reads. `>>` & `Add-Content` append, so instructions already in the file stay.
+
+<CodeGroup>
+```bash title="macOS & Linux"
+curl -s https://www.stylecentcss.com/agents.md >> AGENTS.md
+```
+
+```powershell title="Windows"
+irm https://www.stylecentcss.com/agents.md | Add-Content AGENTS.md
+```
+</CodeGroup>
+
+## Plain text
+
+| File | Contents |
+| --- | --- |
+| [agents.md](/agents.md) | The rules file the prompt installs. |
+| [llms.txt](/llms.txt) | The syntax & an index of every page, each linked as Markdown. |
+
+## Checking the result
+
+The rules tell the agent to run the check itself. It is also worth running in CI.
+
+```bash
+pnpm dlx stylecent lint
+```
