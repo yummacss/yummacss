@@ -2,7 +2,7 @@ import Link from "next/link";
 import { UI_ORIGIN } from "@/utils/hosts";
 
 const PRODUCTS = [
-	{ title: "Stylecent", href: "/docs/installation", current: true },
+	{ title: "Stylecent", href: "/docs/get-started", current: true },
 	{ title: "Stylecent UI", href: `${UI_ORIGIN}/docs/installation` },
 ];
 

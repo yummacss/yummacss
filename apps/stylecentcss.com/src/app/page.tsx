@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Field from "@/components/landing/field";
 import LandingHeader from "@/components/landing/header";
-import { CopyPrompt, HotkeyLink } from "@/components/landing/keys";
-import { AGENTS } from "@/components/landing/agents";
+import { HotkeyLink } from "@/components/landing/keys";
+import { MODELS } from "@/components/landing/models";
 import SkipLink from "@/components/ui/skip-link";
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default function Home() {
 						aria-label="Works with"
 						className="d:f ai:c g:4 m:0 p:0 lst:none c:ink"
 					>
-						{AGENTS.map(({ name, Logo }) => (
+						{MODELS.map(({ name, Logo }) => (
 							<li key={name} className="d:f">
 								<Logo
 									role="img"
@@ -49,7 +49,9 @@ export default function Home() {
 							lightweight stylesheet with the full power of atomic CSS
 						</p>
 						<div className="d:f fd:c g:2 @lg:ai:fs">
-							<CopyPrompt hotkey="C" />
+							<HotkeyLink href="/docs/get-started" hotkey="G" primary>
+								Get started
+							</HotkeyLink>
 							<HotkeyLink href="/docs/installation" hotkey="D">
 								Read the docs
 							</HotkeyLink>

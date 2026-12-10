@@ -7,7 +7,7 @@ export const sidebarConfig = {
 	docs: [
 		{
 			title: "Get Started",
-			items: ["installation", "configuration", "agents"],
+			items: ["get-started", "installation", "configuration", "agents"],
 		},
 		{
 			title: "Customization",

@@ -1,12 +1,9 @@
 "use client";
 
-import { Menu } from "@base-ui/react";
 import { type LetterKey, useHotkey } from "@tanstack/react-hotkeys";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useState } from "react";
-import { NavArrowDown } from "@/icons";
-import { AGENTS } from "./agents";
+import type { ReactNode } from "react";
 
 const BUTTON =
 	"d:if ai:c jc:c g:3 h:11 px:5 fs:sm td:none bw:1 br:lg fv:oc:ink fv:ow:2";
@@ -27,9 +24,16 @@ function Key({ hotkey, primary }: { hotkey: LetterKey; primary?: boolean }) {
 	);
 }
 
+/** Follows a link on its key; a component so a link with no key registers none. */
+function Follow({ hotkey, href }: { hotkey: LetterKey; href: string }) {
+	const router = useRouter();
+	useHotkey(hotkey, () => router.push(href));
+	return null;
+}
+
 interface HotkeyLinkProps {
 	href: string;
-	hotkey: LetterKey;
+	hotkey?: LetterKey;
 	primary?: boolean;
 	className?: string;
 	children: ReactNode;
@@ -43,9 +47,6 @@ export function HotkeyLink({
 	className = BUTTON,
 	children,
 }: HotkeyLinkProps) {
-	const router = useRouter();
-	useHotkey(hotkey, () => router.push(href));
-
 	return (
 		<Link
 			href={href}
@@ -53,58 +54,8 @@ export function HotkeyLink({
 			className={`${className} ${primary ? PRIMARY : SECONDARY}`}
 		>
 			{children}
-			<Key hotkey={hotkey} primary={primary} />
+			{hotkey && <Key hotkey={hotkey} primary={primary} />}
+			{hotkey && <Follow hotkey={hotkey} href={href} />}
 		</Link>
-	);
-}
-
-const SITE = "https://stylecentcss.com";
-
-const prompt = (rules: string) =>
-	`Set up Stylecent in this project. Follow ${SITE}/docs/installation.md and pick the Vite plugin, PostCSS or the CLI to match the build. Then save ${SITE}/agents.md as ${rules}, adding it to the end if the file exists.`;
-
-/** A menu that copies the setup prompt for the chosen agent. Its key opens it. */
-export function CopyPrompt({ hotkey }: { hotkey: LetterKey }) {
-	const [open, setOpen] = useState(false);
-	const [copied, setCopied] = useState(false);
-	useHotkey(hotkey, () => setOpen(true));
-
-	const copy = async (rules: string) => {
-		await navigator.clipboard.writeText(prompt(rules));
-		setCopied(true);
-		setTimeout(() => setCopied(false), 1500);
-	};
-
-	return (
-		<Menu.Root open={open} onOpenChange={setOpen}>
-			<Menu.Trigger
-				aria-keyshortcuts={hotkey}
-				className={`${BUTTON} ${PRIMARY} ff:body`}
-			>
-				{copied ? "Copied" : "Copy prompt"}
-				<NavArrowDown className="w:4 h:4" />
-				<Key hotkey={hotkey} primary />
-			</Menu.Trigger>
-			<Menu.Portal>
-				<Menu.Positioner sideOffset={6} align="start" className="zi:20">
-					<Menu.Popup
-						data-chrome
-						className="os:none tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none d:f fd:c min-w:var(--anchor-width) p:1 bg:surface bc:border bw:1 br:lg bs-o:raised"
-					>
-						{AGENTS.map(({ name, rules, Logo }) => (
-							<Menu.Item
-								key={name}
-								onClick={() => copy(rules)}
-								className="d:f ai:c g:3 h:9 px:3 br:md fs:sm c:ink c:p os:none highlighted:bg:hover"
-							>
-								<Logo className="w:4 h:4" />
-								{name}
-								<span className="ml:auto pl:4 fs:xs c:ink/60">{rules}</span>
-							</Menu.Item>
-						))}
-					</Menu.Popup>
-				</Menu.Positioner>
-			</Menu.Portal>
-		</Menu.Root>
 	);
 }
