@@ -1,0 +1,110 @@
+"use client";
+
+import { Button, Menu } from "@base-ui/react";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { MODELS } from "@/components/landing/models";
+import { Check, Copy, FileMd, NavArrowDown } from "@/icons";
+
+const SITE = "https://stylecentcss.com";
+const { Logo: Claude } = MODELS[0];
+const { Logo: GPT } = MODELS[1];
+
+const PART =
+	"d:if ai:c g:2 h:8 bw:0 bg:transparent c:ink fs:sm c:p h:bg:hover a:bg:press fv:oc:ink fv:ow:2 fv:oo:-2";
+const ITEM =
+	"d:f ai:fs g:3 px:2 py:2 br:md fs:sm c:ink td:none c:p os:none highlighted:bg:hover";
+
+/** The page's Markdown twin, copied or opened in a chat, beside the title. */
+export default function PageActions() {
+	const pathname = usePathname().replace(/\/$/, "");
+	const [copied, setCopied] = useState(false);
+	if (!pathname.startsWith("/docs/")) return null;
+
+	const md = `${pathname}.md`;
+	const ask = encodeURIComponent(
+		`Read ${SITE}${md} and answer my questions about it.`,
+	);
+
+	const copy = async () => {
+		const text = await (await fetch(md)).text();
+		await navigator.clipboard.writeText(text);
+		setCopied(true);
+		setTimeout(() => setCopied(false), 1500);
+	};
+
+	const link = (
+		href: string,
+		Icon: (props: { className?: string }) => React.ReactNode,
+		label: string,
+		hint: string,
+		external = true,
+	) => (
+		<Menu.Item
+			className={ITEM}
+			render={
+				<a
+					href={href}
+					{...(external ? { target: "_blank", rel: "noopener" } : {})}
+				/>
+			}
+		>
+			<Icon className="fs:0 w:4 h:4 mt:px" />
+			<span className="d:f fd:c">
+				{label}
+				<span className="fs:xs c:ink/60">{hint}</span>
+			</span>
+		</Menu.Item>
+	);
+
+	return (
+		<span className="d:if ai:c o:h bc:border bg:surface bw:1 br:lg bs-o:raised">
+			<Button
+				type="button"
+				onClick={copy}
+				aria-label={copied ? "Copied" : "Copy page as Markdown"}
+				className={`${PART} px:3`}
+			>
+				{copied ? <Check className="w:4 h:4" /> : <Copy className="w:4 h:4" />}
+				{copied ? "Copied" : "Copy page"}
+			</Button>
+			<Menu.Root>
+				<Menu.Trigger
+					aria-label="More ways to read this page"
+					className={`${PART} px:2 blw:1 bc:border`}
+				>
+					<NavArrowDown className="w:4 h:4" />
+				</Menu.Trigger>
+				<Menu.Portal>
+					<Menu.Positioner sideOffset={6} align="start" className="zi:20">
+						<Menu.Popup
+							data-chrome
+							className="os:none tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none d:f fd:c min-w:60 p:1 bg:surface bc:border bw:1 br:lg bs-o:raised"
+						>
+							{link(
+								md,
+								FileMd,
+								"View as Markdown",
+								"The plain-text twin of this page",
+								false,
+							)}
+							<span className="h:px my:1 bg:border" />
+							{link(
+								`https://claude.ai/new?q=${ask}`,
+								Claude,
+								"Open in Claude",
+								"Ask questions about this page",
+							)}
+							{link(
+								`https://chatgpt.com/?q=${ask}`,
+								GPT,
+								"Open in ChatGPT",
+								"Ask questions about this page",
+							)}
+						</Menu.Popup>
+					</Menu.Positioner>
+				</Menu.Portal>
+			</Menu.Root>
+		</span>
+	);
+}

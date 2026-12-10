@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Baseline from "@/components/baseline";
 import JsonLd from "@/components/json-ld";
 import Pagination from "@/components/ui/pagination";
-import ViewMarkdown from "@/components/ui/view-markdown";
+import PageActions from "@/components/ui/page-actions";
 import { docs } from "@/utils/docs";
 import { getDocsNavigation } from "@/utils/pagination";
 
@@ -72,7 +72,7 @@ export default async function Page({
 						<p className="c:ink/70 fs:lg">{doc.description}</p>
 					)}
 					<div className="d:f fw:w ai:c g:3 mt:4">
-						<ViewMarkdown />
+						<PageActions />
 						{baseline && <Baseline path={baseline} />}
 					</div>
 				</div>
