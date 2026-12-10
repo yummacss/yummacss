@@ -8,10 +8,10 @@ const ICONS = {
 	safari: Safari,
 } as const;
 
-const TONE = {
-	high: { text: "c:diff-add", bg: "bg:diff-add/5" },
-	low: { text: "c:accent", bg: "bg:accent/5" },
-	none: { text: "c:warning", bg: "bg:warning/5" },
+const DOT = {
+	high: "bg:diff-add",
+	low: "bg:accent",
+	none: "bg:warning",
 } as const;
 
 interface Props {
@@ -23,29 +23,28 @@ export default function Baseline({ path }: Props) {
 	if (!baseline) return null;
 
 	const { level, label, browsers } = baseline;
-	const tone = TONE[level || "none"];
 
 	return (
-		<div className="mb:6 bc:border bg:surface bw:1 br:xl">
-			<div
-				className={`d:f fw:w ai:c jc:sb g:3 py:3 px:4 ff:m fs:sm ${tone.bg}`}
-			>
-				<code className={tone.text}>baseline</code>
-				<span className="d:f ai:c g:2 c:ink/60">
-					{label.split(" ")[0].toLowerCase()}
-					{browsers.map((browser) => {
-						const Icon = ICONS[browser.key as keyof typeof ICONS];
-						return (
-							<Icon
-								key={browser.key}
-								aria-label={`${browser.name} ${browser.version ?? "unsupported"}`}
-								role="img"
-								className={`w:4 h:4 ${browser.supported ? "" : "fgr:100 o:40"}`}
-							/>
-						);
-					})}
-				</span>
-			</div>
-		</div>
+		<span className="d:if ai:c g:2 h:7 pl:2 pr:3 bc:border bg:surface bw:1 br:9999 bs-o:raised fs:sm c:ink">
+			<span
+				aria-hidden="true"
+				className={`w:2 h:2 br:9999 ${DOT[level || "none"]}`}
+			/>
+			{label}
+			<span aria-hidden="true" className="w:px h:3 bg:border" />
+			<span className="d:if ai:c g:1">
+				{browsers.map((browser) => {
+					const Icon = ICONS[browser.key as keyof typeof ICONS];
+					return (
+						<Icon
+							key={browser.key}
+							aria-label={`${browser.name} ${browser.version ?? "unsupported"}`}
+							role="img"
+							className={`w:4 h:4 ${browser.supported ? "" : "fgr:100 o:40"}`}
+						/>
+					);
+				})}
+			</span>
+		</span>
 	);
 }

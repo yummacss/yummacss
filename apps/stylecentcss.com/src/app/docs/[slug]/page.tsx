@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Baseline from "@/components/baseline";
 import JsonLd from "@/components/json-ld";
 import Pagination from "@/components/ui/pagination";
 import ViewMarkdown from "@/components/ui/view-markdown";
@@ -51,6 +52,7 @@ export default async function Page({
 	if (!doc) notFound();
 	const MDXContent = doc.mdx;
 	const navigation = getDocsNavigation(slug);
+	const baseline = /<Baseline path="([^"]+)"/.exec(doc.content)?.[1];
 
 	return (
 		<div className="mb:16">
@@ -69,7 +71,10 @@ export default async function Page({
 					{doc.description && (
 						<p className="c:ink/70 fs:lg">{doc.description}</p>
 					)}
-					<ViewMarkdown />
+					<div className="d:f fw:w ai:c g:3 mt:4">
+						<ViewMarkdown />
+						{baseline && <Baseline path={baseline} />}
+					</div>
 				</div>
 			)}
 			<MDXContent />

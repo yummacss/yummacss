@@ -2,7 +2,6 @@ import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
 import { Children, cloneElement, isValidElement } from "react";
 import Admonition, { Note, Warning } from "@/components/admonition";
-import Baseline from "@/components/baseline";
 import {
 	Cursor,
 	VisualStudioCode,
@@ -15,6 +14,7 @@ import Stepper, { Step } from "@/components/stepper";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/tabs";
 import Code from "@/components/ui/code-block";
 import CodeGroup from "@/components/ui/code-group";
+import Cover from "@/components/cover";
 
 function textOf(node: React.ReactNode): string {
 	if (typeof node === "string" || typeof node === "number") return String(node);
@@ -68,8 +68,10 @@ const inHeading = (children: React.ReactNode) =>
 
 const components: MDXComponents = {
 	Admonition,
-	Baseline,
+	// the page header shows the baseline pill
+	Baseline: () => null,
 	Code,
+	Cover,
 	CodeGroup,
 	Cursor,
 	Note,
