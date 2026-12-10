@@ -12,7 +12,7 @@ const Claude = (props: Props) => (
 );
 
 const GPT = (props: Props) => (
-	<svg viewBox="0 0 611 611" {...props}>
+	<svg viewBox="76 76 458 458" {...props}>
 		<path
 			fill="currentColor"
 			fillRule="evenodd"

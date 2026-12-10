@@ -277,10 +277,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 
 	const highlighted = current;
 	const rowClass = (selected: boolean) =>
-		`d:f b:0 ai:c g:3 w:100% px:3 py:2 ta:l c:p ${selected ? "bg:hover" : "bg:transparent"}`;
-
-	// the word set huge at the foot of the right side
-	const wash = highlighted?.title;
+		`d:f b:0 ai:c g:3 w:100% px:3 py:2 br:lg ta:l c:p ${selected ? "bg:hover" : "bg:transparent"}`;
 
 	let rowIndex = -1;
 	const row = (
@@ -498,17 +495,6 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 										/>
 									) : null}
 								</div>
-								{wash && (
-									// the footer's version treatment: huge, dim, cut off by the edge
-									<span
-										aria-hidden="true"
-										className="p:a l:5 ff:display ws:nw us:none pe:none footer-version"
-										// oxlint-disable-next-line stylecent/no-inline-styles -- sized to the panel, off the scale like the footer's version
-										style={{ bottom: "-0.18em", fontSize: "9rem" }}
-									>
-										{wash}
-									</span>
-								)}
 							</div>
 						</div>
 
