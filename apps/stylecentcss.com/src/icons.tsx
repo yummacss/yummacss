@@ -11,11 +11,11 @@ import {
 	IconChevronUp,
 	IconCopy,
 	IconCornerDownLeft,
+	IconAlertTriangle,
 	IconCube,
-	IconDiamond,
 	IconFile,
 	IconFolder,
-	IconLetterT,
+	IconInfoCircle,
 	IconLogout,
 	IconMarkdown,
 	IconPlus,
@@ -32,14 +32,15 @@ const line = (Glyph: Icon) => {
 	return Line;
 };
 
+export const Alert = line(IconAlertTriangle);
 export const ArrowUpRight = line(IconArrowUpRight);
 export const Check = line(IconCheck);
 export const ComponentSolid = line(IconCube);
 export const Copy = line(IconCopy);
-export const Diamond = line(IconDiamond);
 export const FileMd = line(IconMarkdown);
 export const Folder = line(IconFolder);
 export const GitHub = line(IconBrandGithub);
+export const Info = line(IconInfoCircle);
 export const LogOut = line(IconLogout);
 export const LongArrowDownLeftSolid = line(IconCornerDownLeft);
 export const NavArrowDown = line(IconChevronDown);
@@ -52,6 +53,5 @@ export const Plus = line(IconPlus);
 export const Search = line(IconSearch);
 export const Settings = line(IconSettings2);
 export const Terminal = line(IconTerminal2);
-export const TextLayer = line(IconLetterT);
 export const Twitter = line(IconBrandX);
 export const Undo = line(IconArrowBackUp);
