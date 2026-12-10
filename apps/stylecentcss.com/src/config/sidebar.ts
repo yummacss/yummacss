@@ -11,7 +11,22 @@ export const sidebarConfig = {
 		},
 		{
 			title: "Customization",
-			items: ["color-system", "dark-mode"],
+			items: [
+				"color-system",
+				"dark-mode",
+				{
+					title: "Variants",
+					items: [
+						"media-queries",
+						"container-queries",
+						"pseudo-classes",
+						"pseudo-elements",
+						"states",
+						"starting-style",
+						"nested-variants",
+					],
+				},
+			],
 		},
 		{
 			title: "Handbook",
@@ -21,18 +36,6 @@ export const sidebarConfig = {
 				"negative-values",
 				"css-functions",
 				"class-merge",
-			],
-		},
-		{
-			title: "Variants",
-			items: [
-				"media-queries",
-				"container-queries",
-				"pseudo-classes",
-				"pseudo-elements",
-				"states",
-				"starting-style",
-				"nested-variants",
 			],
 		},
 		{
