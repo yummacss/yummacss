@@ -11,7 +11,9 @@ interface Props {
 }
 
 export default function CodeBlock({ code = "", meta, title, ...rest }: Props) {
-	const html = highlight(code, rest.lang, meta, title);
+	// a fence ends in a newline, which would render as an empty last line
+	const source = code.replace(/\s+$/, "");
+	const html = highlight(source, rest.lang, meta, title);
 
-	return <CodeChrome {...rest} title={title} html={html} raw={code} />;
+	return <CodeChrome {...rest} title={title} html={html} raw={source} />;
 }
