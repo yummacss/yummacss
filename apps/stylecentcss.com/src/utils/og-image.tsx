@@ -49,7 +49,12 @@ export async function ogImage(
 		"@fontsource/inter/files/inter-latin-600-normal.woff",
 	);
 
-	return new ImageResponse(<OgImage scheme={scheme} />, {
+	const still = await readFile(
+		join(process.cwd(), "public", "og", `field-${scheme}.png`),
+	);
+	const field = `data:image/png;base64,${still.toString("base64")}`;
+
+	return new ImageResponse(<OgImage scheme={scheme} field={field} />, {
 		width: 1200,
 		height: 630,
 		fonts: [
