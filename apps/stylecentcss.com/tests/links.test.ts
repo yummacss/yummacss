@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 import { redirects } from "../redirects";
@@ -14,6 +14,13 @@ const routes = new Set([
 	"/sitemap.xml",
 	...contentPages("docs").map(({ slug }) => `/docs/${slug}`),
 	...redirects.map(({ source }) => source),
+	// files in public are served from the root
+	...readdirSync(join(rootDir, "public"), {
+		recursive: true,
+		encoding: "utf-8",
+	})
+		.filter((path) => path.includes("."))
+		.map((path) => `/${path.replaceAll("\\", "/")}`),
 ]);
 
 describe("Internal links", () => {

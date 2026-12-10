@@ -54,15 +54,7 @@ describe("Class syntax", () => {
 			// a variant on its own, such as `@md:`, is checked on a utility
 			.map((cls) => (cls.endsWith(":") ? `${cls}d:f` : cls));
 
-		// the states the Stylecent UI installation page has a project declare
-		const { invalid } = validateClasses(examples, {
-			theme: {
-				states: {
-					opening: "[data-starting-style]",
-					closing: "[data-ending-style]",
-				},
-			},
-		});
+		const { invalid } = validateClasses(examples, {});
 
 		expect(examples.length).toBeGreaterThan(50);
 		expect(invalid).toEqual(["w:37px"]);

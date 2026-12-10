@@ -65,8 +65,7 @@
 
 # The site
 
-`apps/stylecentcss.com` is stylecentcss.com. Paths in this part are inside it. Stylecent
-UI and its site live in the stylecentui repo, along with their rules.
+`apps/stylecentcss.com` is stylecentcss.com. Paths in this part are inside it.
 
 ## Writing
 

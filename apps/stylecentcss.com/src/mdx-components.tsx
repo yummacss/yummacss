@@ -3,7 +3,6 @@ import Image from "next/image";
 import { Children, cloneElement, isValidElement } from "react";
 import Admonition, { Note, Warning } from "@/components/admonition";
 import Baseline from "@/components/baseline";
-import Cover from "@/components/cover";
 import {
 	Cursor,
 	VisualStudioCode,
@@ -72,7 +71,6 @@ const components: MDXComponents = {
 	Baseline,
 	Code,
 	CodeGroup,
-	Cover,
 	Cursor,
 	Note,
 	Warning,

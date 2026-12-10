@@ -9,7 +9,6 @@ import Scroller from "@/components/ui/scroller";
 import { Search } from "@/icons";
 import { useReveal } from "@/utils/reveal";
 import Match from "./match";
-import ProductLinks from "./product-links";
 import { Since } from "./sidebar-nav";
 
 interface NavItem {
@@ -104,13 +103,6 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 								viewportClassName="d:f fd:c g:6 pt:4 pb:16"
 								className="f:1 min-h:0 min-w:0"
 							>
-								{!typed && (
-									<ProductLinks
-										heading="mb:2 px:7 c:ink/60 fs:sm fw:400"
-										link="p:r d:f f:1 ai:c g:2 h:10 mx:3 px:4 br:lg fs:md us:none a:bg:surface fv:oc:ink fv:oo:-2 fv:ow:2"
-										onNavigate={onClose}
-									/>
-								)}
 								{sections.length === 0 && (
 									<p className="px:4 py:8 c:ink/60 ta:c">
 										No pages match "{typed}"

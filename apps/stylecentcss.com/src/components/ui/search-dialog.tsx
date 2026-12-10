@@ -345,9 +345,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 								type="text"
 								aria-label="Search the docs"
 								placeholder={
-									category
-										? `Search ${category.title}`
-										: "Search classes, options, colors"
+									category ? `Search ${category.title}` : "Search the docs"
 								}
 								value={query}
 								onChange={(e) => {

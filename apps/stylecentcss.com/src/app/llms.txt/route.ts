@@ -1,7 +1,6 @@
 import { sidebarConfig } from "@/config/sidebar";
-import { EXAMPLES, SITE, SYNTAX } from "@/utils/agent-rules";
+import { SITE, SYNTAX } from "@/utils/agent-rules";
 import { docs } from "@/utils/docs";
-import { UI_ORIGIN } from "@/utils/hosts";
 
 export const dynamic = "force-static";
 
@@ -29,10 +28,7 @@ export function GET() {
 
 		`A rules file for a project's coding agents: ${BASE}/agents.md`,
 		"",
-		`Worked examples, real components in these classes: ${EXAMPLES.map(({ id }) => `${UI_ORIGIN}/components/${id}.md`).join(", ")}`,
-		"",
 		`Docs: ${BASE}/docs`,
-		`Stylecent UI, components in these classes: ${UI_ORIGIN}/llms.txt`,
 		"",
 		"Every page below has a `.md` twin carrying its full text. Fetch the ones",
 		"you need rather than a whole-site dump: the index is ~5k tokens and a page",
