@@ -18,7 +18,7 @@ const preloadSearch = () => {
 
 const MobileSheet = lazy(() => import("./mobile-sheet"));
 
-const BASE = "p:f ix:0 t:0 zi:10 bg:page/70 bf-b:md";
+const BASE = "p:f ix:0 t:0 zi:10 bg:page";
 
 interface NavbarProps {
 	className?: string;
