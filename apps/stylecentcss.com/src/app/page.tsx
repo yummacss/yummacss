@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Circuit from "@/components/landing/circuit";
+import Field from "@/components/landing/field";
 import LandingHeader from "@/components/landing/header";
 import { HotkeyLink } from "@/components/landing/keys";
 import SkipLink from "@/components/ui/skip-link";
@@ -44,7 +44,7 @@ export default function Home() {
 				</section>
 
 				<div className="p:r h:80 btw:1 bc:border @lg:p:a @lg:t:0 @lg:b:0 @lg:l:0 @lg:r:115 @lg:h:auto @lg:btw:0">
-					<Circuit />
+					<Field />
 				</div>
 			</main>
 		</div>
