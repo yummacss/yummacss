@@ -27,10 +27,13 @@ export default function Home() {
 				<section className="p:r zi:10 d:f fd:c jc:sb g:10 px:6 py:10 bg:page @lg:p:a @lg:t:0 @lg:b:0 @lg:r:0 @lg:w:115 @lg:px:10 @lg:py:12 @lg:blw:1 @lg:bc:border">
 					<ul
 						aria-label="Works with"
-						className="d:f ai:c g:4 m:0 p:0 lst:none c:ink"
+						className="d:f ai:c g:3 m:0 p:0 lst:none c:ink"
 					>
 						{MODELS.map(({ name, Logo }) => (
-							<li key={name} className="d:f">
+							<li
+								key={name}
+								className="d:f ai:c jc:c w:10 h:10 bg:surface bc:border bw:1 br:xl bs-o:raised"
+							>
 								<Logo
 									role="img"
 									aria-hidden={false}

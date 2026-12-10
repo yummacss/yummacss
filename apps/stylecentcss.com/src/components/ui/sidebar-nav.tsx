@@ -74,7 +74,7 @@ export default function SidebarNav({ sections, basePath }: Props) {
 										>
 											<Link
 												href={href}
-												className={`p:r d:if ai:c g:3 px:2 py:1 my:-1 ml:-2 br:9999 fs:sm fv:oc:ink fv:oo:2 fv:ow:2 ${isActive ? "bg:accent/10 c:accent fw:500" : "c:ink/70 h:c:accent"}`}
+												className={`p:r d:if ai:c g:3 px:2 py:1 my:-1 ml:-2 br:9999 fs:sm fv:oc:ink fv:oo:2 fv:ow:2 ${isActive ? "c:accent fw:500" : "c:ink/70 h:c:accent"}`}
 											>
 												{entry.title}
 												{entry.since && (
@@ -104,7 +104,7 @@ export default function SidebarNav({ sections, basePath }: Props) {
 													>
 														<Link
 															href={href}
-															className={`p:r d:if ai:c g:3 px:2 py:1 my:-1 ml:-2 br:9999 fs:sm fv:oc:ink fv:oo:2 fv:ow:2 ${isActive ? "bg:accent/10 c:accent fw:500" : "c:ink/70 h:c:accent"}`}
+															className={`p:r d:if ai:c g:3 px:2 py:1 my:-1 ml:-2 br:9999 fs:sm fv:oc:ink fv:oo:2 fv:ow:2 ${isActive ? "c:accent fw:500" : "c:ink/70 h:c:accent"}`}
 														>
 															{child.title}
 															{child.since && (

@@ -10,13 +10,13 @@ export default defineConfig({
 			accent: { light: "#2563eb", dark: "#7aa7ff" },
 			// blue in both schemes, where accent turns pale in the dark
 			brand: "#296ff0",
-			border: { light: "#e4e4e7", dark: "#27272a" },
+			border: { light: "#e4e4e7", dark: "#2b2f38" },
 			code: { light: "#27272a", dark: "#e4e4e7" },
 			ink: { light: "#09090b", dark: "#fafafa" },
-			hover: { light: "#f4f4f5", dark: "#1f1f23" },
-			page: { light: "#ffffff", dark: "#09090b" },
-			press: { light: "#e4e4e7", dark: "#27272a" },
-			surface: { light: "#fafafa", dark: "#18181b" },
+			hover: { light: "#f4f4f5", dark: "#23272e" },
+			page: { light: "#ffffff", dark: "#15171c" },
+			press: { light: "#e4e4e7", dark: "#2b3038" },
+			surface: { light: "#fafafa", dark: "#1c1f25" },
 			warning: { light: "#b4581a", dark: "#f0b27a" },
 		},
 		fonts: {
