@@ -30,7 +30,7 @@ export default function LandingHeader() {
 					href="/"
 					className="d:f ai:c g:2 w:fc td:none fs:lg fw:600 c:ink fv:oc:ink fv:ow:2"
 				>
-					<Logomark className="w:6 h:7" />
+					<Logomark className="w:6 h:6" />
 					stylecentcss
 				</Link>
 

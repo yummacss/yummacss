@@ -10,6 +10,10 @@ export default defineConfig({
 			accent: { light: "#2563eb", dark: "#7aa7ff" },
 			// blue in both schemes, where accent turns pale in the dark
 			brand: "#296ff0",
+			// the mark's three strokes, top to bottom
+			"mark-1": { light: "#1e40af", dark: "#2563eb" },
+			"mark-2": { light: "#1d4ed8", dark: "#3b82f6" },
+			"mark-3": { light: "#2563eb", dark: "#60a5fa" },
 			border: { light: "#e4e4e7", dark: "#2b2f38" },
 			code: { light: "#27272a", dark: "#e4e4e7" },
 			ink: { light: "#09090b", dark: "#fafafa" },
