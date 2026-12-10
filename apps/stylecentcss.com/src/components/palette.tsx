@@ -104,7 +104,7 @@ export default function Palette({
 				<Drawer.Portal>
 					<Drawer.Backdrop
 						data-chrome
-						className="p:f i:0 zi:10 bg:black/30 tp:o tdu:300 ttf:out-quart opening:o:0 closing:o:0 closing:tdu:200 closing:ttf:eo swiping:tp:none @prm:tp:none"
+						className="p:f i:0 zi:10 bg:black/40 bf-b:sm tp:o tdu:300 ttf:out-quart opening:o:0 closing:o:0 closing:tdu:200 closing:ttf:eo swiping:tp:none @prm:tp:none"
 					/>
 					<Drawer.Viewport className="d:f p:f i:0 zi:20 jc:fe">
 						<Drawer.Popup
