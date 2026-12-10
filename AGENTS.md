@@ -127,7 +127,7 @@ Short. These were said out loud enough times to belong in a file.
   positioning lives on a wrapper; and every box down to the viewport needs
   `f-1 min-h-0`, because a viewport on `h-100%` under a `max-height` parent
   grows to its content and never scrolls.
-- The scrollbar is 12px and square, sits above sticky headers (`zi:20`), and
+- The scrollbar is a 16px track with a rounded 8px thumb, sits above sticky headers (`zi:20`), and
   fades with `hovering:` and `scrolling:`, two states in `stylecent.config.mjs`.
 - Site icons come from `src/icons.tsx`, Tabler outline at a 1.5 stroke; the
   notes, "Icons at 16px", have the measurements.
