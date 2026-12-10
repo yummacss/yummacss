@@ -36,6 +36,7 @@ export default defineConfig({
 		// base ui related
 		states: {
 			closing: "[data-ending-style]",
+			highlighted: "[data-highlighted]",
 			hovering: "[data-hovering]",
 			opening: "[data-starting-style]",
 			scrolling: "[data-scrolling]",
