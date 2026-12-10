@@ -10,22 +10,17 @@ export const sidebarConfig = {
 			items: ["get-started", "installation", "configuration"],
 		},
 		{
-			title: "Customization",
+			title: "Theming & Variants",
 			items: [
 				"color-system",
 				"dark-mode",
-				{
-					title: "Variants",
-					items: [
-						"media-queries",
-						"container-queries",
-						"pseudo-classes",
-						"pseudo-elements",
-						"states",
-						"starting-style",
-						"nested-variants",
-					],
-				},
+				"media-queries",
+				"container-queries",
+				"pseudo-classes",
+				"pseudo-elements",
+				"states",
+				"starting-style",
+				"nested-variants",
 			],
 		},
 		{
