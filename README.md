@@ -11,7 +11,7 @@ The lightest CSS your agent will ever write
 
 Let your agent write the styles while Stylecent ships them as one lightweight stylesheet with the full power of atomic CSS
 
-[Get started](https://www.stylecentcss.com/docs/get-started) • [Documentation](https://www.stylecentcss.com/docs/installation) • [X](https://x.com/stylecent)
+[Get started](https://www.stylecentcss.com/docs/get-started) • [Documentation](https://www.stylecentcss.com/docs/installation)
 
 ## Get started
 
